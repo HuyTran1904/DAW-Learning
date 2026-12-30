@@ -119,7 +119,7 @@ export function Steps({ desk }: { desk: Desk }) {
       {jobs[log.key.kind].steps.map((s, i) => (
         <button
           key={s}
-          disabled={desk.busy || desk.reading}
+          disabled={desk.busy || (desk.reading&&!desk.deliveryBusy)}
           aria-current={data.stage === i ? "step" : undefined}
           onClick={() => {
             if (data.stage !== i) change({ ...data, stage: i });

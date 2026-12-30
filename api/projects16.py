@@ -5,12 +5,14 @@ import sqlite3
 import re
 from typing import Literal, Self
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
+from .mix_coach import TeacherTicket15
 from pydantic import Field, model_validator
 
 from .classroom import Model, migrate
 from .selfstudy import WaveProof
 from .song38 import Notebook
+from .project_coach import PracticeGuide, PracticeMemory, PracticePreview, practice_memory, guide, validate_turn
 
 
 class ProjectKey(Notebook):
@@ -50,10 +52,16 @@ class WorkVersion(Model):
     data: WorkData
 
 
+class PracticeQuery(ProjectKey):
+    revision: int = Field(ge=0)
+    data: WorkData
+
+
 class WorkLog(Model):
     key: ProjectKey
     existing: bool
     versions: list[WorkVersion]
+    practice: PracticeMemory | None = None
 
 
 def marker(value: str) -> int:
@@ -111,11 +119,66 @@ def evidence(kind: str, data: WorkData, ref: str) -> tuple[object, ...]:
     return tuple(signature)
 
 
+PACK_FIELDS = ("finalSlot", "finalRevision", "finalDigest", "vocal", "instrumental",
+               "vocalFile", "instrumentalFile", "vocalTest", "instrumentalTest",
+               "stemPlan", "material", "after")
+
+
+def delivery_signature(v: dict[str, str]) -> tuple[str, ...]:
+    keys = PACK_FIELDS + (("stems", "stemTest") if v.get("stemPlan") == "Có hẹn" else ())
+    return tuple(v.get(k, "") for k in keys)
+
+
+def validate_delivery(kind: str, data: WorkData, past: list[WorkData]) -> None:
+    v = fields(data)
+    slot = v.get("finalSlot")
+    if not slot:
+        if "finalRevision" in v or "finalDigest" in v:
+            raise ValueError("orphaned handoff")
+        return
+    if kind != "brief" or slot not in ("A", "B", "C"):
+        raise ValueError("invalid handoff")
+    ref = v.get("finalRevision", "")
+    if not re.fullmatch("[1-9][0-9]{0,9}", ref) or int(ref) > len(past):
+        raise ValueError("save the source first")
+    source = past[int(ref)-1]
+    source_values = fields(source)
+    if not has_take(source) or (slot == "C" and not source_values.get("versionC")):
+        raise ValueError("unavailable delivery")
+    def wave(row: WorkData) -> WaveProof | None:
+        return next((w for w in row.waves if w.slot == slot), None)
+    original, current = wave(source), wave(data)
+    if original != current or v.get("finalDigest") != (original.digest if original else None):
+        raise ValueError("wrong delivery audio")
+    if "refPack" not in v:
+        return
+    expected = {"Giữ bản C": "C", "Quay lại A": "A", "Quay lại B": "B"}.get(v.get("after", ""))
+    if expected != slot and "deliveryReason" not in v:
+        raise ValueError("explain choice")
+    if (not {"vocal", "instrumental", "source", "credit"} <= v.keys()
+            or v["vocal"].lower() == v["instrumental"].lower()
+            or v.get("material") not in ("Tự thu", "Giọng được phép dùng")
+            or v.get("vocalTest") != "Mở được" or v.get("instrumentalTest") != "Mở được"
+            or (v.get("vocalFile") and v["vocalFile"] == v.get("instrumentalFile"))
+            or v.get("stemPlan") not in ("Có hẹn", "Không hẹn")
+            or (v["stemPlan"] == "Có hẹn" and ("stems" not in v or v.get("stemTest") != "Mở được"))
+            or (current and (not 60 <= current.seconds <= 90 or current.peak <= 0))):
+        raise ValueError("incomplete delivery")
+    prior = fields(past[-1])
+    if v["refPack"] != str(len(past)+1) and (
+        prior.get("refPack") != v["refPack"] or delivery_signature(v) != delivery_signature(prior)
+    ):
+        raise ValueError("stale delivery check")
+
+
 def validate_snapshot(kind: str, data: WorkData, takes: set[str], number: int,
-                      previous: WorkData | None, *, writing: bool = False) -> None:
+                      past: list[WorkData], *, writing: bool = False) -> None:
     """Apply identical rules on new saves and archive inspection, in revision order."""
     values = fields(data)
+    previous = past[-1] if past else None
     old = fields(previous)
+    validate_delivery(kind, data, past)
+    validate_turn(kind,data,past)
     for ref in ("refAB","refC"):
         if ref in values:
             signature = evidence(kind,data,ref)
@@ -125,7 +188,7 @@ def validate_snapshot(kind: str, data: WorkData, takes: set[str], number: int,
                 raise ValueError("stale reference")
             if ref == "refC" and int(values["refAB"]) >= number:
                 raise ValueError("save reference first")
-    if "refPack" in values and (
+    if "refPack" in values and "finalSlot" not in values and (
         values["refPack"] != values.get("refC") or values.get("after") != "Giữ bản C"
         or values.get("vocalTest") != "Mở được" or values.get("instrumentalTest") != "Mở được"
         or (values.get("vocalFile") and values["vocalFile"] == values.get("instrumentalFile"))
@@ -165,7 +228,7 @@ def inspect_projects(db: sqlite3.Connection) -> int:
     """Verify the version chain of each independent notebook without editing the archive."""
     previous: tuple[str, str, str] | None = None
     takes: set[str] = set()
-    prior: WorkData | None = None
+    past: list[WorkData] = []
     count = revision = 0
     for profile, project, kind, number, saved, raw, operation in db.execute(
         """SELECT profile,project,kind,revision,saved,data,operation FROM project_v16
@@ -176,13 +239,13 @@ def inspect_projects(db: sqlite3.Connection) -> int:
         if previous != current:
             previous, revision = current, 0
             takes.clear()
-            prior = None
+            past.clear()
         if (not isinstance(saved, str) or not isinstance(number, int) or number != revision + 1
                 or not isinstance(operation, str) or len(operation) != 36):
             raise ValueError("invalid project history")
         data = WorkData.model_validate_json(raw)
-        validate_snapshot(key.kind, data, takes, number, prior)
-        prior = data
+        validate_snapshot(key.kind, data, takes, number, past)
+        past.append(data)
         if has_take(data):
             takes.add(str(number))
         revision = number
@@ -222,13 +285,13 @@ def project(path: Path, item: ProjectKey) -> WorkLog:
         result.versions = [WorkVersion(revision=n, saved=s+"Z", data=WorkData.model_validate_json(d))
                            for n, s, d, _ in rows]
         takes: set[str] = set()
-        prior = None
+        past: list[WorkData] = []
         for number, version in enumerate(result.versions, 1):
             if version.revision != number:
                 raise ValueError("invalid revision")
-            validate_snapshot(key.kind, version.data, takes, number, prior)
-            prior = version.data
-            if has_take(prior):
+            validate_snapshot(key.kind, version.data, takes, number, past)
+            past.append(version.data)
+            if has_take(version.data):
                 takes.add(str(number))
         if isinstance(item, ProjectWrite):
             latest = rows[-1][0] if rows else 0
@@ -240,7 +303,7 @@ def project(path: Path, item: ProjectKey) -> WorkLog:
                 raise HTTPException(409)
             else:
                 try:
-                    validate_snapshot(key.kind, item.data, takes, latest+1, prior, writing=True)
+                    validate_snapshot(key.kind, item.data, takes, latest+1, past, writing=True)
                 except ValueError as exc:
                     raise HTTPException(422, "invalid project state") from exc
                 db.execute("""INSERT INTO project_v16(profile,project,kind,revision,operation,data)
@@ -248,11 +311,27 @@ def project(path: Path, item: ProjectKey) -> WorkLog:
                 result.existing = True
                 saved = db.execute("SELECT saved FROM project_v16 WHERE rowid=last_insert_rowid()").fetchone()
                 result.versions.append(WorkVersion(revision=latest+1, saved=saved[0]+"Z", data=item.data))
+    result.practice=practice_memory(key.kind,result.versions)
     return result
 
 
 def project_router(path: Path) -> APIRouter:
     router = APIRouter(prefix="/projects16")
+
+    @router.post("/preview")
+    def preview(item: PracticePreview, request: Request) -> TeacherTicket15:
+        import time
+        from .teacher15 import Pending, register
+        if request.headers.get("x-teacher15")!="preview" or not request.headers.get("x-study15"):
+            raise HTTPException(422)
+        ticket=register(request, Pending(item.packet(),"",(),time.monotonic()+600))
+        if not ticket:
+            raise HTTPException(409)
+        return ticket
+
+    @router.post("/guide")
+    def practice(item: PracticeQuery) -> PracticeGuide:
+        return guide(item.kind,item.data,item.revision)
 
     @router.post("/read")
     def read(item: ProjectKey) -> WorkLog:

@@ -296,7 +296,7 @@ test("T10 T11 T13 simulated singer to portfolio, no approvals transferred @pc", 
     expect(sheet).toContain("Độ rõ lời");
     expect(sheet).not.toContain("mix-c");
   }
-  await ui.getByText("5 · Giao bản C").click();
+  await ui.getByText("5 · Thử C và chọn bản giao").click();
   await expect(ui.getByLabel("Ký hiệu bản C")).toHaveValue("mix-c");
   await expect(ui.getByLabel("Mốc đã sửa (m:ss)")).toHaveValue("0:25");
 });

@@ -1,4 +1,8 @@
-# DAW Learning 15 · Windows PC
+# DAW Learning · Windows PC
+
+[Tự sửa bản phối cùng Coach · v17.1 và v18](docs/COACH-PRACTICE-PC.md) — Vào **Hôm nay** để tiếp tục nháp hoặc mở **Học tập → Bốn ô nhịp, Demo hoặc Phối cho ca sĩ**. Mở sổ rồi chọn **Coach dự án**. Dùng ngoại tuyến, nghe ẩn tên và tự kiểm bản giao A, B hoặc C.
+
+## DAW Learning 15 · Windows PC
 
 [Bản thử học qua dự án trên PC](docs/PROJECT-LEARNING-PC.md) · Mở **Hôm nay** để thử bốn ô nhịp, hoàn thiện demo 60–90 giây hoặc luyện phối cho ca sĩ. Dùng được với AI tắt. Đọc hướng dẫn sao lưu cả sổ trước khi đổi thư viện.
 

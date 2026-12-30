@@ -44,6 +44,20 @@ Mã ____  Nhóm ____  Ngày ____  Máy và thiết bị ____  Bản FL Studio n�
 
 Nếu có hai người nghe, dùng hai phiếu trống độc lập trong dự án ca sĩ. Ghi “không phân biệt được” khi cần. Thiếu giọng thật thì để độ rõ lời là chưa đủ dữ liệu. Không cộng điểm thành chứng nhận nghề nghiệp.
 
+## Phiếu bổ sung cho Coach dự án · NOT RUN
+
+Dùng 15 chỗ ở đầu phiếu, mỗi nhóm 5 người. Sao một phiếu dưới đây cho mỗi người. Ghi mã tự chọn ____, nhóm ____, giờ bắt đầu ____, thiết bị ____, mức hỗ trợ ____ và sự đồng ý ____. Cho người học nghe ở mức nhỏ. Lượt đầu có hướng dẫn. Dùng đề khác sau 48 giờ và đổi chất liệu lần nữa sau 7 ngày. Ghi mức trợ giúp thực dùng, kể cả trợ giúp ngoài ứng dụng.
+
+| Lượt | Đề và bản nghe | Giây đến lần nghe đầu | Số lần trợ giúp | Tự xong không gợi ý? | Phách hoặc mốc chỉ được | Giữ hay bỏ, vì sao | Tác dụng phụ và cách kiểm lại | Đủ tệp đã hẹn / tổng, đã mở lại? |
+|---|---|---|---|---|---|---|---|---|
+| Có hướng dẫn | | | | | | | | |
+| Đề khác sau 48 giờ | | | | | | | | |
+| Kiểm lại sau 7 ngày | | | | | | | | |
+
+Phiếu người nghe độc lập, điền **trước khi đọc quyết định của học viên**. Che tên tệp, đảo thứ tự và giữ mức tương đương. Mã lượt ____ / mốc ____ / điều nghe thấy hoặc chưa phân biệt được ____ / câu đối chứng ____ / điều muốn hỏi thêm ____ / giờ khóa nhận xét ____. Sau đó mới đối chiếu với lý do của học viên.
+
+Tính riêng theo nhóm và lượt. Tỉ lệ tự hoàn thành là số người làm xong không cần gợi ý chia cho số người có quan sát hợp lệ, ghi cả tử số và mẫu số. Ghi số bỏ dở và số thiếu quan sát bên cạnh. Ô thiếu căn cứ để trống. Bài ảo không phải hợp đồng hay bằng chứng thu nhập.
+
 ## Theo dõi thêm nếu tự nguyện
 
 □ Đồng ý theo dõi sau 30 ngày  □ Đồng ý sau 90 ngày  □ Không tham gia tiếp

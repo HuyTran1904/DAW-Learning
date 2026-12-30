@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { moved, transfer } from "./practice17";
 import { BlindRound } from "./BlindRound";
 import { EvidencePanel } from "./EvidencePanel";
@@ -11,13 +11,69 @@ import { Fields, LessonLink, Steps, Waves, type FieldList } from "./WorkParts";
 export function Beat({ desk }: { desk: Desk }) {
   const { data, change } = desk;
   const [blind, hide] = useState(false);
-  const player = usePlayer();
   const [heard, heardMask] = useState(0);
+  const grid = useRef<HTMLDivElement>(null);
+  const player = usePlayer((name, pos, peak) => {
+    const cells = grid.current?.querySelectorAll<HTMLElement>("[data-on]");
+    const cell = cells?.[Math.floor(pos * 16)];
+    if (cell && cell.dataset.here !== "true") {
+      cells?.forEach((c) => {
+        c.dataset.here = String(c === cell);
+      });
+    }
+    if (
+      !document.hidden &&
+      peak > 1e-5 &&
+      pos >= 0.78 &&
+      (name === "blind0" || name === "blind1")
+    )
+      heardMask((h) => h | (name === "blind0" ? 1 : 2));
+  });
   useEffect(() => {
-    const key = player.playing;
-    if (key === "blind0" || key === "blind1")
-      heardMask((h) => h | (key === "blind0" ? 1 : 2));
+    if (!player.playing)
+      grid.current?.querySelectorAll<HTMLElement>("[data-on]").forEach((c) => {
+        c.dataset.here = "false";
+      });
   }, [player.playing]);
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (
+        e.repeat ||
+        e.altKey ||
+        e.metaKey ||
+        e.ctrlKey ||
+        document.querySelector("dialog[open]") ||
+        !(e.target instanceof Element) ||
+        !e.target.closest(".work16") ||
+        e.target.closest("input,textarea,select")
+      )
+        return;
+      if (e.key === "Escape") player.stop();
+      else if (
+        e.key === "1" ||
+        e.key === "2" ||
+        (e.key === " " && !e.target.closest("button,a,summary"))
+      ) {
+        e.preventDefault();
+        if (e.key === " " && player.playing) player.stop();
+        else
+          player.play(
+            groove(e.key === "2" ? data.pads : idea().pads),
+            e.key === "2" ? "B" : "A",
+            false,
+          );
+      }
+    }
+    function silence() {
+      if (document.hidden) player.stop();
+    }
+    document.addEventListener("visibilitychange", silence);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("visibilitychange", silence);
+    };
+  });
   useEffect(
     () => () => player.stop(),
     [desk.log?.key.profile, desk.log?.key.project],
@@ -28,7 +84,11 @@ export function Beat({ desk }: { desk: Desk }) {
     player.stop();
     const pads = [...data.pads];
     pads[i] = pads[i] ? 0 : 1;
-    change({ ...data, pads });
+    change({
+      ...data,
+      pads,
+      answers: data.answers.filter((a) => a.key !== "blindNote"),
+    });
   }
   return (
     <section className="workCard">
@@ -44,7 +104,7 @@ export function Beat({ desk }: { desk: Desk }) {
           đây?
         </p>
       )}
-      <div className="measure16">
+      <div ref={grid} className="measure16">
         {[0, 1, 2, 3].map((bar) => (
           <div key={bar} className={bar === 3 ? "editBeat" : ""}>
             <strong>
@@ -52,11 +112,8 @@ export function Beat({ desk }: { desk: Desk }) {
             </strong>
             <div>
               {(bar < 3 ? original : data.pads).map((on, i) => {
-                const here =
-                  !!player.playing &&
-                  Math.floor(player.position * 16) === bar * 4 + i;
                 return bar < 3 ? (
-                  <span key={i} data-here={here} data-on={!!on}>
+                  <span key={i} data-here="false" data-on={!!on}>
                     {i + 1}
                   </span>
                 ) : (
@@ -64,9 +121,14 @@ export function Beat({ desk }: { desk: Desk }) {
                     key={i}
                     aria-label={"Vỗ ở phách " + (i + 1)}
                     aria-pressed={!!on}
-                    data-here={here}
+                    data-here="false"
                     data-on={!!on}
-                    onClick={() => toggle(i)}
+                    onPointerDown={(e) => {
+                      if (e.button === 0) toggle(i);
+                    }}
+                    onClick={(e) => {
+                      if (e.detail === 0) toggle(i);
+                    }}
                   >
                     {i + 1}
                   </button>
@@ -122,7 +184,12 @@ export function Beat({ desk }: { desk: Desk }) {
             heard={heard}
             clear={() => heardMask(0)}
             play={(i) =>
-              player.play(groove(i ? data.pads : original), "blind" + i, false)
+              player.play(
+                groove(i ? data.pads : original),
+                "blind" + i,
+                false,
+                [0.75, 1],
+              )
             }
             stop={player.stop}
             error={player.deviceError}

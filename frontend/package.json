@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^6.0.1",
     "lucide-react": "^0.555.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

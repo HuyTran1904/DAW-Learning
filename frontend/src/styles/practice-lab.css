@@ -1,0 +1,1387 @@
+/* ==========================================================================
+   PRACTICE LAB (/practice — Daily.tsx) · PRO-AUDIO VIBRANT DARK
+   100vh Locked 3-Column DAW Grid: ABX Dual Monitor + EQ/FFT + 12-Pad + Coach Dock
+   ========================================================================== */
+
+.practiceRouteStage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.srOnlyPracticeTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Primary 3-Column Studio Console Grid (All 6 sections strictly inside viewport >= 1280px) */
+.daily.studioPracticeLab {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1.24fr) minmax(290px, 0.92fr) !important;
+  grid-template-rows: auto auto auto !important;
+  grid-template-areas:
+    "wave wave coach"
+    "eq drums master"
+    "eq drums quests"
+    "week week week" !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.daily.studioPracticeLab > section.wave {
+  grid-area: wave !important;
+}
+
+.daily.studioPracticeLab > section.coach {
+  grid-area: coach !important;
+}
+
+.daily.studioPracticeLab > section.eq {
+  grid-area: eq !important;
+}
+
+.daily.studioPracticeLab > section.drums {
+  grid-area: drums !important;
+}
+
+.daily.studioPracticeLab > section.master {
+  grid-area: master !important;
+}
+
+.daily.studioPracticeLab > section.quests {
+  grid-area: quests !important;
+}
+
+.daily.studioPracticeLab > footer.weekPanel {
+  grid-area: week !important;
+}
+
+/* Unified Hardware Card Base */
+.daily.studioPracticeLab > section.studioCard {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  padding: 10px 13px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-md) !important;
+  background: linear-gradient(180deg, #151c29 0%, var(--bg-panel) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.daily.studioPracticeLab > section.studioCardMix {
+  border-top: 2px solid rgba(168, 85, 247, 0.65) !important;
+}
+
+.daily.studioPracticeLab > section.studioCardRhythm {
+  border-top: 2px solid rgba(245, 158, 11, 0.65) !important;
+}
+
+.daily.studioPracticeLab > section.studioCardHarmony {
+  border-top: 2px solid rgba(6, 182, 212, 0.65) !important;
+}
+
+.daily.studioPracticeLab > section.studioCardSafe {
+  border-top: 2px solid rgba(16, 185, 129, 0.65) !important;
+}
+
+/* Card Header Strip */
+.studioPracticeLab .studioCardHead {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.studioPracticeLab .studioCardTitleRow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+
+.studioPracticeLab .studioCardHead h2 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+}
+
+.studioPracticeLab .studioCardHead h2 a {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--accent-rhythm-bright) !important;
+  text-decoration: none !important;
+  padding: 2px 7px !important;
+  border-radius: 6px !important;
+  background: var(--accent-rhythm-soft) !important;
+  border: 1px solid var(--accent-rhythm-border) !important;
+}
+
+.studioPracticeLab .studioCardHead small {
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+}
+
+.domainPill {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.domainPill.mix {
+  background: var(--accent-mix-soft);
+  border: 1px solid var(--accent-mix-border);
+  color: #e9d5ff;
+}
+
+.domainPill.rhythm {
+  background: var(--accent-rhythm-soft);
+  border: 1px solid var(--accent-rhythm-border);
+  color: #fde68a;
+}
+
+.domainPill.harmony {
+  background: var(--accent-harmony-soft);
+  border: 1px solid var(--accent-harmony-border);
+  color: #bae6fd;
+}
+
+.domainPill.safe {
+  background: var(--signal-safe-soft);
+  border: 1px solid rgba(16, 185, 129, 0.44);
+  color: #a7f3d0;
+}
+
+/* Compact Numeric Hardware Box (Override legacy vertical label stacking) */
+.studioPracticeLab .studioMetricBox {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 26px !important;
+  width: auto !important;
+  padding: 0 7px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  color: var(--text-secondary) !important;
+  white-space: nowrap !important;
+}
+
+.studioPracticeLab .studioMetricBox input {
+  width: 52px !important;
+  min-width: 44px !important;
+  height: 20px !important;
+  padding: 0 3px !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-align: right !important;
+  box-shadow: none !important;
+}
+
+.studioPracticeLab .studioMetricBox input:disabled {
+  color: var(--text-muted) !important;
+  opacity: 0.7 !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. ABX DUAL WAVEFORM & TRANSPORT CONSOLE
+   -------------------------------------------------------------------------- */
+.studioPracticeLab .abxMetaControls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+.studioPracticeLab .rmsPillBadge {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  background: var(--signal-safe-soft) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  color: #a7f3d0 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+
+.studioPracticeLab a.ownSource {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  background: var(--accent-mix-soft) !important;
+  border: 1px solid var(--accent-mix-border) !important;
+  color: #f5d0fe !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+.studioPracticeLab .proWaveMonitor {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  padding: 9px 10px !important;
+  border-radius: 9px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.studioPracticeLab .proDualWaves {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  gap: 6px !important;
+}
+
+.studioPracticeLab .proWaveLane {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  gap: 3px !important;
+}
+
+.studioPracticeLab .waveLaneHead {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 12px !important;
+  font-size: 10.5px !important;
+}
+
+.studioPracticeLab .waveLaneHead strong {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+.studioPracticeLab .laneTag {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.studioPracticeLab .laneTag.a {
+  background: rgba(56, 189, 248, 0.22);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+}
+
+.studioPracticeLab .laneTag.b {
+  background: rgba(168, 85, 247, 0.22);
+  color: #e9d5ff;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+}
+
+.studioPracticeLab .loopBadge {
+  font-family: var(--font-mono) !important;
+  font-size: 9.5px !important;
+  color: var(--accent-harmony-bright) !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+
+.studioPracticeLab .waveCanvasFrame {
+  position: relative !important;
+  width: 100% !important;
+  height: 40px !important;
+  border-radius: 6px !important;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 12.5%
+    ),
+    #0a0d13 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  overflow: hidden !important;
+}
+
+.studioPracticeLab .waveCanvasFrame svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.studioPracticeLab .loopTint {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  pointer-events: none !important;
+  border-left: 1px solid rgba(56, 189, 248, 0.45) !important;
+  border-right: 1px solid rgba(56, 189, 248, 0.45) !important;
+}
+
+.studioPracticeLab .loopTint.cyanTint {
+  background: rgba(6, 182, 212, 0.08) !important;
+}
+
+.studioPracticeLab .loopTint.violetTint {
+  background: rgba(168, 85, 247, 0.09) !important;
+  border-color: rgba(192, 132, 252, 0.45) !important;
+}
+
+.studioPracticeLab .proWaveTicks {
+  display: flex !important;
+  justify-content: space-between !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 9px !important;
+  color: var(--text-muted) !important;
+  padding: 0 2px !important;
+}
+
+.studioPracticeLab .proDualWaves .needle {
+  position: absolute !important;
+  top: 18px !important;
+  bottom: 14px !important;
+  width: 2px !important;
+  background: #38bdf8 !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85) !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
+
+.studioPracticeLab .proDualWaves .inMark,
+.studioPracticeLab .proDualWaves .outMark {
+  display: none !important;
+}
+
+/* Single-Row Hardware Transport Strip */
+.studioPracticeLab .proTransportStrip {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 8px !important;
+  border-radius: 8px !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.studioPracticeLab .proTransportStrip output {
+  min-width: 74px !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--accent-harmony-bright) !important;
+  white-space: nowrap !important;
+}
+
+.studioPracticeLab .proTransportStrip button {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition: background var(--motion-tactile), border-color var(--motion-tactile), box-shadow var(--motion-tactile) !important;
+}
+
+.studioPracticeLab .proTransportStrip button svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.studioPracticeLab .proTransportStrip button:hover {
+  background: var(--bg-control) !important;
+  border-color: var(--border-active) !important;
+}
+
+.studioPracticeLab .proTransportStrip button.cta {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  background: var(--grad-harmony) !important;
+  border: none !important;
+  color: #041219 !important;
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.36) !important;
+}
+
+.studioPracticeLab .proTransportStrip button[aria-pressed="true"]:not(.cta) {
+  background: var(--accent-harmony-soft) !important;
+  border-color: var(--accent-harmony-border) !important;
+  color: var(--accent-harmony-bright) !important;
+}
+
+/* Custom Styled Pro Range Faders (Zero Raw Browser Sliders) */
+.studioPracticeLab input[type="range"].studioScrubber,
+.studioPracticeLab input[type="range"].studioFader {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  height: 6px !important;
+  border-radius: 999px !important;
+  outline: none !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+}
+
+.studioPracticeLab input[type="range"].studioScrubber {
+  flex: 1 1 auto !important;
+  min-width: 90px !important;
+  background: linear-gradient(
+    90deg,
+    #06b6d4 0%,
+    #a855f7 var(--played, 0%),
+    #222b3e var(--played, 0%),
+    #222b3e 100%
+  ) !important;
+}
+
+.studioPracticeLab input[type="range"].studioScrubber::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 50% !important;
+  background: #f3f5f8 !important;
+  border: 2px solid #38bdf8 !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7) !important;
+}
+
+.studioPracticeLab input[type="range"].volMiniFader {
+  width: 64px !important;
+  height: 5px !important;
+  flex-shrink: 0 !important;
+  background: linear-gradient(
+    90deg,
+    #10b981 0%,
+    #34d399 var(--fill, 64%),
+    #222b3e var(--fill, 64%),
+    #222b3e 100%
+  ) !important;
+}
+
+.studioPracticeLab input[type="range"].volMiniFader::-webkit-slider-thumb,
+.studioPracticeLab input[type="range"].amberFader::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  background: #f3f5f8 !important;
+  border: 2px solid #10b981 !important;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6) !important;
+}
+
+.studioPracticeLab input[type="range"].amberFader {
+  width: 66px !important;
+  height: 5px !important;
+  background: linear-gradient(
+    90deg,
+    #f59e0b 0%,
+    #fbbf24 var(--fill, 0%),
+    #222b3e var(--fill, 0%),
+    #222b3e 100%
+  ) !important;
+}
+
+.studioPracticeLab input[type="range"].amberFader::-webkit-slider-thumb {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.55) !important;
+}
+
+.studioPracticeLab .speedPillSeg {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 2px !important;
+  border-radius: 6px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.studioPracticeLab .speedPillSeg span {
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  cursor: pointer !important;
+}
+
+.studioPracticeLab .speedPillSeg span.activeSpeed {
+  background: var(--bg-control) !important;
+  color: var(--text-primary) !important;
+}
+
+.studioPracticeLab .srOnlySelect,
+.studioPracticeLab .srOnlyProgress {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.studioPracticeLab .volGlyph {
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--text-secondary) !important;
+  flex-shrink: 0 !important;
+}
+
+/* 3 Hardware A / B / X Source Switches */
+.studioPracticeLab .sources.proSourceRow {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  justify-items: stretch !important;
+}
+
+.studioPracticeLab .sources.proSourceRow button.proSourceBtn {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  gap: 10px !important;
+  padding: 8px 11px !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition:
+    background var(--motion-tactile),
+    border-color var(--motion-tactile),
+    box-shadow var(--motion-tactile),
+    transform var(--motion-tactile) !important;
+}
+
+.studioPracticeLab .sources.proSourceRow button.proSourceBtn:hover {
+  background: var(--bg-control) !important;
+  border-color: var(--border-active) !important;
+}
+
+.studioPracticeLab .sources.proSourceRow button.proSourceBtn:active {
+  transform: translateY(1px) !important;
+}
+
+.studioPracticeLab .sourceKeyCap {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  flex-shrink: 0 !important;
+}
+
+.studioPracticeLab .proSourceBtn.srcA .sourceKeyCap {
+  background: rgba(6, 182, 212, 0.16) !important;
+  border: 1px solid rgba(56, 189, 248, 0.42) !important;
+  color: #7dd3fc !important;
+}
+
+.studioPracticeLab .proSourceBtn.srcB .sourceKeyCap {
+  background: rgba(168, 85, 247, 0.16) !important;
+  border: 1px solid rgba(192, 132, 252, 0.44) !important;
+  color: #e9d5ff !important;
+}
+
+.studioPracticeLab .proSourceBtn.srcX .sourceKeyCap {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border: 1px solid rgba(251, 191, 36, 0.48) !important;
+  color: #fde68a !important;
+}
+
+.studioPracticeLab .proSourceBtn.srcA[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(59, 130, 246, 0.22)) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: var(--accent-harmony-glow) !important;
+}
+
+.studioPracticeLab .proSourceBtn.srcB[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(236, 72, 153, 0.22)) !important;
+  border-color: #c084fc !important;
+  box-shadow: var(--accent-mix-glow) !important;
+}
+
+.studioPracticeLab .proSourceBtn.srcX[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(251, 191, 36, 0.18)) !important;
+  border-color: #fbbf24 !important;
+  box-shadow: var(--accent-rhythm-glow) !important;
+}
+
+.studioPracticeLab .sourceTextCol {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  min-width: 0 !important;
+}
+
+.studioPracticeLab .sourceTextCol strong {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+.studioPracticeLab .sourceTextCol small {
+  font-size: 10.5px !important;
+  color: var(--text-secondary) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* ABX Decision Row */
+.studioPracticeLab .answers.proAnswersRow {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.studioPracticeLab .answers.proAnswersRow.isDone {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-medium) !important;
+}
+
+.studioPracticeLab .answers.proAnswersRow button.proChoiceBtn {
+  height: 36px !important;
+  border-radius: 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: filter var(--motion-tactile), border-color var(--motion-tactile), opacity var(--motion-tactile) !important;
+}
+
+.studioPracticeLab .answers.proAnswersRow button.proChoiceBtn.choiceA {
+  background: rgba(6, 182, 212, 0.16) !important;
+  border: 1px solid rgba(56, 189, 248, 0.44) !important;
+  color: #e0f2fe !important;
+}
+
+.studioPracticeLab .answers.proAnswersRow button.proChoiceBtn.choiceB {
+  background: rgba(168, 85, 247, 0.18) !important;
+  border: 1px solid rgba(192, 132, 252, 0.46) !important;
+  color: #f5d0fe !important;
+}
+
+.studioPracticeLab .answers.proAnswersRow button.proChoiceBtn:disabled {
+  opacity: 0.48 !important;
+  cursor: not-allowed !important;
+}
+
+.studioPracticeLab .abxFooterRow {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.studioPracticeLab .listenHint {
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+}
+
+.studioPracticeLab .listenHint span {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--accent-rhythm-bright) !important;
+  font-weight: 600 !important;
+}
+
+.studioPracticeLab .studyRevealBtn {
+  height: 24px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.studioPracticeLab .studyRevealBtn:hover {
+  color: var(--text-primary) !important;
+  border-color: var(--border-active) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. BOTTOM-LEFT: SPECTRUM ANALYZER (EQ)
+   -------------------------------------------------------------------------- */
+.studioPracticeLab .eqControlRow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+.studioPracticeLab .eqStatusBadge {
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  color: var(--text-muted) !important;
+}
+
+.studioPracticeLab .eqStatusBadge.unlocked {
+  background: var(--accent-mix-soft) !important;
+  border-color: var(--accent-mix-border) !important;
+  color: #f5d0fe !important;
+}
+
+.studioPracticeLab .eqBandPill {
+  margin-left: auto !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  background: rgba(168, 85, 247, 0.14) !important;
+  border: 1px solid rgba(168, 85, 247, 0.34) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  color: #e9d5ff !important;
+}
+
+.studioPracticeLab .eq > svg.proEqSvg {
+  width: 100% !important;
+  height: 104px !important;
+  border-radius: 8px !important;
+  background: #0a0d14 !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  display: block !important;
+}
+
+.studioPracticeLab .proFreqScale {
+  display: flex !important;
+  justify-content: space-between !important;
+  font-family: var(--font-mono) !important;
+  font-size: 9px !important;
+  color: var(--text-muted) !important;
+}
+
+.studioPracticeLab .eqActionBar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.studioPracticeLab .eqActionBar button {
+  height: 26px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.studioPracticeLab .eqActionBar button[aria-pressed="true"] {
+  background: var(--accent-mix-soft) !important;
+  border-color: var(--accent-mix-border) !important;
+  color: #f5d0fe !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. BOTTOM-CENTER: 12-PAD DRUM MATRIX (AMBER RHYTHM)
+   -------------------------------------------------------------------------- */
+.studioPracticeLab .drumControlRow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+.studioPracticeLab .studioSwingSlider {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 10.5px !important;
+  color: var(--text-secondary) !important;
+}
+
+.studioPracticeLab .drumUtilBtn {
+  height: 26px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.studioPracticeLab .drumUtilBtn.playBeatBtn {
+  background: var(--accent-rhythm-soft) !important;
+  border-color: var(--accent-rhythm-border) !important;
+  color: #fde68a !important;
+}
+
+.studioPracticeLab .drumUtilBtn.playBeatBtn.active {
+  background: var(--accent-rhythm) !important;
+  color: #140d02 !important;
+  box-shadow: var(--accent-rhythm-glow) !important;
+}
+
+.studioPracticeLab .drumAxisStrip {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 9px !important;
+  color: var(--text-muted) !important;
+  text-align: center !important;
+}
+
+.studioPracticeLab .pads.studioPadMatrix {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  flex: 1 !important;
+}
+
+.studioPracticeLab .pads.studioPadMatrix button.studioPad {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  min-height: 48px !important;
+  padding: 5px 7px !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, #1d2536 0%, #141a26 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  color: var(--text-primary) !important;
+  cursor: pointer !important;
+  transition:
+    background var(--motion-tactile),
+    border-color var(--motion-tactile),
+    box-shadow var(--motion-tactile),
+    transform var(--motion-tactile) !important;
+}
+
+.studioPracticeLab .pads.studioPadMatrix button.studioPad:hover {
+  border-color: var(--accent-rhythm-border) !important;
+  background: #232c40 !important;
+}
+
+.studioPracticeLab .pads.studioPadMatrix button.studioPad[data-playing],
+.studioPracticeLab .pads.studioPadMatrix button.studioPad[data-held],
+.studioPracticeLab .pads.studioPadMatrix button.studioPad:active {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.34), rgba(245, 158, 11, 0.16)) !important;
+  border-color: #fbbf24 !important;
+  box-shadow: var(--accent-rhythm-glow) !important;
+  transform: scale(0.97) !important;
+}
+
+.studioPracticeLab .studioPad .padCode {
+  font-family: var(--font-mono) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: var(--text-muted) !important;
+}
+
+.studioPracticeLab .studioPad .padName {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  line-height: 1.15 !important;
+}
+
+.studioPracticeLab .studioPad .padLedBar {
+  width: 100% !important;
+  height: 3px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.studioPracticeLab .studioPad.primaryHit .padLedBar {
+  background: var(--accent-rhythm) !important;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. RIGHT COACH / INSPECTOR DOCK (Mentor + Ear Mastery + Quests)
+   -------------------------------------------------------------------------- */
+.studioPracticeLab section.coach button {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+.studioPracticeLab .askEar {
+  height: 25px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  background: var(--accent-harmony-soft) !important;
+  border: 1px solid var(--accent-harmony-border) !important;
+  color: #bae6fd !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.studioPracticeLab .mentorArtFrame {
+  height: 76px !important;
+  border-radius: 8px !important;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.22), transparent 68%),
+    #0a0e16 !important;
+  border: 1px solid rgba(168, 85, 247, 0.22) !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+}
+
+.studioPracticeLab .mentorTelemetryGrid {
+  margin-top: auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+
+.studioPracticeLab .mentorTeleChip {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 6px 8px !important;
+  border-radius: 7px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.studioPracticeLab .mentorTeleChip span {
+  font-family: var(--font-mono) !important;
+  font-size: 9px !important;
+  color: var(--text-muted) !important;
+  text-transform: uppercase !important;
+}
+
+.studioPracticeLab .mentorTeleChip strong {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+.studioPracticeLab .mentorArtFrame svg {
+  width: 100% !important;
+  height: 64px !important;
+}
+
+.studioPracticeLab .mentorBadgeRow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.studioPracticeLab .mentorAdvicePill {
+  font-family: var(--font-mono) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: #c084fc !important;
+}
+
+.studioPracticeLab .replayXPill {
+  height: 24px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  background: var(--accent-rhythm-soft) !important;
+  border: 1px solid var(--accent-rhythm-border) !important;
+  color: #fde68a !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.studioPracticeLab section.coach p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.48 !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Ear Mastery 24-LED Meter */
+.studioPracticeLab .masterHeadRow {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+}
+
+.studioPracticeLab .masterBigPct {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: var(--signal-safe-bright) !important;
+  line-height: 1 !important;
+}
+
+.studioPracticeLab .led24Meter {
+  display: grid !important;
+  grid-template-columns: repeat(24, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+  height: 12px !important;
+}
+
+.studioPracticeLab .led24Seg {
+  border-radius: 2px !important;
+  background: var(--bg-control) !important;
+}
+
+.studioPracticeLab .led24Seg.lit {
+  background: var(--signal-safe) !important;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.65) !important;
+}
+
+.studioPracticeLab .led24Seg.lit.mid {
+  background: var(--accent-harmony-bright) !important;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6) !important;
+}
+
+.studioPracticeLab .led24Seg.lit.top {
+  background: var(--accent-mix-bright) !important;
+  box-shadow: 0 0 8px rgba(192, 132, 252, 0.65) !important;
+}
+
+.studioPracticeLab .masterStatRow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 12px !important;
+}
+
+.studioPracticeLab .masterStatRow p {
+  margin: 0 !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.studioPracticeLab .abxExactVal {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 12px !important;
+  color: var(--text-secondary) !important;
+}
+
+.studioPracticeLab .masterFooterRow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  font-size: 11px !important;
+  color: var(--text-muted) !important;
+}
+
+.studioPracticeLab .masterFooterRow a {
+  color: var(--accent-harmony-bright) !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+/* Daily Quests */
+.studioPracticeLab section.quests a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 7px 9px !important;
+  border-radius: 7px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  text-decoration: none !important;
+  font-size: 11.5px !important;
+  transition: border-color var(--motion-tactile), background var(--motion-tactile) !important;
+}
+
+.studioPracticeLab section.quests a:hover {
+  border-color: var(--accent-harmony-border) !important;
+  background: var(--bg-control) !important;
+}
+
+.studioPracticeLab section.quests a b {
+  margin-left: auto !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 10.5px !important;
+  color: var(--accent-rhythm-bright) !important;
+}
+
+.studioPracticeLab .questCheckBadge {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--border-active) !important;
+  font-size: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+.studioPracticeLab .questCheckBadge.checked {
+  background: var(--signal-safe) !important;
+  border-color: var(--signal-safe) !important;
+  color: #031910 !important;
+  font-weight: 800 !important;
+}
+
+/* Slim Week Footer Bar */
+.studioPracticeLab footer.weekPanel {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.studioPracticeLab footer.weekPanel h2 {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: var(--text-secondary) !important;
+}
+
+.studioPracticeLab footer.weekPanel svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--accent-harmony-bright) !important;
+}
+
+.studioPracticeLab footer.weekPanel a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  text-decoration: none !important;
+}
+
+/* Compact Horizontal Secondary Practice Strip (Replaces giant vertical list) */
+.practiceSubStrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.practiceSubStrip h3 {
+  margin: 0 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: var(--text-muted) !important;
+  white-space: nowrap !important;
+}
+
+.practiceSubLinks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.practiceSubLinks a.row {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 4px 9px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  width: auto !important;
+}
+
+.practiceSubLinks a.row:hover {
+  border-color: var(--accent-harmony-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.practiceSubLinks a.row svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+/* Tight Desktop Height Adaptation (1344x756 & 1366x768) so ALL 6 sections stay 100% in viewport */
+@media (max-height: 820px) and (min-width: 1200px) {
+  .daily.studioPracticeLab {
+    gap: 6px !important;
+  }
+
+  .daily.studioPracticeLab > section.studioCard {
+    padding: 7px 10px !important;
+    gap: 5px !important;
+  }
+
+  .studioPracticeLab .waveCanvasFrame {
+    height: 28px !important;
+  }
+
+  .studioPracticeLab .proWaveMonitor {
+    padding: 5px 8px !important;
+    gap: 4px !important;
+  }
+
+  .studioPracticeLab .mentorArtFrame {
+    height: 44px !important;
+  }
+
+  .studioPracticeLab .eq > svg.proEqSvg {
+    height: 76px !important;
+  }
+
+  .studioPracticeLab .pads.studioPadMatrix button.studioPad {
+    min-height: 38px !important;
+    padding: 4px 6px !important;
+  }
+
+  .studioPracticeLab .sources.proSourceRow button.proSourceBtn {
+    padding: 5px 9px !important;
+  }
+
+  .studioPracticeLab .answers.proAnswersRow button.proChoiceBtn {
+    height: 28px !important;
+  }
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 1180px) {
+  .daily.studioPracticeLab {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-areas:
+      "wave wave"
+      "eq drums"
+      "coach master"
+      "quests quests"
+      "week week" !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .daily.studioPracticeLab {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas:
+      "wave"
+      "coach"
+      "eq"
+      "drums"
+      "master"
+      "quests"
+      "week" !important;
+  }
+
+  .studioPracticeLab .sources.proSourceRow {
+    grid-template-columns: 1fr !important;
+  }
+
+  .studioPracticeLab .pads.studioPadMatrix {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .studioPracticeLab .drumAxisStrip {
+    display: none !important;
+  }
+}

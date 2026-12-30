@@ -28,7 +28,7 @@ export function scopeHint(basis:string,category?:string):string{
   return "Chưa xác minh được lời giảng từ dữ kiện hiện có. Giữ hướng dẫn trên máy.";
 }
 // Each tab has separate question and file contexts. Never persist the tokens.
-const contexts={chat:crypto.randomUUID().replaceAll("-",""),inspect:crypto.randomUUID().replaceAll("-","")};
+const contexts={project:crypto.randomUUID().replaceAll("-",""),chat:crypto.randomUUID().replaceAll("-",""),inspect:crypto.randomUUID().replaceAll("-","")};
 export function studyHeader(source:keyof typeof contexts){
   return {"x-teacher15":"preview","x-study15":contexts[source]};
 }
@@ -85,7 +85,8 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
   const [draft,preview]=useState(ticket),[busy,wait]=useState(false);
   const pending=useRef<AbortController|null>(null);
   const current=useRef(ticket?.id);
-  const owner=["MIDI","WAV"].includes(ticket?.preview.intent??"")?contexts.inspect:contexts.chat;
+  const project=ticket?.preview.basis==="project"
+  const owner=project?contexts.project:["MIDI","WAV"].includes(ticket?.preview.intent??"")?contexts.inspect:contexts.chat;
   const first=useRef<HTMLElement>(null);
   // Move focus on a successful follow-up commit, before the learner can
   // tab to a new control. A deferred callback can steal their next Enter.
@@ -111,7 +112,7 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
   if(!draft)return <small>Trả lời trên máy · lượt này thiếu căn cứ chia sẻ hoặc cần giữ riêng.</small>;
   const p=draft.preview,id=draft.id;
   async function submit(){
-    if(!s||pending.current)return;
+    if(!s||pending.current||project&&!s.active&&!s.simulation)return;
     const c=new AbortController();pending.current=c;wait(true);say("Đang dùng Gemini…");
     try{
       const g=s.active?s:await call<Status>("/grant",{scope:"daily",operation:"approve"},c.signal);
@@ -164,13 +165,13 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
         <p className="hint15" key={step}>{step}</p>)}
       <p>{p.facts.join(" · ")}</p>
       <details><summary>Xem dữ liệu gửi Google</summary>
-        <pre>{JSON.stringify(p,null,2)}</pre>
+        {project?<p>{p.intent} · {p.level} · {p.steps.join(" ")} · {p.follow?"Xin ví dụ dễ hơn":"Kèm mã lượt ngẫu nhiên và mã thao tác"}</p>:<pre>{JSON.stringify(p,null,2)}</pre>}
         <small>Không gửi câu gốc, tệp hoặc sổ học. Nội dung ở gói miễn phí có thể được Google dùng để cải thiện dịch vụ.</small>
       </details>
       {s&&<small>{s.active?s.remaining+" lượt còn lại · hết hạn "+new Date(s.expires*1000).toLocaleString("vi-VN"):"Tối đa 6 lượt trong 24 giờ · trần 0,10 USD"} · dự phòng {s.estimate.toFixed(6)} USD mỗi lượt, chịu hạn mức tháng.</small>}
       {more}
       {busy?<button type="button" onClick={()=>{pending.current?.abort();pending.current=null;wait(false);say("Đã dừng chờ. Lượt đã gửi có thể tính phí.")}}>Hủy gửi</button>:
-        s&&(s.configured||s.simulation)?<button className="cta" type="button" disabled={!!msg||s.active&&!s.remaining||!s.active&&s.scope==="matrix"} onClick={()=>void submit()}>
+        s&&project&&!s.active&&!s.simulation?<small>Chưa cấp quyền dùng hằng ngày. Giữ hướng dẫn trên máy.</small>:s&&(s.configured||s.simulation)?<button className="cta" type="button" disabled={!!msg||s.active&&!s.remaining||!s.active&&s.scope==="matrix"} onClick={()=>void submit()}>
           {s.active?"Xác nhận gửi Gemini":"Duyệt dùng hằng ngày và gửi"}</button>:<small>Chưa có khóa · tiếp tục học trên máy.</small>}
     </>}
     {result&&!a&&hint&&p.goal!=="selection"&&<p className="hint15">{hint}</p>}
@@ -182,7 +183,7 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
       <p><b>Giả thuyết</b> · {a.hypothesis}</p>
       <b>Thử trên bản sao</b><p>{a.exercise}</p>
       <p><b>Tự kiểm</b> · {a.self_check} {a.follow_up}</p>
-      <small>Giới hạn · {a.uncertainty} · Căn cứ {p.ids.join(", ")}</small>
+      <small>Giới hạn · {a.uncertainty} · Căn cứ {project?"Tình huống và kết quả tự báo":p.ids.join(", ")}</small>
       {more}
     </section>}
     {result&&<small>{result.audit.ms} ms · {result.audit.provider==="mock"?"Mô phỏng, không tính phí":result.audit.held?"Đang giữ dự phòng":"Ước tính "+(result.audit.usd??0).toFixed(6)+" USD"} · {s?"còn "+s.remaining+" lượt":"chưa cập nhật được số lượt"}</small>}

@@ -1,5 +1,7 @@
 # Phòng thực hành nghe và sửa bản phối trên PC
 
+Đây là hướng dẫn ở mốc v17. Đọc [Coach dự án v17.1–v18](COACH-PRACTICE-PC.md) để dùng bước **Thử C và chọn bản giao**, tự kiểm A, B hoặc C và ôn theo sổ học.
+
 Chặng v16.1 và v17 trên `feature/project-learning-pc`, nền `8b3d899d8177d6422faf0c90064feb0657d9fb7e`. Không đổi phiên bản phát hành. Chỉ cần PC, Edge, Python 3.11 và Node 22. Xem [cài đặt Windows](v15/SETUP-WINDOWS.md) nếu chưa có môi trường. Không cần API key.
 
 ## Mở trên Windows

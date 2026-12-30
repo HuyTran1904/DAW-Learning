@@ -1,3 +1,4 @@
+import { DeliveryChoice } from "./DeliveryChoice";
 import { Showcase } from "./Showcase17";
 import { useState } from "react";
 import { transfer, completed } from "./practice17";
@@ -302,23 +303,11 @@ export function Brief({ desk }: { desk: Desk }) {
                 ]}
               />
             )}
-            {i === 4 && <DeliveryFiles desk={desk} />}
-            {i === 4 && v.refC && v.after === "Giữ bản C" && (
-              <button
-                disabled={
-                  desk.busy ||
-                  desk.reading ||
-                  !!v.refPack ||
-                  missing.some((g) => !g.startsWith("tự kiểm lại"))
-                }
-                onClick={() =>
-                  desk.change(withFields(data, { refPack: v.refC }))
-                }
-              >
-                {v.refPack
-                  ? "Đã tự kiểm gói giao theo C của bản " + v.refPack
-                  : "Tôi đã mở lại gói giao cho C hiện tại"}
-              </button>
+            {i === 4 && (
+              <>
+                <DeliveryChoice desk={desk} />
+                <DeliveryFiles desk={desk} />
+              </>
             )}
             {i === 4 && (
               <p role="note">
@@ -364,9 +353,8 @@ export function Brief({ desk }: { desk: Desk }) {
         <strong>Minh chứng trong sổ</strong>
         <p>
           {log?.versions.length ?? 0} lần lưu · {data.waves.length} WAV khác nội
-          dung có số đo ·{" "}
-          {missing.length ? "Bảng kê chưa đủ" : "Bảng kê tự kiểm"} · Không có
-          duyệt từ khách hay thanh toán.
+          dung có số đo · {missing.length ? "Bảng kê chưa đủ" : "Đủ bảng kê"} ·
+          Không có duyệt từ khách hay thanh toán.
         </p>
         <small>
           Không đếm số tệp hoặc số bản lưu thành số tác phẩm. Phiếu của từng

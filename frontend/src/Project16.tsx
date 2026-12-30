@@ -1,4 +1,5 @@
 import { nextAction } from "./practice17";
+import { ProjectCoach } from "./ProjectCoach";
 import { AudioSession } from "./AudioSession";
 import { useEffect, useRef, useState } from "react";
 import { Link, useBlocker, useLocation } from "react-router-dom";
@@ -33,6 +34,7 @@ export default function Project16({ kind }: { kind: Kind }) {
 
 function Editor({ kind }: { kind: Kind }) {
   const route = useLocation();
+  const [coaching, coach] = useState(!!route.state?.workCoach);
   const [recent] = useState<ProjectKey | undefined>(() => {
     const key = route.state?.workKey;
     return key?.kind === kind &&
@@ -48,7 +50,10 @@ function Editor({ kind }: { kind: Kind }) {
   const [data, set] = useState<WorkData>(idea);
   const [dirty, mark] = useState(false);
   const [busy, wait] = useState(!!recent);
-  const [reading, measuring] = useState(false);
+  const [readingWave, measuring] = useState(false);
+  const [deliveryBusy, setDelivery] = useState(false);
+  const reading = readingWave || deliveryBusy;
+  const [session, newSession] = useState(0);
   const [linked, link] = useState(false);
   const [message, say] = useState("");
   const [error, fail] = useState("");
@@ -125,7 +130,7 @@ function Editor({ kind }: { kind: Kind }) {
         (log.key.profile !== next.key.profile ||
           log.key.project !== next.key.project) &&
         (data.answers.some((a) =>
-          ["legacy", "refAB", "refC"].includes(a.key),
+          ["legacy", "refAB", "refC", "finalSlot", "coachId"].includes(a.key),
         ) ||
           (kind === "brief" &&
             data.answers.some(
@@ -154,6 +159,7 @@ function Editor({ kind }: { kind: Kind }) {
         clash(true);
         return;
       }
+      newSession((n) => n + 1);
       accept(next, dirty && !discard);
     } catch {
       fail(
@@ -192,7 +198,7 @@ function Editor({ kind }: { kind: Kind }) {
           const latestSaved = result.versions.at(-1)!;
           const retained = current.answers.map((a) => {
             if (
-              !["refAB", "refC", "refPack"].includes(a.key) ||
+              !["refAB", "refC", "refPack", "coachRef"].includes(a.key) ||
               a.value !== String(latestSaved.revision)
             )
               return a;
@@ -249,9 +255,16 @@ function Editor({ kind }: { kind: Kind }) {
     change,
     save,
     measuring,
+    setDelivery,
+    deliveryBusy,
   };
   return (
-    <div className="work16">
+    <div
+      className={
+        "work16" +
+        (coaching && log && (!needsLink || linked) ? " focusCoach" : "")
+      }
+    >
       <div className="workBar">
         <Link to="/today">← Hôm nay</Link>
         <span>Phòng thực hành · Lưu trên PC</span>
@@ -275,7 +288,7 @@ function Editor({ kind }: { kind: Kind }) {
         <p role="status">Đang đọc dự án…</p>
       ) : (
         <fieldset disabled={busy && !pending.current}>
-          {kind === "beat" && <Beat desk={desk} />}
+          {kind === "beat" && !coaching && <Beat desk={desk} />}
           {log && (
             <div className="workBar">
               <strong>
@@ -285,6 +298,14 @@ function Editor({ kind }: { kind: Kind }) {
               <button disabled={busy} onClick={() => setShow(!show)}>
                 Đổi dự án
               </button>
+              {["beat", "demo", "brief"].includes(kind) && (
+                <button
+                  disabled={busy || reading || (needsLink && !linked)}
+                  onClick={() => coach(true)}
+                >
+                  Coach dự án
+                </button>
+              )}
             </div>
           )}
           {(!log || show) && (
@@ -338,27 +359,42 @@ function Editor({ kind }: { kind: Kind }) {
             </label>
           )}
           <fieldset
-            key={JSON.stringify(log?.key)}
+            key={session + JSON.stringify(log?.key)}
             disabled={needsLink && !linked}
           >
             <AudioSession>
-              {log && (
+              {coaching && log && (!needsLink || linked) ? (
+                <ProjectCoach
+                  key={session}
+                  desk={desk}
+                  close={() => coach(false)}
+                />
+              ) : (
                 <>
-                  <p>
-                    <strong>Tiếp theo · </strong>
-                    {nextAction(data, kind)}
-                  </p>
-                  <LegacyLink desk={desk} />
+                  {log && (
+                    <>
+                      <p>
+                        <strong>Tiếp theo · </strong>
+                        {nextAction(data, kind)}
+                      </p>
+                      <LegacyLink desk={desk} />
+                    </>
+                  )}
+                  {log && kind === "demo" && <Demo desk={desk} />}
+                  {log && kind === "brief" && <Brief desk={desk} />}
+                  {log && (kind === "free" || kind === "paid") && (
+                    <Engagement desk={desk} />
+                  )}
                 </>
-              )}
-              {log && kind === "demo" && <Demo desk={desk} />}
-              {log && kind === "brief" && <Brief desk={desk} />}
-              {log && (kind === "free" || kind === "paid") && (
-                <Engagement desk={desk} />
               )}
             </AudioSession>
           </fieldset>
           <div className="workBar workSave">
+            {coaching && (
+              <small className="pcKeys">
+                1 / 2 · đổi bản{kind === "beat" ? "  |  " : "  |  L · lặp  |  "}Space · phát  |  Esc · dừng
+              </small>
+            )}
             {log && (
               <button
                 className="action10"
@@ -414,11 +450,28 @@ function Editor({ kind }: { kind: Kind }) {
                           .map((p) => (p ? "Vỗ" : "Nghỉ"))
                           .join(" / ")}
                   </p>
-                  {previous.data.answers.map((a) => (
-                    <p key={a.key}>
-                      {answerLabel(a.key)} · {a.value}
-                    </p>
-                  ))}
+                  {previous.data.answers
+                    .filter(
+                      (a) =>
+                        ![
+                          "coachPair",
+                          "coachId",
+                          "coachSkill",
+                          "coachNext",
+                          "coachPage",
+                          "coachOther",
+                          "coachScene",
+                          "coachHide",
+                          "finalDigest",
+                          "vocalFile",
+                          "instrumentalFile",
+                        ].includes(a.key),
+                    )
+                    .map((a) => (
+                      <p key={a.key}>
+                        {answerLabel(a.key)} · {a.value}
+                      </p>
+                    ))}
                   {previous.data.waves.map((w) => (
                     <p key={w.slot}>
                       WAV {w.slot} · {w.seconds} giây · {w.digest.slice(0, 8)}

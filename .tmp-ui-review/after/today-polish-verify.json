@@ -1,0 +1,19 @@
+{
+  "verify": {
+    "pills": [
+      "Pop R&B · 108.0 BPM",
+      "Làm beat",
+      "Bạn đang có gì hoặc muốn tập gì?Theo sổ và lịch ônChưa càiMới dùng FL StudioKhông nghe tiếngVòng lặpBố cụcBản thuLời bị chìm khi phốiKiểm kick và bassĐổi hòa âmTập nhận việcLuyện tai riêng",
+      "Đổi mục tiêu"
+    ],
+    "abxSub": "Nghe A và B rồi tìm bản giống X.",
+    "bentoVals": [
+      "—",
+      "—",
+      "—"
+    ],
+    "corrVal": "Chưa đo",
+    "clapStripHeight": 68
+  },
+  "consoleErrors": []
+}

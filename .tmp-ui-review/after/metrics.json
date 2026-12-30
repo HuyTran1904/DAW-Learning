@@ -1,0 +1,219 @@
+{
+  "metrics": [
+    {
+      "url": "/today",
+      "viewportH": 900,
+      "scrollH": 1317,
+      "scrollW": 1440,
+      "overflowY": true,
+      "overflowX": false,
+      "asideW": 68,
+      "headerH": 52,
+      "bodyBg": "rgb(7, 7, 9)",
+      "bodyFont": "\"Be Vietnam Pro\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "loadedFonts": [
+        "Be Vietnam Pro:400",
+        "Be Vietnam Pro:600",
+        "Be Vietnam Pro:700",
+        "JetBrains Mono:400",
+        "JetBrains Mono:500",
+        "JetBrains Mono:600",
+        "JetBrains Mono:700"
+      ],
+      "file": "01-today.png"
+    },
+    {
+      "url": "/learn",
+      "viewportH": 900,
+      "scrollH": 5974,
+      "scrollW": 1440,
+      "overflowY": true,
+      "overflowX": false,
+      "asideW": 68,
+      "headerH": 52,
+      "bodyBg": "rgb(7, 7, 9)",
+      "bodyFont": "\"Be Vietnam Pro\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "loadedFonts": [
+        "Be Vietnam Pro:400",
+        "Be Vietnam Pro:600",
+        "Be Vietnam Pro:700",
+        "JetBrains Mono:400",
+        "JetBrains Mono:500",
+        "JetBrains Mono:600",
+        "JetBrains Mono:700"
+      ],
+      "file": "02-skill-map.png"
+    },
+    {
+      "url": "/learn/self",
+      "viewportH": 900,
+      "scrollH": 4277,
+      "scrollW": 1440,
+      "overflowY": true,
+      "overflowX": false,
+      "asideW": 68,
+      "headerH": 52,
+      "bodyBg": "rgb(7, 7, 9)",
+      "bodyFont": "\"Be Vietnam Pro\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "loadedFonts": [
+        "Be Vietnam Pro:400",
+        "Be Vietnam Pro:600",
+        "Be Vietnam Pro:700",
+        "JetBrains Mono:400",
+        "JetBrains Mono:500",
+        "JetBrains Mono:600",
+        "JetBrains Mono:700"
+      ],
+      "file": "03-selfstudy-index.png"
+    },
+    {
+      "url": "/learn/self/Z01.01",
+      "viewportH": 900,
+      "scrollH": 902,
+      "scrollW": 1440,
+      "overflowY": true,
+      "overflowX": false,
+      "asideW": 68,
+      "headerH": 52,
+      "bodyBg": "rgb(7, 7, 9)",
+      "bodyFont": "\"Be Vietnam Pro\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "loadedFonts": [
+        "Be Vietnam Pro:400",
+        "Be Vietnam Pro:600",
+        "Be Vietnam Pro:700",
+        "JetBrains Mono:400",
+        "JetBrains Mono:500",
+        "JetBrains Mono:600",
+        "JetBrains Mono:700"
+      ],
+      "file": "04-selfstudy-lesson.png"
+    },
+    {
+      "url": "/practice",
+      "viewportH": 900,
+      "scrollH": 902,
+      "scrollW": 1440,
+      "overflowY": true,
+      "overflowX": false,
+      "asideW": 68,
+      "headerH": 52,
+      "bodyBg": "rgb(7, 7, 9)",
+      "bodyFont": "\"Be Vietnam Pro\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "loadedFonts": [
+        "Be Vietnam Pro:400",
+        "Be Vietnam Pro:600",
+        "Be Vietnam Pro:700",
+        "JetBrains Mono:400",
+        "JetBrains Mono:500",
+        "JetBrains Mono:600",
+        "JetBrains Mono:700"
+      ],
+      "dailySections": [
+        {
+          "cls": "wave",
+          "top": 63,
+          "bottom": 505,
+          "inViewport": true
+        },
+        {
+          "cls": "coach",
+          "top": 63,
+          "bottom": 505,
+          "inViewport": true
+        },
+        {
+          "cls": "eq",
+          "top": 515,
+          "bottom": 817,
+          "inViewport": true
+        },
+        {
+          "cls": "drums",
+          "top": 515,
+          "bottom": 817,
+          "inViewport": true
+        },
+        {
+          "cls": "master",
+          "top": 515,
+          "bottom": 663,
+          "inViewport": true
+        },
+        {
+          "cls": "quests",
+          "top": 673,
+          "bottom": 817,
+          "inViewport": true
+        }
+      ],
+      "file": "05-daily-practice.png"
+    },
+    {
+      "url": "/studio/analyze",
+      "viewportH": 900,
+      "scrollH": 902,
+      "scrollW": 1440,
+      "overflowY": true,
+      "overflowX": false,
+      "asideW": 68,
+      "headerH": 52,
+      "bodyBg": "rgb(7, 7, 9)",
+      "bodyFont": "\"Be Vietnam Pro\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "loadedFonts": [
+        "Be Vietnam Pro:400",
+        "Be Vietnam Pro:600",
+        "Be Vietnam Pro:700",
+        "JetBrains Mono:400",
+        "JetBrains Mono:500",
+        "JetBrains Mono:600",
+        "JetBrains Mono:700"
+      ],
+      "file": "06-mixcoach-analyzer.png"
+    },
+    {
+      "url": "/practice/triad",
+      "viewportH": 900,
+      "scrollH": 902,
+      "scrollW": 1440,
+      "overflowY": true,
+      "overflowX": false,
+      "asideW": 68,
+      "headerH": 52,
+      "bodyBg": "rgb(7, 7, 9)",
+      "bodyFont": "\"Be Vietnam Pro\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "loadedFonts": [
+        "Be Vietnam Pro:400",
+        "Be Vietnam Pro:600",
+        "Be Vietnam Pro:700",
+        "JetBrains Mono:400",
+        "JetBrains Mono:500",
+        "JetBrains Mono:600",
+        "JetBrains Mono:700"
+      ],
+      "file": "07-piano-roll.png"
+    },
+    {
+      "url": "/studio",
+      "viewportH": 900,
+      "scrollH": 2349,
+      "scrollW": 1440,
+      "overflowY": true,
+      "overflowX": false,
+      "asideW": 68,
+      "headerH": 52,
+      "bodyBg": "rgb(7, 7, 9)",
+      "bodyFont": "\"Be Vietnam Pro\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "loadedFonts": [
+        "Be Vietnam Pro:400",
+        "Be Vietnam Pro:600",
+        "Be Vietnam Pro:700",
+        "JetBrains Mono:400",
+        "JetBrains Mono:500",
+        "JetBrains Mono:600",
+        "JetBrains Mono:700"
+      ],
+      "file": "08-studio-hub.png"
+    }
+  ],
+  "consoleErrors": []
+}

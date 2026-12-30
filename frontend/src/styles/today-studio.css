@@ -1,0 +1,1555 @@
+/* ==========================================================================
+   TODAY STUDIO WORKSPACE (/today — TodayWorkspace.tsx)
+   Pro-Audio Vibrant Dark · Zero Dead Space · Above-the-Fold Sound First
+   ========================================================================== */
+
+.todayStudioWorkspace {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.todayStudioWorkspace .srOnly {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. COMPACT 2-COLUMN HERO CARD (.study10.todayHeroCard ~255px)
+   -------------------------------------------------------------------------- */
+.study10.todayHeroCard {
+  position: relative;
+  padding: 16px 18px !important;
+  margin: 0 !important;
+  border-radius: 13px !important;
+  background:
+    radial-gradient(540px 220px at 82% 18%, rgba(6, 182, 212, 0.08), transparent 72%),
+    radial-gradient(420px 200px at 14% 0%, rgba(245, 158, 11, 0.06), transparent 70%),
+    linear-gradient(180deg, #141a27 0%, var(--bg-panel) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 28px rgba(0, 0, 0, 0.3) !important;
+}
+
+.study10.todayHeroCard > .journey10.todayHeroGrid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.study10.todayHeroCard.isLoading > .journey10 {
+  padding: 14px !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.todayHeroLeft {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.todayEyebrowRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.amberPulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-rhythm-bright);
+  box-shadow: 0 0 8px var(--accent-rhythm);
+}
+
+.todayEyebrow {
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--accent-rhythm-bright) !important;
+}
+
+.todayHeroLeft h2 {
+  margin: 0 !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+  color: var(--text-primary) !important;
+}
+
+.todayHeroLeft p.heroSubtitle {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: var(--text-secondary) !important;
+  max-width: 62ch !important;
+}
+
+.heroBookContext,
+.heroStepStatus {
+  font-size: 11px !important;
+  color: var(--accent-harmony-bright) !important;
+}
+
+/* Single-Row Configuration Pill Strip */
+.heroConfigPillBar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.cfgPill {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 27px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  border-radius: 7px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+.cfgPill.amber {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.38) !important;
+  color: #fde68a !important;
+}
+
+.cfgPill.selectPill {
+  padding: 0 4px !important;
+}
+
+.cfgPill.selectPill select {
+  height: 24px !important;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  outline: none !important;
+  width: auto !important;
+  max-width: 175px !important;
+}
+
+.cfgPill.selectPill select option {
+  background: #141a26;
+  color: var(--text-primary);
+}
+
+button.cfgPill.goalTriggerBtn {
+  border-style: dashed !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: var(--text-primary) !important;
+  cursor: pointer !important;
+  transition: border-color var(--motion-tactile), background var(--motion-tactile) !important;
+}
+
+button.cfgPill.goalTriggerBtn:hover {
+  border-color: var(--accent-rhythm-bright) !important;
+  background: rgba(245, 158, 11, 0.12) !important;
+}
+
+button.cfgPill.goalTriggerBtn svg {
+  width: 12.5px;
+  height: 12.5px;
+  color: var(--accent-rhythm-bright);
+}
+
+p.heroCompactHint {
+  margin: 0 !important;
+  padding: 5px 10px !important;
+  border-radius: 7px !important;
+  background: rgba(6, 182, 212, 0.08) !important;
+  border: 1px solid rgba(56, 189, 248, 0.24) !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  color: #bae6fd !important;
+}
+
+/* Primary Warm Champagne-Amber CTA & Secondary Buttons */
+.heroCtaRow.links10 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  margin-top: 2px !important;
+}
+
+.study10.todayHeroCard a.action10.heroPrimaryCta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  background: var(--grad-champagne) !important;
+  border: none !important;
+  color: #140d02 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.32) !important;
+  transition: filter var(--motion-tactile), transform var(--motion-tactile) !important;
+}
+
+.study10.todayHeroCard a.action10.heroPrimaryCta:hover {
+  filter: brightness(1.07) !important;
+}
+
+.study10.todayHeroCard a.action10.heroPrimaryCta svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.study10.todayHeroCard a.heroSecondaryBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 9px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-primary) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: border-color var(--motion-tactile), background var(--motion-tactile) !important;
+}
+
+.study10.todayHeroCard a.heroSecondaryBtn:hover {
+  background: var(--bg-control) !important;
+  border-color: var(--border-active) !important;
+}
+
+.study10.todayHeroCard a.heroGhostLink {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 30px !important;
+  padding: 0 9px !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+.study10.todayHeroCard a.heroGhostLink:hover {
+  color: var(--text-primary) !important;
+  border-color: var(--accent-harmony-border) !important;
+}
+
+/* Right Column inside Hero: Interactive Mini Studio Deck */
+.todayMiniStudio {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 11px 13px !important;
+  border-radius: 11px !important;
+  background: #0b0f17 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  min-width: 0 !important;
+}
+
+.miniStudioTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.miniPlayTrigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 7px !important;
+  background: rgba(6, 182, 212, 0.14) !important;
+  border: 1px solid rgba(56, 189, 248, 0.4) !important;
+  color: #e0f7ff !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: background var(--motion-tactile), box-shadow var(--motion-tactile) !important;
+}
+
+.miniPlayTrigger:hover,
+.miniPlayTrigger.isPlaying {
+  background: rgba(6, 182, 212, 0.25) !important;
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.28) !important;
+}
+
+.miniPlayTrigger svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.miniStudioReadout {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.miniStudioReadout output {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-harmony-bright);
+}
+
+.miniMuteBtn {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  cursor: pointer !important;
+}
+
+.miniMuteBtn.isMuted {
+  border-color: rgba(239, 68, 68, 0.5) !important;
+  color: #fca5a5 !important;
+}
+
+.miniMuteBtn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.miniCanvasStage {
+  position: relative;
+  height: 82px;
+  border-radius: 8px;
+  background: #080b11;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.miniCanvasStage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.miniCanvasHud {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  font-size: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.miniStemRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.miniStemBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 28px !important;
+  padding: 0 6px !important;
+  border-radius: 7px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: opacity var(--motion-tactile), filter var(--motion-tactile) !important;
+}
+
+.miniStemBtn .stemDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.miniStemBtn.amber {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border: 1px solid rgba(245, 158, 11, 0.42) !important;
+  color: #fde68a !important;
+}
+.miniStemBtn.amber .stemDot {
+  background: #fbbf24;
+}
+
+.miniStemBtn.cyan {
+  background: rgba(6, 182, 212, 0.15) !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  color: #bae6fd !important;
+}
+.miniStemBtn.cyan .stemDot {
+  background: #38bdf8;
+}
+
+.miniStemBtn.violet {
+  background: rgba(168, 85, 247, 0.16) !important;
+  border: 1px solid rgba(192, 132, 252, 0.45) !important;
+  color: #f3e8ff !important;
+}
+.miniStemBtn.violet .stemDot {
+  background: #e879f9;
+}
+
+.miniStemBtn.isOff {
+  opacity: 0.36 !important;
+  filter: grayscale(0.5);
+}
+
+.miniStudioTelemetry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.miniStudioTelemetry a {
+  color: var(--accent-harmony-bright) !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+
+/* Goal Popover Form (6 Selects) */
+form.todayGoalPopover {
+  margin-top: 12px !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  background: #0d121c !important;
+  border: 1px solid var(--accent-rhythm-border) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.goalPopoverGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.goalPopoverGrid label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+}
+
+.goalPopoverGrid select {
+  height: 30px !important;
+  padding: 0 8px !important;
+  border-radius: 7px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+}
+
+.goalPopoverActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.goalApplyBtn {
+  height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: 7px !important;
+  background: var(--grad-champagne) !important;
+  border: none !important;
+  color: #140d02 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+.goalSkipBtn {
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 7px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. ROW 2: CONSOLE ABX (LEFT) + DAILY WARMUP (RIGHT) — ABOVE / AT THE FOLD
+   -------------------------------------------------------------------------- */
+.todayConsoleSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(320px, 0.94fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Left Card: Console ABX with Mini Bell EQ + A/B/X + Rotary Dial + Signal Meter */
+section.hero.todayAbxConsoleCard {
+  display: grid !important;
+  grid-template-columns: minmax(195px, 0.95fr) minmax(240px, 1.15fr) 152px !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+  padding: 15px 16px !important;
+  margin: 0 !important;
+  border-radius: 13px !important;
+  background: linear-gradient(180deg, #141a27 0%, var(--bg-panel) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+.abxLeftCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  min-width: 0;
+}
+
+.abxEyebrow {
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #7dd3fc !important;
+}
+
+.abxLeftCol h2 {
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  color: var(--text-primary) !important;
+}
+
+.abxCountAccent {
+  color: var(--accent-rhythm-bright);
+}
+
+.abxSubtitle {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  color: var(--text-secondary) !important;
+}
+
+.abxQuickFeedback {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(192, 132, 252, 0.36);
+  color: #f3e8ff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.abxActionFooter {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+section.hero.todayAbxConsoleCard a.cta.abxPrimaryLink {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: 8px !important;
+  background: #1a2234 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: border-color var(--motion-tactile), background var(--motion-tactile) !important;
+}
+
+section.hero.todayAbxConsoleCard a.cta.abxPrimaryLink:hover {
+  background: var(--bg-control) !important;
+  border-color: var(--accent-harmony-bright) !important;
+}
+
+section.hero.todayAbxConsoleCard a.cta.abxPrimaryLink svg {
+  width: 13px;
+  height: 13px;
+}
+
+.abxSampleClapBtn {
+  height: 34px !important;
+  padding: 0 11px !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.abxSampleClapBtn:hover {
+  color: var(--text-primary) !important;
+  border-color: var(--border-active) !important;
+}
+
+/* Center Zone: Mini Bell EQ Curve + A/B/X Switcher */
+.abxCenterDeck {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: #0b0e16;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  min-width: 0;
+}
+
+.miniEqPlotBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.miniEqTopMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.eqBellTag {
+  color: #f472b6;
+  font-weight: 700;
+}
+
+.eqQTag {
+  color: var(--text-muted);
+}
+
+.miniEqSvg {
+  width: 100%;
+  height: 98px;
+  display: block;
+}
+
+.miniAbxSwitchRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.miniAbxKey {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  height: 29px !important;
+  padding: 0 6px !important;
+  border-radius: 7px !important;
+  background: #151c2b !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 11.5px !important;
+  cursor: pointer !important;
+  transition: border-color var(--motion-tactile), background var(--motion-tactile), box-shadow var(--motion-tactile) !important;
+}
+
+.miniAbxKey span {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.miniAbxKey.srcA.active {
+  background: rgba(6, 182, 212, 0.22) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.26) !important;
+}
+
+.miniAbxKey.srcB.active {
+  background: rgba(236, 72, 153, 0.22) !important;
+  border-color: #f472b6 !important;
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.28) !important;
+}
+
+.miniAbxKey.srcX {
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+.miniAbxKey.srcX strong {
+  color: #fbbf24;
+}
+
+.miniAbxKey.srcX.active {
+  background: rgba(245, 158, 11, 0.24) !important;
+  border-color: #fbbf24 !important;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.28) !important;
+}
+
+.miniAbxGuessRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.miniAbxGuessRow button {
+  height: 26px !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  background: #101521 !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.miniAbxGuessRow button:hover {
+  border-color: var(--border-active) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Right Zone: Precision Tick-Ring Rotary Dial + 12-Segment Studio Signal Meter */
+.abxRightHardware {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.abxDialUnit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.abxDialSvg {
+  width: 78px;
+  height: 78px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+.abxDialCaption {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.abxDialCaption small {
+  color: var(--text-secondary);
+}
+
+.abxDialCaption strong {
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.abxSignalMeter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.abxMeterTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.abxMeterTop small {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #b5bfd1;
+}
+
+.abxMeterTop span {
+  color: #c8d1e1;
+  font-weight: 600;
+}
+
+.abxMeterSegments {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  height: 22px;
+  padding: 3.5px;
+  border-radius: 6px;
+  background: #0c1018;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.abxMeterSegments .seg {
+  border-radius: 2px;
+  background: #243047;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.abxMeterSegments .seg.headroomSlot {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+.abxMeterSegments .seg.on.emerald {
+  background: var(--signal-safe-bright);
+  border-color: #6ee7b7;
+  box-shadow: 0 0 7px rgba(16, 185, 129, 0.65);
+}
+
+.abxMeterSegments .seg.on.amber {
+  background: var(--accent-rhythm-bright);
+  border-color: #fde68a;
+  box-shadow: 0 0 7px rgba(245, 158, 11, 0.65);
+}
+
+.abxMeterTicks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 600;
+  color: #9ca6b8;
+}
+
+/* Right Card of Row 2: Daily Warmup Checklist (section.plan.todayWarmupCard) */
+section.plan.todayWarmupCard {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 9px !important;
+  padding: 15px 16px !important;
+  margin: 0 !important;
+  border-radius: 13px !important;
+  background: linear-gradient(180deg, #141a27 0%, var(--bg-panel) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.warmupTopHead {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.warmupTopHead .radialGauge {
+  width: 44px !important;
+  height: 44px !important;
+  flex-shrink: 0 !important;
+}
+
+.warmupTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.warmupEyebrow {
+  font-family: var(--font-mono) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--text-muted) !important;
+}
+
+.warmupTitleGroup h2 {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+.warmupGoalTag {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.warmup4SegBar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  height: 4px;
+}
+
+.warmup4SegBar span {
+  border-radius: 999px;
+  background: #232b3d;
+}
+
+.warmup4SegBar span.done {
+  background: var(--signal-safe-bright);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+}
+
+.warmupChecklist {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.warmupChecklist a.warmupRow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 7px 4px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+  text-decoration: none !important;
+  transition: color var(--motion-tactile) !important;
+}
+
+.warmupChecklist a.warmupRow:hover {
+  color: var(--accent-harmony-bright) !important;
+}
+
+.warmupRow .rowDot {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #1b2334;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.warmupRow.isDone .rowDot {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: var(--signal-safe-bright);
+  color: var(--signal-safe-bright);
+}
+
+.warmupRow .rowDot svg {
+  width: 10px;
+  height: 10px;
+}
+
+.warmupRow .rowName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.warmupRow b {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--signal-safe-bright);
+}
+
+.warmupFooterBar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.warmupTimeCluster {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.warmupTimeCluster strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.warmupTimeSep {
+  color: var(--text-muted);
+}
+
+.warmupFooterBar .journal,
+.warmupFooterBar .journal .tools {
+  display: contents !important;
+}
+
+.warmupFooterBar .journal small {
+  order: 2 !important;
+  display: inline !important;
+  margin: 0 !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11.5px !important;
+  color: var(--text-secondary) !important;
+}
+
+.warmupFooterBar .journal [role="status"] {
+  order: 3 !important;
+  font-size: 11px !important;
+  color: var(--signal-safe-bright) !important;
+}
+
+.warmupFooterBar .journal button {
+  order: 4 !important;
+  margin-left: auto !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: 8px !important;
+  background: rgba(245, 158, 11, 0.15) !important;
+  border: 1px solid rgba(251, 191, 36, 0.5) !important;
+  color: #fde68a !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+
+.warmupFooterBar .journal button:hover {
+  background: rgba(245, 158, 11, 0.25) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. ROW 3: SINGLE-ROW HORIZONTAL 3-ZONE 16-STEP CLAP STRIP (.todayClapStrip)
+   -------------------------------------------------------------------------- */
+section.todayClapStrip {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.25fr) auto auto !important;
+  align-items: center !important;
+  gap: 18px !important;
+  padding: 11px 16px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, #131926 0%, var(--bg-panel) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.clapLeftCluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.clapPillBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #7dd3fc;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.clapPillBadge.ok {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #6ee7b7;
+}
+
+.clapPillBadge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.clapStripSummary {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  color: var(--text-primary) !important;
+  min-width: 0;
+}
+
+.clap16Cells {
+  display: grid;
+  grid-template-columns: repeat(16, 15px);
+  gap: 5px;
+  justify-content: center;
+}
+
+.step16Cell {
+  height: 24px;
+  border-radius: 5px;
+  background: #1a2131;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.step16Cell.kickBeat {
+  background: #242e44;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.step16Cell.clapLocked {
+  background: linear-gradient(180deg, #34d399, #06b6d4);
+  border-color: #6ee7b7;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+}
+
+.step16Cell.clapLate {
+  background: linear-gradient(180deg, #fbbf24, #f59e0b);
+  border-color: #fde68a;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+}
+
+.clapStripActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recapPlayBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 32px !important;
+  padding: 0 13px !important;
+  border-radius: 8px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-active) !important;
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+.recapPlayBtn svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.clapResultLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-secondary) !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.clapResultLink:hover {
+  color: var(--text-primary) !important;
+}
+
+.clapResultLink svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   4. ROW 4: EQUAL-HEIGHT 3-COLUMN BENTO GRID (.todayBentoGrid)
+   -------------------------------------------------------------------------- */
+.todayBentoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.todayBentoCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #141a27 0%, var(--bg-panel) 100%);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.bentoTopHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bentoEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bentoEyebrow.violet {
+  color: #d8b4fe;
+}
+.bentoEyebrow.amber {
+  color: #fbbf24;
+}
+.bentoEyebrow.cyan {
+  color: #38bdf8;
+}
+
+.bentoSparkIcon {
+  width: 15px;
+  height: 15px;
+  color: #e879f9;
+}
+
+.bentoBadgePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.bentoBadgePill.violet {
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  color: #e9d5ff;
+}
+
+.bentoBadgePill.amber {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+}
+
+.bentoBadgePill.streak {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fde68a;
+}
+
+.bentoBadgePill.streak svg {
+  width: 12px;
+  height: 12px;
+  color: #fb923c;
+}
+
+.todayBentoCard h4 {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--text-primary) !important;
+}
+
+.todayBentoCard p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.48 !important;
+  color: var(--text-secondary) !important;
+}
+
+.bentoMetricBoxes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.metricMiniTile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: #0c1018;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.metricMiniTile small {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.metricMiniTile strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cyanVal {
+  color: #38bdf8 !important;
+}
+.emeraldVal {
+  color: #34d399 !important;
+}
+.amberVal {
+  color: #fbbf24 !important;
+}
+.mutedVal {
+  color: var(--text-muted) !important;
+}
+
+.bentoPhaseMeter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.bentoPhaseMeter .phaseTrack {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: #1c2436;
+  overflow: hidden;
+}
+
+.bentoPhaseMeter .phaseTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #06b6d4, #34d399);
+}
+
+/* Song 10-Stage Segmented Bar & List */
+.song10SegBar {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  height: 5px;
+}
+
+.song10SegBar span {
+  border-radius: 999px;
+  background: #222b3d;
+}
+
+.song10SegBar span.lit {
+  background: var(--accent-rhythm-bright);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+}
+
+.songStageList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.songStageList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.songStageList em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Weekly Capsule Temperature Bars (T2 - CN) */
+.weekCapsuleGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.weekCapsuleCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.capsuleTube {
+  width: 100%;
+  max-width: 28px;
+  height: 54px;
+  border-radius: 8px;
+  background: #0c1018;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.capsuleTube span {
+  width: 100%;
+  border-radius: 6px;
+  background: #1d2536;
+}
+
+.weekCapsuleCol.isToday .capsuleTube {
+  border-color: rgba(251, 191, 36, 0.5);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.16);
+}
+
+.weekCapsuleCol.isToday .capsuleTube span,
+.weekCapsuleCol.hasMins .capsuleTube span {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+}
+
+.weekCapsuleCol small {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.weekCapsuleCol.isToday small {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.weekTotalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.weekTotalRow strong {
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+
+.bentoActionLink {
+  margin-top: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+.bentoActionLink.violet {
+  color: #e879f9 !important;
+}
+.bentoActionLink.amber {
+  color: #fbbf24 !important;
+}
+.bentoActionLink.cyan {
+  color: #38bdf8 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVE BREAKPOINTS (Tablet & 390px Mobile — Zero Horizontal Scroll!)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1240px) {
+  .study10.todayHeroCard > .journey10.todayHeroGrid,
+  .todayConsoleSplit {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 1180px) {
+  section.todayClapStrip {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 980px) {
+  section.hero.todayAbxConsoleCard {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .abxRightHardware {
+    flex-direction: row;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    padding-left: 0;
+    padding-top: 10px;
+    gap: 14px;
+  }
+
+  .todayBentoGrid,
+  .goalPopoverGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clap16Cells {
+    grid-template-columns: repeat(8, 1fr);
+    width: 100%;
+  }
+}

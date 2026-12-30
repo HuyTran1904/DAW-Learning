@@ -57,8 +57,32 @@ export function BlindRound({
         aria-label="Nghe ẩn tên"
         ref={dialog}
         onClose={stop}
+        onKeyDown={(e) => {
+          if (
+            e.repeat ||
+            e.ctrlKey ||
+            e.metaKey ||
+            e.altKey ||
+            (e.target as Element).closest("input,select,textarea")
+          )
+            return;
+          if (e.key === "1" || e.key === "2") {
+            e.preventDefault();
+            play(order[Number(e.key) - 1]);
+          }
+          if (e.key === " " && !(e.target as Element).closest("button")) {
+            e.preventDefault();
+            stop();
+          }
+        }}
       >
         <h2>Nghe cùng một câu</h2>
+        <small data-heard={heard === 3 ? "both" : heard ? "one" : "none"}>
+          {heard === 3
+            ? "Đã phát có tín hiệu ở hai phương án"
+            : "Để mỗi phương án phát một đoạn có tiếng. Nếu chưa được, kiểm tra tắt tiếng và chọn vùng khác."}{" "}
+          Ứng dụng không biết mức loa thực tế.
+        </small>
         <p>
           Nghe cả hai rồi chỉ ra chỗ thay đổi. Bạn thích cách nào là chuyện
           riêng, không có điểm cho sở thích.

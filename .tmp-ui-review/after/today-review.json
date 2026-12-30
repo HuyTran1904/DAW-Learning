@@ -1,0 +1,60 @@
+{
+  "topMetrics": {
+    "docScrollH": 900,
+    "docScrollW": 1440,
+    "topBar": {
+      "top": 1,
+      "bottom": 55,
+      "width": 1338,
+      "height": 54
+    },
+    "progressPill": {
+      "top": 16,
+      "bottom": 42,
+      "width": 179,
+      "height": 26
+    },
+    "heroCard": {
+      "top": 67,
+      "bottom": 368,
+      "width": 1302,
+      "height": 301
+    },
+    "abxCard": {
+      "top": 380,
+      "bottom": 710,
+      "width": 776,
+      "height": 330
+    },
+    "warmupCard": {
+      "top": 380,
+      "bottom": 710,
+      "width": 514,
+      "height": 330
+    },
+    "shortcutStrip": {
+      "top": 867,
+      "bottom": 901,
+      "width": 1338,
+      "height": 34
+    },
+    "railAllVisibleTop": true,
+    "railCount": 10
+  },
+  "bottomMetrics": {
+    "scrollerScrollTop": 267,
+    "scrollerScrollH": 1079,
+    "railAllVisibleAfterScroll": true,
+    "bentoBottom": 849,
+    "stripTop": 867,
+    "stripDoesNotOverlapBento": true
+  },
+  "smokeActions": {
+    "miniStudioPlayed": true,
+    "abxFeedback": "Chính xác · X khớp B (Bell 3.2 kHz)",
+    "selectCountWhenOpen": 6,
+    "goalBtnAfter": "Đổi mục tiêu",
+    "logged15Min": true
+  },
+  "consoleErrors": []
+}

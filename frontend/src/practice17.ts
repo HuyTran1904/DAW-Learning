@@ -77,9 +77,15 @@ export function repeats(log: WorkLog) {
   const kind = log.key.kind;
   if (kind === "free" || kind === "paid") return [];
   const first = log.versions.find((r) => completed(r.data, kind));
-  if (!first) return [];
-  return transfer[kind].map((task, i) => {
-    const at = reviewAt(Date.parse(first.saved), !!i);
+  const practice = log.practice;
+  const saved = [first?.saved, practice?.first].filter(Boolean).sort()[0];
+  if (!saved) return [];
+  const tasks =
+    practice?.first && !practice.hidden
+      ? [practice.transfer, practice.review]
+      : transfer[kind];
+  return tasks.map((task, i) => {
+    const at = reviewAt(Date.parse(saved), !!i);
     return { task, at, label: i ? "7 ngày" : "48 giờ" };
   });
 }

@@ -1,3 +1,4 @@
+import { checkDelivery } from "./handoff";
 import type { WorkData, WaveProof } from "./models";
 import { answers, present, withFields, type Fields, type Kind } from "./work16";
 
@@ -76,6 +77,35 @@ function signature(data: WorkData, kind: Kind, isC: boolean) {
 }
 // A reference is an immutable snapshot, never the last saved form by default.
 export function reconcile(before: WorkData, next: WorkData, kind: Kind) {
+  const v = answers(next),
+    old = answers(before);
+  const isC = (v.coachPair || old.coachPair) === "C";
+  const changed =
+    kind === "beat"
+      ? before.pads.join("") !== next.pads.join("")
+      : signature(before, kind, isC) !== signature(next, kind, isC) ||
+        (!isC &&
+          (v.coachControl !== old.coachControl ||
+            v.coachOffset !== old.coachOffset)) ||
+        (old.coachPair !== v.coachPair && !!old.coachPair);
+  if (changed) {
+    if (kind !== "beat" && v.coachId && old.blindNote === v.blindNote)
+      next = withFields(next, { blindNote: "" });
+    if (
+      v.coachId === old.coachId &&
+      v.coachId &&
+      (old.coachRef || old.coachResult)
+    ) {
+      next = withFields(next, {
+        coachRef: "",
+        coachCheck: "yes",
+        coachResult: "",
+        coachDecision: "",
+        coachReason: "",
+        coachBalanced: "",
+      });
+    }
+  }
   if (kind !== "brief" && kind !== "demo") return next;
   let result = next;
   for (const c of [false, true]) {
@@ -88,31 +118,16 @@ export function reconcile(before: WorkData, next: WorkData, kind: Kind) {
       result = withFields(result, { [key]: "" });
     }
   }
-  if (answers(before).refC && !answers(result).refC)
-    result = withFields(result, { vocalFile: "", instrumentalFile: "" });
-  const old = answers(before),
-    v = answers(result);
-  if (
-    v.refPack &&
-    (v.refPack !== v.refC ||
-      [
-        "vocalFile",
-        "instrumentalFile",
-        "vocalTest",
-        "instrumentalTest",
-        "stemTest",
-        "stemPlan",
-        "material",
-      ].some((key) => old[key] !== v[key]))
-  )
-    result = withFields(result, { refPack: "" });
-  return result;
+  return checkDelivery(before, result);
 }
 export function freshDraft(data: WorkData) {
   return {
     ...data,
     answers: data.answers.filter(
-      (a) => !/^r[12]_|^ref(AB|C|Pack)$|^(vocal|instrumental)File$/.test(a.key),
+      (a) =>
+        !/^final|^coach|^r[12]_|^ref(AB|C|Pack)$|^(vocal|instrumental)File$/.test(
+          a.key,
+        ),
     ),
   };
 }

@@ -76,7 +76,36 @@ Tránh các từ chỉnh, tăng, giảm, hạ, nâng, kéo, xóa, bỏ qua, ch�
 Không đưa lời khuyên về bất kỳ vấn đề nào khác. Mỗi câu từ tám đến hai mươi từ, tự nhiên và dễ hiểu."""
 
 
+def practice_choices(p:Packet) -> dict[str,tuple[str,...]]:
+    """Closed questions and listening cues. No ability to introduce new evidence."""
+    questions={
+        "voice":"Bạn còn nghe được chữ cuối khi nghe cả câu không?",
+        "clap":"Bạn muốn gõ tay ở phách nào để kiểm lại?",
+        "loop":"Bạn còn đếm đều qua chỗ chuyển đoạn không?",
+        "bass":"Bạn muốn giữ tiếng ngân ở chỗ nào trong nhịp?",
+        "harmony":"Bạn muốn giữ cảm giác căng ở nốt nào?",
+        "level":"Khi đổi thứ tự nghe bạn còn nhận ra chỗ khác nào?",
+    }
+    return {
+        "hypothesis":("Có thể bạn đang chú ý cả câu thay vì từng nhịp.",
+                      "Có thể thứ tự nghe ảnh hưởng đến lựa chọn của bạn."),
+        "explanation":("So từng chỗ giúp tai nhận ra sự khác biệt.",
+                       "Nghe thêm câu khác giúp kiểm xem ý ban đầu còn nguyên.",
+                       "Hãy hình dung tiếng bước chân đều khi đếm thầm."),
+        "exercise":("Thử ngân theo một đoạn ngắn.","Thử gõ theo nhịp khi nghe lại cùng một câu."),
+        "self_check":("Đảo thứ tự nghe rồi kiểm lại.","Nghe cả câu rồi ghi điều còn chưa rõ."),
+        "follow_up":(questions[p.goal],"Bạn nhận ra điểm khác ở đâu?",
+                     "Bạn muốn giữ điều gì nếu phải chọn lại?"),
+        "uncertainty":("Cảm giác còn tùy đoạn nhạc.","Chưa có bản thu để đối chiếu trực tiếp."),
+    }
+
+
 def instruction(p:Packet) -> str:
+    if p.basis=="project":
+        return ("Chọn lời hướng dẫn tiếng Việt từ danh sách từng trường theo chủ đề và mức hỗ trợ. "
+                "Nếu chưa phân biệt được, ưu tiên cách nghe lại đơn giản. Khi có đánh đổi, hỏi ưu tiên. "
+                "Chọn câu hỏi cụ thể theo tình huống nếu chưa có kết quả. Không đánh giá tệp. "
+                "Giữ nguyên thứ tự các mảng dữ kiện và hành động.")
     if p.intent=="sidechain":
         focus=("Mục tiêu là để tiếng trầm nhường chỗ lúc trống vào. Chưa có bản thu. "
                "Không chẩn đoán che lấp. Chỉ nêu giả thuyết trong hypothesis. "
@@ -531,6 +560,8 @@ def validate(packet:Packet, data:dict) -> Lesson:
     texts=[getattr(lesson,key) for key in FIELDS]
     for index,text in enumerate(texts):
         guidance_scope(packet,FIELDS[index],text)
+        if packet.basis=="project" and text not in practice_choices(packet)[FIELDS[index]]:
+            raise ScopeViolation(FIELDS[index],"project_evidence")
         if packet.basis in ("gain","uncertain"):
             if category:=level_violation(text,packet.basis=="uncertain"):
                 detail=vocabulary_class(text) if category=="level_vocabulary" else ""
@@ -664,6 +695,9 @@ def payload(p:Packet) -> dict:
             props[key]["description"]+=" Chọn cụm từ phù hợp và chỉ nối bằng từ trong danh sách. Gợi ý gồm "+groups+"."
             props[key].update(type="array",minItems=6,maxItems=word_limit(p,key),
                               items={"type":"string","enum":level_words(p,key)})
+    if p.basis=="project":
+        for key,choices in practice_choices(p).items():
+            props[key]["enum"]=list(choices)
     for k,v in (("interpreted_intent",p.intent),("revision",p.revision)):
         props[k]["enum"]=[v]
     for k,values in (("action_ids",p.preview()["actions"]),("evidence_ids",p.ids),("claims",p.facts)):

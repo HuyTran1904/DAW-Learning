@@ -1,9 +1,9 @@
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { claimPlayback, observePlayback } from "./playbackFocus";
-import { KitPicker } from "./KitPicker";
-import { variants, kits } from "./drums10";
 import { nextAction } from "./plan";
 import { MixCoach } from "./MixCoach";
+import { DailyDrums } from "./DailyDrums";
+import { DailyEqualizer } from "./DailyEqualizer";
 import { Link, useLocation, useNavigationType } from "react-router-dom";
 import {
   SkipBack,
@@ -17,15 +17,15 @@ import {
   Repeat2,
 } from "lucide-react";
 import { MIN_PLAY_MS, sources } from "./playback";
-import { Deck, initial, keys, pads, type Band } from "./deck";
+import { Deck } from "./deck";
 import type { Library, DailyTrial as Trial } from "./models";
 import { request } from "./http";
 import "./daily.css";
 import "./console.css";
+import "./styles/practice-lab.css";
 
 const WAVE_BARS = 240;
 const TIME_TICKS = ["0.00s", "0.50s", "1.00s", "1.50s", "2.00s", "2.50s", "3.00s", "3.50s", "4.00s"];
-const PAD_CODES = ["A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5", "B6"];
 
 function wave(clip: AudioBuffer, scale: number) {
   const d = clip.getChannelData(0);
@@ -41,404 +41,6 @@ function wave(clip: AudioBuffer, scale: number) {
     const x = (i * 480) / WAVE_BARS + 1;
     return `M${x.toFixed(1)} ${(28 - peak).toFixed(1)}v${(2 * peak).toFixed(1)}`;
   }).join("");
-}
-
-function smoothSpectrumPath(points: readonly [number, number][]): string {
-  if (!points.length) return "";
-  if (points.length === 1) return `M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
-  let d = `M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
-  for (let i = 0; i < points.length - 1; i++) {
-    const p0 = points[Math.max(0, i - 1)];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[Math.min(points.length - 1, i + 2)];
-    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
-    const cp1y = Math.max(2, Math.min(98, p1[1] + (p2[1] - p0[1]) / 6));
-    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
-    const cp2y = Math.max(2, Math.min(98, p2[1] - (p3[1] - p1[1]) / 6));
-    d += ` C${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-  }
-  return d;
-}
-
-function classifyBandName(hz: number): string {
-  if (hz < 60) return "Sub";
-  if (hz < 250) return "Bass";
-  if (hz < 600) return "Low-Mid";
-  if (hz < 4500) return "High-Mid";
-  return "Air";
-}
-
-function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
-  const [kit, setKit] = useState(deck.kit);
-  const [beat, run] = useState(false),
-    [tempo, bpm] = useState(deck.rate),
-    [swing, set] = useState(deck.swing);
-  const frame = useRef(0);
-  function light() {
-    cancelAnimationFrame(frame.current);
-    const { mask, pending } = deck.padLights();
-    root.current
-      ?.querySelectorAll("button")
-      .forEach((b, i) =>
-        b.toggleAttribute("data-playing", !!(mask & (1 << i))),
-      );
-    if (pending) frame.current = requestAnimationFrame(light);
-  }
-  const tap = useRef(0),
-    root = useRef<HTMLDivElement>(null);
-  function rate(n: number) {
-    deck.rate = Math.min(220, Math.max(40, n));
-    bpm(deck.rate);
-  }
-  useLayoutEffect(() => {
-    function press(e: KeyboardEvent) {
-      if (document.querySelector("dialog[open]")) return;
-      if (
-        e.shiftKey ||
-        e.ctrlKey ||
-        e.altKey ||
-        e.metaKey ||
-        e.repeat ||
-        (e.target as HTMLElement).matches(
-          "input,textarea,select,[contenteditable]",
-        )
-      )
-        return;
-      const i = keys.indexOf(e.key.toLowerCase());
-      if (e.key.length === 1 && i >= 0) {
-        const button = root.current?.querySelectorAll("button")[i];
-        button?.setAttribute("data-held", "");
-        button?.click();
-      }
-    }
-    function release(e: KeyboardEvent) {
-      const i = keys.indexOf(e.key.toLowerCase());
-      root.current?.querySelectorAll("button")[i]?.removeAttribute("data-held");
-    }
-    function reset() {
-      cancelAnimationFrame(frame.current);
-      root.current?.querySelectorAll("button").forEach((b) => {
-        b.removeAttribute("data-playing");
-        b.removeAttribute("data-held");
-      });
-      run(false);
-    }
-    window.addEventListener("keyup", release);
-    window.addEventListener("keydown", press);
-    window.addEventListener("deckstop", reset);
-    return () => {
-      cancelAnimationFrame(frame.current);
-      window.removeEventListener("keyup", release);
-      window.removeEventListener("keydown", press);
-      window.removeEventListener("deckstop", reset);
-    };
-  }, []);
-  return (
-    <section className="drums">
-      <div className="atelierCardHead">
-        <h2>
-          Hộp trống 12-Pad · Drum Matrix
-          <KitPicker deck={deck} pause={pause} active={kit} apply={setKit} />
-          <Link to="/studio">16 bước →</Link>
-        </h2>
-      </div>
-      <div className="strip atelierDrumMetaStrip">
-        <label className="inlineMetricInput">
-          BPM:
-          <input
-            aria-label="Tempo"
-            type="number"
-            min={40}
-            max={220}
-            key={tempo}
-            defaultValue={tempo}
-            onBlur={(e) => rate(+e.target.value || 100)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") e.currentTarget.blur();
-            }}
-          />
-        </label>
-        <label className="inlineMetricInput swingInline">
-          Swing {swing}%
-          <input
-            type="range"
-            max={45}
-            value={swing}
-            onChange={(e) => {
-              deck.swing = +e.target.value;
-              set(deck.swing);
-            }}
-          />
-        </label>
-        <button
-          className="drumUtilBtn"
-          onClick={() => {
-            const now = performance.now();
-            if (tap.current && now - tap.current < 1600)
-              rate(Math.round(60000 / (now - tap.current)));
-            tap.current = now;
-          }}
-        >
-          Tap Tempo
-        </button>
-        <button
-          className="drumUtilBtn"
-          aria-pressed={beat}
-          onClick={() => {
-            pause();
-            claimPlayback(deck);
-            try {
-              if (beat) deck.silence();
-              else deck.sequence();
-              light();
-              run(deck.beat !== undefined);
-            } catch {
-              deck.error("Kiểm tra thiết bị âm thanh rồi bấm phát lại.");
-            }
-          }}
-        >
-          {beat ? "Dừng nhịp" : "Phát nhịp"}
-        </button>
-      </div>
-      <div className="drumMatrixAxisCols" aria-hidden="true">
-        {[...keys.slice(0, 6)].map((k, idx) => (
-          <span key={k}>KEY {k.toUpperCase()}/{keys[idx + 6].toUpperCase()}</span>
-        ))}
-      </div>
-      <div ref={root} className="pads">
-        {pads.map((n, i) => (
-          <button
-            key={n}
-            aria-keyshortcuts={keys[i]}
-            onClick={() => {
-              pause();
-              if (deck.beat !== undefined) deck.silence();
-              run(false);
-              claimPlayback(deck);
-              deck.hit(i, undefined, deck.kit, true);
-              light();
-            }}
-          >
-            <strong className="padCode" aria-hidden="true">
-              {PAD_CODES[i]} · {keys[i].toUpperCase()}
-            </strong>
-            <span className="padName">{i === 5 ? variants.accent[kits[kit][5]] : n}</span>
-            <span
-              className={"padLedBar" + (i < 2 || i === 6 ? " warmLed" : "")}
-              aria-hidden="true"
-            />
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Equalizer({
-  deck,
-  trial,
-  play,
-}: {
-  deck: Deck;
-  trial: Trial;
-  play: (i: number) => void;
-}) {
-  const [band, set] = useState(initial),
-    [curve, draw] = useState<number[]>([]),
-    undo = useRef<Band[]>([]);
-  const open = !!trial.answer;
-  useEffect(() => {
-    draw(deck.band(band));
-  }, [deck, band]);
-  function apply(b: Band, remember = true) {
-    if (remember) undo.current.push(band);
-    set(b);
-  }
-  const clamp = (n: number, min: number, max: number) =>
-    Math.min(max, Math.max(min, n));
-  function drag(e: React.PointerEvent<SVGSVGElement>) {
-    if (!open || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    apply(
-      {
-        ...band,
-        hz: Math.round(
-          20 *
-            Math.pow(
-              deck.nyquist / 20,
-              clamp((e.clientX - r.left) / r.width, 0, 1),
-            ),
-        ),
-        db:
-          Math.round(
-            clamp(12 - (24 * (e.clientY - r.top)) / r.height, -12, 12) * 10,
-          ) / 10,
-      },
-      false,
-    );
-  }
-
-  // Smooth decimated spectrum curve (24 anchor points across 0..320)
-  const stride = Math.max(1, Math.floor(trial.spectrum.length / 24));
-  const sampled: [number, number][] = [];
-  for (let i = 0; i < trial.spectrum.length; i += stride) {
-    const end = Math.min(trial.spectrum.length, i + stride);
-    let avg = 0;
-    for (let j = i; j < end; j++) avg += trial.spectrum[j];
-    avg /= end - i;
-    const x = (i / Math.max(1, trial.spectrum.length - 1)) * 320;
-    const y = clamp((-avg * 100) / 90, 8, 94);
-    sampled.push([x, y]);
-  }
-  if (sampled.length && sampled[sampled.length - 1][0] < 319) {
-    const lastV = trial.spectrum[trial.spectrum.length - 1] ?? -60;
-    sampled.push([320, clamp((-lastV * 100) / 90, 8, 94)]);
-  }
-  const smoothLine = smoothSpectrumPath(sampled);
-  const smoothArea = smoothLine ? `${smoothLine} L320 100 L0 100 Z` : "";
-  const nodeX = (320 * Math.log(band.hz / 20)) / Math.log(deck.nyquist / 20);
-  const nodeY = 50 - (band.db * 50) / 12;
-
-  return (
-    <section className="eq">
-      <div className="atelierCardHead">
-        <h2>Phân tích phổ tần · Spectrum Analyzer</h2>
-        <small>
-          {open
-            ? "Logarithmic Real-Time FFT · Đã mở EQ tương tác"
-            : "Logarithmic Real-Time FFT (20Hz – 20kHz) · Khóa EQ khi thi"}
-        </small>
-      </div>
-      <div className="atelierEqTelemetry">
-        <div className="strip eqCompactInputs">
-          {(["hz", "db", "q"] as const).map((k, i) => (
-            <label key={k}>
-              {["Hz", "dB", "Q"][i]}
-              <input
-                disabled={!open}
-                type="number"
-                min={[20, -12, 0.1][i]}
-                max={[deck.nyquist, 12, 12][i]}
-                step={i ? 0.1 : 1}
-                key={String(open) + band[k]}
-                defaultValue={open ? band[k] : ""}
-                placeholder={["2500", "0.0", "1.0"][i]}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") e.currentTarget.blur();
-                }}
-                onBlur={(e) => {
-                  if (e.target.validity.valid && e.target.value)
-                    apply({ ...band, [k]: +e.target.value });
-                  else e.target.value = String(band[k]);
-                }}
-              />
-            </label>
-          ))}
-          <span className="eqBandReadout" aria-hidden="true">
-            Band: <b>{open ? classifyBandName(band.hz) : "Ẩn (ABX)"}</b>
-          </span>
-        </div>
-      </div>
-      <svg
-        aria-label="Phổ tần số của A"
-        viewBox="0 0 320 100"
-        preserveAspectRatio="none"
-        style={{ touchAction: open ? "none" : "auto" }}
-        onPointerDown={(e) => {
-          if (open) {
-            undo.current.push(band);
-            e.currentTarget.setPointerCapture(e.pointerId);
-            drag(e);
-          }
-        }}
-        onPointerMove={drag}
-      >
-        <defs>
-          <linearGradient id="atelierDailyEqFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#e8cb99" stopOpacity="0.34" />
-            <stop offset="70%" stopColor="#d6b27c" stopOpacity="0.09" />
-            <stop offset="100%" stopColor="#d6b27c" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        {smoothArea && <path fill="url(#atelierDailyEqFill)" stroke="none" d={smoothArea} />}
-        {smoothLine && (
-          <path
-            fill="none"
-            stroke="#e3c088"
-            strokeWidth="1.6"
-            d={smoothLine}
-          />
-        )}
-        <g fill="#7c7d88" fontSize="8.5">
-          <text x="316" y="12" textAnchor="end">0</text>
-          <text x="316" y="38" textAnchor="end">-20</text>
-          <text x="316" y="66" textAnchor="end">-40</text>
-          <text x="316" y="95" textAnchor="end">-60</text>
-        </g>
-        {open && (
-          <>
-            <polyline
-              fill="none"
-              stroke="#f6e4c4"
-              strokeWidth="1.8"
-              points={curve
-                .map((v, i) => i * 2 + "," + (50 - (v * 50) / 12))
-                .join(" ")}
-            />
-            <line
-              x1={nodeX}
-              x2={nodeX}
-              y1={nodeY}
-              y2={100}
-              stroke="rgba(232, 203, 153, 0.55)"
-              strokeWidth="1"
-            />
-            <circle
-              cx={nodeX}
-              cy={nodeY}
-              r="4.6"
-              fill="#f6e4c4"
-              stroke="#12100c"
-              strokeWidth="1.2"
-            >
-              <title>
-                {band.hz} Hz · {band.db} dB · Q {band.q}
-              </title>
-            </circle>
-          </>
-        )}
-      </svg>
-      <div className="ticks atelierFreqScale" aria-hidden="true">
-        {["20", "50", "100", "200", "500", "1k", "2k", "5k", "10k", "20kHz"].map((lbl) => (
-          <span key={lbl}>{lbl}</span>
-        ))}
-      </div>
-      {open && (
-        <div className="strip eqActionBar">
-          <button
-            aria-pressed={deck.selected === 3 && !!deck.source}
-            onClick={() => play(3)}
-          >
-            Nghe EQ
-          </button>
-          <button
-            aria-pressed={deck.selected === 0 && !!deck.source}
-            onClick={() => play(0)}
-          >
-            Bypass
-          </button>
-          <button
-            disabled={!undo.current.length}
-            onClick={() => apply(undo.current.pop()!, false)}
-          >
-            Hoàn tác
-          </button>
-          <button onClick={() => apply(initial)}>Đặt lại</button>
-        </div>
-      )}
-    </section>
-  );
 }
 
 export function Daily({ data }: { data: Library }) {
@@ -460,7 +62,8 @@ export function Daily({ data }: { data: Library }) {
   const [playing, mark] = useState(-1),
     [loop, repeat] = useState(true),
     [bounds, range] = useState([0, 4]),
-    [speedVal, setSpeedVal] = useState(1);
+    [speedVal, setSpeedVal] = useState(1),
+    [volPct, setVolPct] = useState(64);
   const retries = useRef(new Map<number, () => void>());
   const seek = useRef<HTMLInputElement>(null),
     clock = useRef<HTMLOutputElement>(null),
@@ -705,19 +308,19 @@ export function Daily({ data }: { data: Library }) {
 
   return (
     <>
-      <div className="daily atelierDailyConsole">
-        <section className="wave">
-          <div className="atelierWaveHeader">
-            <div className="atelierWaveTitleGroup">
+      <div className="daily studioPracticeLab">
+        <section className="wave studioCard studioCardHarmony">
+          <div className="studioCardHead">
+            <div className="studioCardTitleRow">
+              <span className="domainPill harmony" aria-hidden="true">
+                ABX LAB
+              </span>
               <h2>Nhận biết thay đổi EQ · ABX</h2>
-              <small className="atelierWaveSub">
-                Thử nghiệm mù ABX · Kiểm tra dải tần Mid-High (0,5 giây mỗi bản)
-              </small>
             </div>
-            <div className="strip limits">
+            <div className="strip limits abxMetaControls">
               {bounds.map((v, i) => (
-                <label key={i}>
-                  {i ? "Cuối" : "Đầu"} (s)
+                <label key={i} className="studioMetricBox">
+                  <span>{i ? "Cuối" : "Đầu"} (s)</span>
                   <input
                     type="number"
                     min={0}
@@ -761,34 +364,31 @@ export function Daily({ data }: { data: Library }) {
             </div>
           </div>
 
-          <div className="monitor atelierDualMonitor">
-            <div className="waves atelierSplitWaves">
+          <div className="monitor proWaveMonitor">
+            <div className="waves proDualWaves">
               {waves.map((w, i) => (
-                <div key={i} className={"atelierWaveTrack " + (i ? "trackB" : "trackA")}>
-                  <div className="waveTrackHead" aria-hidden="true">
+                <div key={i} className={"proWaveLane " + (i ? "trackB" : "trackA")}>
+                  <div className="waveLaneHead" aria-hidden="true">
                     <strong>
+                      <span className={"laneTag " + (i ? "b" : "a")}>
+                        {i ? "B" : "A"}
+                      </span>
                       {i === 0
-                        ? "Source A (Gốc)"
+                        ? "Source A · Bản gốc"
                         : done
-                          ? "Source B (−6 dB @ 2.5 kHz Cut)"
-                          : "Source B (Bản chỉnh EQ)"}
+                          ? "Source B · −6 dB @ 2.5 kHz Cut"
+                          : "Source B · Bản chỉnh EQ"}
                     </strong>
                     {loop && (
-                      <span
-                        className="loopBracketTag"
-                        style={{
-                          left: `${loopLeftPct}%`,
-                          width: `${loopWidthPct}%`,
-                        }}
-                      >
-                        |--- LOOP ---|
+                      <span className="loopBadge">
+                        LOOP {bounds[0].toFixed(1)}s–{bounds[1].toFixed(1)}s
                       </span>
                     )}
                   </div>
-                  <div className="waveSvgBox">
+                  <div className="waveCanvasFrame">
                     {loop && (
                       <span
-                        className={"loopRegionTint " + (i ? "goldTint" : "silverTint")}
+                        className={"loopTint " + (i ? "violetTint" : "cyanTint")}
                         style={{
                           left: `${loopLeftPct}%`,
                           width: `${loopWidthPct}%`,
@@ -797,21 +397,28 @@ export function Daily({ data }: { data: Library }) {
                       />
                     )}
                     <svg viewBox="0 0 480 56" preserveAspectRatio="none">
-                      <line x1="0" x2="480" y1="28" y2="28" stroke="rgba(255,255,255,0.12)" strokeWidth="0.6" />
+                      <line
+                        x1="0"
+                        x2="480"
+                        y1="28"
+                        y2="28"
+                        stroke="rgba(255,255,255,0.1)"
+                        strokeWidth="0.6"
+                      />
                       <path
                         d={w}
-                        stroke={i ? "#dfb97c" : "#c8ccd6"}
-                        strokeWidth="1.05"
+                        stroke={i ? "#c084fc" : "#38bdf8"}
+                        strokeWidth="1.15"
                       />
                     </svg>
                   </div>
-                  <div className="waveSubTicks" aria-hidden="true">
-                    {TIME_TICKS.map((lbl) => (
-                      <span key={lbl}>{lbl}</span>
-                    ))}
-                  </div>
                 </div>
               ))}
+              <div className="proWaveTicks" aria-hidden="true">
+                {TIME_TICKS.map((lbl) => (
+                  <span key={lbl}>{lbl}</span>
+                ))}
+              </div>
               <i className="inMark" style={{ left: bounds[0] * 25 + "%" }} />
               <i
                 className="outMark"
@@ -820,7 +427,7 @@ export function Daily({ data }: { data: Library }) {
               <div className="needle" ref={line} />
             </div>
 
-            <div className="strip transport atelierInlineTransport">
+            <div className="strip transport proTransportStrip">
               <output ref={clock}>0.00 / 4 s</output>
               <button aria-label="Về đầu đoạn" onClick={() => move(deck.left)}>
                 <SkipBack />
@@ -860,7 +467,7 @@ export function Daily({ data }: { data: Library }) {
 
               <input
                 ref={seek}
-                className="atelierInlineScrubber"
+                className="studioScrubber"
                 aria-label="Tua"
                 type="range"
                 min={0}
@@ -898,38 +505,45 @@ export function Daily({ data }: { data: Library }) {
               </select>
               <Volume2 className="volGlyph" />
               <input
-                className="volMiniRange"
+                className="studioFader volMiniFader"
                 aria-label="Âm lượng"
                 type="range"
-                defaultValue={64}
-                onChange={(e) => deck.volume(+e.target.value / 100)}
+                value={volPct}
+                style={{ "--fill": `${volPct}%` } as React.CSSProperties}
+                onChange={(e) => {
+                  const v = +e.target.value;
+                  setVolPct(v);
+                  deck.volume(v / 100);
+                }}
               />
             </div>
           </div>
 
-          <div className="sources atelierSourceCards">
+          <div className="sources proSourceRow">
             {["A", "B", "X"].map((n, i) => (
               <button
                 key={n}
-                className={"sourceHardwareCard card" + n}
+                className={"proSourceBtn src" + n}
                 aria-label={"Nghe " + n}
                 aria-pressed={playing === i}
                 onClick={() => play(i)}
               >
-                <span className={"sourceEmblem badge" + n} aria-hidden="true">
-                  {i === 2 ? "?" : <i className="speakerRing" />}
+                <span className="sourceKeyCap" aria-hidden="true">
+                  {n}
                 </span>
                 <span className="sourceTextCol">
                   <strong>
                     {trial.heard.includes(n) ? "✓ " : ""}Nghe {n}
                   </strong>
-                  <small>{["Source A · Bản gốc", "Source B · Bản chỉnh EQ", "Source X (Ẩn)"][i]}</small>
+                  <small>
+                    {["Bản gốc · 0 dB", "Bản chỉnh EQ", "Nguồn ẩn (ABX)"][i]}
+                  </small>
                 </span>
               </button>
             ))}
           </div>
 
-          <div className={"strip answers atelierAnswersGrid" + (done ? " isDone" : "")}>
+          <div className={"strip answers proAnswersRow" + (done ? " isDone" : "")}>
             {done ? (
               <>
                 <b>
@@ -945,7 +559,7 @@ export function Daily({ data }: { data: Library }) {
                 {["A", "B"].map((n) => (
                   <button
                     key={n}
-                    className={"abxChoiceBtn choice" + n}
+                    className={"proChoiceBtn choice" + n}
                     disabled={busy || missing.length > 0}
                     onClick={() => answer(n)}
                   >
@@ -954,7 +568,7 @@ export function Daily({ data }: { data: Library }) {
                 ))}
                 <div className="abxFooterRow">
                   <div className="listenHint" role="status">
-                    Nghe A và B, rồi nghe X. Chọn bản giống X.{" "}
+                    Nghe A, B rồi nghe X.{" "}
                     <span>
                       Đã phát {trial.heard.length}/3 ·{" "}
                       {missing.length ? "Còn " + missing.join(", ") : "Đủ lượt"}
@@ -983,9 +597,14 @@ export function Daily({ data }: { data: Library }) {
           )}
         </section>
 
-        <section className="coach atelierMentorCard">
-          <div className="mentorCardTop">
-            <h2>AI Mentor</h2>
+        <section className="coach studioCard studioCardMix">
+          <div className="studioCardHead">
+            <div className="studioCardTitleRow">
+              <span className="domainPill mix" aria-hidden="true">
+                COACH
+              </span>
+              <h2>AI Mentor</h2>
+            </div>
             <button
               className="askEar"
               aria-expanded={asking}
@@ -1004,50 +623,36 @@ export function Daily({ data }: { data: Library }) {
           </div>
 
           <div className="mentorArtFrame" aria-hidden="true">
-            <svg className="robot atelierEmblem" viewBox="0 0 240 104">
+            <svg viewBox="0 0 240 84">
               <defs>
-                <linearGradient id="emblemGold" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#d6b27c" stopOpacity="0.06" />
-                  <stop offset="28%" stopColor="#d6b27c" stopOpacity="0.58" />
-                  <stop offset="50%" stopColor="#fff0d1" stopOpacity="0.96" />
-                  <stop offset="72%" stopColor="#d6b27c" stopOpacity="0.58" />
-                  <stop offset="100%" stopColor="#d6b27c" stopOpacity="0.06" />
+                <linearGradient id="proMentorWave" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.1" />
+                  <stop offset="30%" stopColor="#38bdf8" stopOpacity="0.82" />
+                  <stop offset="52%" stopColor="#c084fc" stopOpacity="0.98" />
+                  <stop offset="74%" stopColor="#ec4899" stopOpacity="0.82" />
+                  <stop offset="100%" stopColor="#ec4899" stopOpacity="0.1" />
                 </linearGradient>
               </defs>
-              {[-30, -21, -13, -6, 6, 13, 21, 30].map((amp, i) => (
+              {[-24, -16, -9, 9, 16, 24].map((amp, i) => (
                 <path
                   key={i}
-                  d={`M 12 52 C 62 ${52 + amp * 1.2}, 88 ${52 - amp * 1.55}, 120 52 C 152 ${52 + amp * 1.55}, 178 ${52 - amp * 1.2}, 228 52`}
+                  d={`M 10 42 C 62 ${42 + amp * 1.1}, 88 ${42 - amp * 1.4}, 120 42 C 152 ${42 + amp * 1.4}, 178 ${42 - amp * 1.1}, 230 42`}
                   fill="none"
-                  stroke="url(#emblemGold)"
-                  strokeWidth={Math.abs(amp) < 10 ? "1.1" : "0.75"}
+                  stroke="url(#proMentorWave)"
+                  strokeWidth={Math.abs(amp) < 12 ? "1.35" : "0.85"}
                 />
               ))}
-              <polygon
-                points="120,16 156,52 120,88 84,52"
-                fill="none"
-                stroke="rgba(214, 178, 124, 0.28)"
-                strokeWidth="0.9"
-              />
-              <circle
-                cx="120"
-                cy="52"
-                r="24"
-                fill="rgba(12, 11, 9, 0.65)"
-                stroke="rgba(214, 178, 124, 0.42)"
-                strokeWidth="0.9"
-              />
-              {[-18, -14, -10, -6, -3, 0, 3, 6, 10, 14, 18].map((dx, idx) => {
-                const h = 28 - Math.abs(dx) * 1.2;
+              {[-18, -12, -6, 0, 6, 12, 18].map((dx, idx) => {
+                const h = 26 - Math.abs(dx) * 0.9;
                 return (
                   <line
                     key={idx}
                     x1={120 + dx}
-                    y1={52 - h / 2}
+                    y1={42 - h / 2}
                     x2={120 + dx}
-                    y2={52 + h / 2}
-                    stroke={Math.abs(dx) <= 3 ? "#fff2d6" : "#d6b27c"}
-                    strokeWidth={dx === 0 ? "2" : "1.35"}
+                    y2={42 + h / 2}
+                    stroke={dx === 0 ? "#f472b6" : "#38bdf8"}
+                    strokeWidth={dx === 0 ? "2.4" : "1.6"}
                     strokeLinecap="round"
                   />
                 );
@@ -1057,7 +662,7 @@ export function Daily({ data }: { data: Library }) {
 
           <div className="mentorBadgeRow">
             <span className="mentorAdvicePill" aria-hidden="true">
-              AI MENTOR · LỜI KHUYÊN
+              GỢI Ý NGHE · 2.5 kHz
             </span>
             <button
               className="replayXPill"
@@ -1081,20 +686,35 @@ export function Daily({ data }: { data: Library }) {
                 "B cắt 6 dB ở 2,5 kHz (Q 1) trước cân mức. So X với " +
                 trial.answer +
                 "."
-              : "Chú ý dải 2.5 kHz ở tiếng vỗ tay giây 0,5: so độ sáng (presence) và đuôi âm vang của A và B với X."}
+              : "Tập trung dải 2.5 kHz ở tiếng vỗ tay giây 0,5: so độ sáng (presence) của A và B với X."}
           </p>
+
+          <div className="mentorTelemetryGrid" aria-hidden="true">
+            <div className="mentorTeleChip">
+              <span>Dải nghe</span>
+              <strong>2.5 kHz</strong>
+            </div>
+            <div className="mentorTeleChip">
+              <span>Cân mức</span>
+              <strong>0.0 dB RMS</strong>
+            </div>
+            <div className="mentorTeleChip">
+              <span>Tiến độ</span>
+              <strong>{trial.heard.length}/3 nguồn</strong>
+            </div>
+          </div>
         </section>
 
-        <Equalizer deck={deck} trial={trial} play={play} />
-        <Drums key={id} deck={deck} pause={pause} />
+        <DailyEqualizer deck={deck} trial={trial} play={play} />
+        <DailyDrums key={id} deck={deck} pause={pause} />
 
-        <section className="master atelierMasteryCard">
+        <section className="master studioCard studioCardSafe">
           <div className="masterHeadRow">
             <div>
               <h2>Độ chuẩn đôi tai</h2>
-              <small className="masterTierSub">EQ · Mẫu này · Từ đầu</small>
+              <small>EQ · Mẫu này · Từ đầu</small>
             </div>
-            <strong className="masterGoldPct" aria-hidden="true">
+            <strong className="masterBigPct" aria-hidden="true">
               {accuracyPct}%
             </strong>
           </div>
@@ -1103,7 +723,16 @@ export function Daily({ data }: { data: Library }) {
             {Array.from({ length: 24 }, (_, idx) => (
               <span
                 key={idx}
-                className={"led24Seg" + (idx < litLeds ? " lit" : "")}
+                className={
+                  "led24Seg" +
+                  (idx < litLeds
+                    ? idx >= 18
+                      ? " lit top"
+                      : idx >= 11
+                        ? " lit mid"
+                        : " lit"
+                    : "")
+                }
               />
             ))}
           </div>
@@ -1143,8 +772,15 @@ export function Daily({ data }: { data: Library }) {
           </div>
         </section>
 
-        <section className="quests atelierQuestsCard" aria-live="polite">
-          <h2>NHIỆM VỤ HÀNG NGÀY</h2>
+        <section className="quests studioCard studioCardRhythm" aria-live="polite">
+          <div className="studioCardHead">
+            <div className="studioCardTitleRow">
+              <span className="domainPill rhythm" aria-hidden="true">
+                DAILY
+              </span>
+              <h2>NHIỆM VỤ HÀNG NGÀY</h2>
+            </div>
+          </div>
           <a
             href="#daily"
             className={trial.today >= 3 ? "questDone" : ""}
@@ -1178,7 +814,10 @@ export function Daily({ data }: { data: Library }) {
               }
             }}
           >
-            <span className={"questCheckBadge" + (trial.today >= 3 ? " checked" : "")} aria-hidden="true">
+            <span
+              className={"questCheckBadge" + (trial.today >= 3 ? " checked" : "")}
+              aria-hidden="true"
+            >
               {trial.today >= 3 ? "✓" : ""}
             </span>
             <span className="questLabel">
@@ -1193,7 +832,10 @@ export function Daily({ data }: { data: Library }) {
             value={trial.today}
           />
           <Link to="/practice/clap" className={clap ? "questDone" : ""}>
-            <span className={"questCheckBadge" + (clap ? " checked" : "")} aria-hidden="true">
+            <span
+              className={"questCheckBadge" + (clap ? " checked" : "")}
+              aria-hidden="true"
+            >
               {clap ? "✓" : ""}
             </span>
             <span className="questLabel">
@@ -1203,8 +845,12 @@ export function Daily({ data }: { data: Library }) {
           </Link>
           {clap && trial.today >= 3 && (
             <Link to="/today" className="questDone">
-              <span className="questCheckBadge checked" aria-hidden="true">✓</span>
-              <span className="questLabel">✓ Đủ hai nhiệm vụ · Kết thúc phiên</span>
+              <span className="questCheckBadge checked" aria-hidden="true">
+                ✓
+              </span>
+              <span className="questLabel">
+                ✓ Đủ hai nhiệm vụ · Kết thúc phiên
+              </span>
             </Link>
           )}
           {due && (

@@ -24,7 +24,7 @@ export const jobs = {
       "Báo giá",
       "Chọn hướng",
       "Phản hồi",
-      "Giao bản C",
+      "Thử C và chọn bản giao",
       "Portfolio",
     ],
   },
@@ -119,6 +119,8 @@ export type Desk = {
   dirty: boolean;
   busy: boolean;
   reading: boolean;
+  setDelivery: (busy: boolean) => void;
+  deliveryBusy: boolean;
   measuring: (value: boolean) => void;
   change: (next: WorkData) => void;
   save: (next: WorkData) => void;

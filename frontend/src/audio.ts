@@ -93,7 +93,9 @@ export function renderBuses(
 export function render(score: Playback, rate: number) {
   return renderBuses(score, rate).pcm;
 }
-export function usePlayer() {
+export function usePlayer(
+  onFrame?: (name: string, position: number, peak: number) => void,
+) {
   const [deviceError, complain] = useState("");
   const [level, setLevel] = useState(0);
   const audio = useRef<AudioContext | null>(null),
@@ -210,11 +212,14 @@ export function usePlayer() {
       analyser.getFloatTimeDomainData(samples);
       let peak = 0;
       for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
-      setLevel(peak);
-      setPosition(
+      const normalized =
         (from + ((ctx.currentTime - start.current - from) % (to - from))) /
-          buffer.duration,
-      );
+        buffer.duration;
+      if (onFrame) onFrame(name, normalized, peak);
+      else {
+        setLevel(peak);
+        setPosition(normalized);
+      }
       frame.current = requestAnimationFrame(update);
     }
     update();

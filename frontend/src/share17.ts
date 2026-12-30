@@ -1,3 +1,4 @@
+import { finalLabel } from "./handoff";
 import { answers } from "./work16";
 import type { WorkVersion, WaveProof } from "./models";
 import { localProof } from "./localWave17";
@@ -41,10 +42,16 @@ export function pageHTML(version: WorkVersion, audio: boolean) {
       : [];
   });
   const media = audio
-    ? '<h2>Trước khi sửa</h2><audio controls preload="none" src="./before.wav"></audio><h2>Bản thử sau sửa</h2><audio controls preload="none" src="./after.wav"></audio>'
+    ? "<h2>Trước khi sửa · " +
+      (v.take === "Giữ B" ? "B" : "A") +
+      '</h2><audio controls preload="none" src="./before.wav"></audio><h2>Bản thử sau sửa · C</h2><audio controls preload="none" src="./after.wav"></audio>'
     : "";
   return (
     '<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dự án mô phỏng</title><style>body{background:#141518;color:#eee6dc;font:17px/1.55 system-ui;margin:5% auto;max-width:720px;padding:24px;overflow-wrap:anywhere}h1{font-size:2em}h2{color:#efca91;font-size:1em}p{white-space:pre-wrap}section{border-top:1px solid #47434a}small{color:#aadbd5}audio{width:100%}</style><body><small>Dự án mô phỏng</small><h1>Phối cho ca sĩ</h1>' +
+    (v.versionC && !audio ? "<p>Bản thử sau sửa · C</p>" : "") +
+    "<p>" +
+    finalLabel(v) +
+    "</p>" +
     rows.join("") +
     media +
     "<p>Học viên tự trình bày. Chưa được kiểm chứng độc lập.</p></body></html>"

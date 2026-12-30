@@ -2,7 +2,7 @@ import { useAudition } from "./AudioSession";
 import { repeats } from "./practice17";
 import { localDate, localDay } from "./studyReview";
 import { Link } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import { answers, withFields, type Desk } from "./work16";
 import {
   available,
@@ -17,14 +17,50 @@ export function DeliveryFiles({ desk }: { desk: Desk }) {
   const v = answers(desk.data);
   const [error, fail] = useState("");
   const latest = useRef(desk);
-  useEffect(() => {
+  const active = useRef<{
+    controller: AbortController;
+    role: string;
+    book: Desk["log"];
+  } | null>(null);
+  const setDelivery = desk.setDelivery;
+  useLayoutEffect(() => {
     latest.current = desk;
   }, [desk]);
+  useLayoutEffect(() => {
+    fail("");
+    return () => {
+      const job = active.current;
+      if (job) {
+        active.current = null;
+        job.controller.abort();
+        setDelivery(false);
+      }
+    };
+  }, [
+    setDelivery,
+    desk.log,
+    desk.data.stage,
+    v.finalRevision,
+    v.finalSlot,
+    v.finalDigest,
+  ]);
   async function verify(file: File, key: string) {
-    desk.measuring(true);
+    active.current?.controller.abort();
+    const job = (active.current = {
+      controller: new AbortController(),
+      role: key,
+      book: desk.log,
+    });
+    const current = () =>
+      active.current === job &&
+      job.role === key &&
+      latest.current.log === job.book;
+    const timer = setTimeout(() => job.controller.abort(), 30000);
+    setDelivery(true);
     fail("");
     try {
-      const proof = await localProof(file, "A");
+      const proof = await localProof(file, "A", job.controller.signal);
+      if (!current() || job.controller.signal.aborted) return;
       if (durationError(proof) || !proof.peak)
         throw Error(
           "Tệp im lặng hoặc ngoài 60–90 giây. Kiểm tra đầu ra Master và vùng xuất rồi mở lại.",
@@ -33,9 +69,18 @@ export function DeliveryFiles({ desk }: { desk: Desk }) {
         withFields(latest.current.data, { [key]: proof.digest }),
       );
     } catch (e) {
-      fail(e instanceof Error ? e.message : "Chọn lại WAV.");
+      if (current())
+        fail(
+          e instanceof Error && !(e instanceof DOMException)
+            ? e.message
+            : "Chưa đo được, hãy chọn lại WAV.",
+        );
     } finally {
-      desk.measuring(false);
+      clearTimeout(timer);
+      if (current()) {
+        active.current = null;
+        setDelivery(false);
+      }
     }
   }
   return (
@@ -51,7 +96,7 @@ export function DeliveryFiles({ desk }: { desk: Desk }) {
             {i ? "Tệp tập không giọng" : "Tệp có giọng"}
             <span aria-hidden="true">{v[key] ? "Đã đo" : "Chọn WAV"}</span>
             <input
-              disabled={desk.busy || desk.reading}
+              disabled={desk.busy || (desk.reading && !desk.deliveryBusy)}
               type="file"
               accept=".wav"
               onChange={(e) => {
@@ -163,8 +208,10 @@ export function EvidencePanel({ desk }: { desk: Desk }) {
       )}
       {staleC && !!data.waves.length && (
         <p className="caution17">
-          Cần nghe lại C và kiểm lại gói giao. Bản gốc, C hoặc mốc chưa khớp kết
-          luận đã lưu.{" "}
+          {v.refPack && v.finalSlot
+            ? "Cần nghe lại C. Gói đã chốt vẫn giữ lần tự kiểm riêng."
+            : "Cần nghe lại C và kiểm lại gói giao."}{" "}
+          Bản gốc, C hoặc mốc chưa khớp kết luận đã lưu.{" "}
           <button disabled={desk.busy} onClick={() => jump(true)}>
             Kiểm lại C {valid(v.changed, 90) ? v.changed : ""}
           </button>

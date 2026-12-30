@@ -1,3 +1,4 @@
+import { finalLabel, diverges } from "./handoff";
 import { valid, inRange, durationError, oldEvidence } from "./evidence17";
 import type { WaveProof, WorkData } from "./models";
 import { answers, present, type Fields } from "./work16";
@@ -92,12 +93,16 @@ export const hasTake = (data: WorkData) =>
 export const realVoice = (v: Fields) =>
   ["Tự thu", "Giọng được phép dùng"].includes(v.material);
 export function missingDelivery(v: Fields, waves: WaveProof[] = []) {
+  const gaps = packGaps(v, waves);
+  if (v.finalSlot || v.refPack) return gaps;
+  return [...gaps, ...comparisonGaps(v, waves)];
+}
+export function comparisonGaps(v: Fields, waves: WaveProof[]) {
   const gaps: string[] = [];
   if (!present(v, "versionC", "changeC", "resultC", "side", "after", "why"))
     gaps.push("lưu bản C, quyết định và kết quả nghe lại");
   if (waves.some(durationError)) gaps.push("thời lượng ngoài đề 60–90 giây");
-  if (v.vocalFile && v.vocalFile === v.instrumentalFile)
-    gaps.push("trùng nội dung hai tệp giao");
+
   if (v.after && v.after !== "Giữ bản C")
     gaps.push("chốt lại bản giao sau quyết định bỏ hoặc hoãn C");
   if (v.refC && v.refPack !== v.refC)
@@ -105,6 +110,20 @@ export function missingDelivery(v: Fields, waves: WaveProof[] = []) {
   if (waves.length && !v.refC) gaps.push("kiểm lại kết luận C và gói giao");
   if (!inRange(v, waves, true, "brief"))
     gaps.push("kiểm hai mốc khác nhau theo m:ss");
+  return gaps;
+}
+export function packGaps(v: Fields, waves: WaveProof[]) {
+  const gaps: string[] = [];
+  if (v.finalSlot) {
+    if (!v.refPack) gaps.push("tự kiểm lại gói giao theo " + v.finalSlot);
+    if (diverges(v) && !v.deliveryReason?.trim())
+      gaps.push("giải thích lựa chọn khác quyết định sau sửa");
+    const source = waves.find((w) => w.slot === v.finalSlot);
+    if (source && (durationError(source) || !source.peak))
+      gaps.push("kiểm thời lượng và tín hiệu bản giao");
+  }
+  if (v.vocalFile && v.vocalFile === v.instrumentalFile)
+    gaps.push("trùng nội dung hai tệp giao");
   if (!realVoice(v)) gaps.push("có giọng thật để kiểm lời");
   if (!present(v, "vocal") || v.vocalTest !== "Mở được")
     gaps.push("xuất và mở lại bản có giọng");
@@ -152,6 +171,8 @@ export function outline(data: WorkData, revision: number, unlocked: boolean) {
       : v.refC
         ? "Nhận xét gắn với tệp tại bản " + v.refC + " · học viên tự ghi."
         : "Ghi chép tự khai · chưa đối chiếu với tệp.",
+    v.versionC ? "Bản thử sau sửa · C" : "Chưa ghi bản thử sau sửa",
+    finalLabel(v),
     "Vai trò · " + pick("role", roles),
     "Mốc sửa · " + stamp(v.changed) + " / Mốc đối chiếu · " + stamp(v.control),
     "Trước · " + pick("take", options) + " / Sau · " + pick("after", decisions),
@@ -176,7 +197,25 @@ const labels: Record<string, string> = Object.fromEntries(
   ].map(([key, label]) => [key, label]),
 );
 Object.assign(labels, {
-  refPack: "Bản C đã tự kiểm gói giao",
+  finalSlot: "Bản giao",
+  finalRevision: "Bản lưu được chọn",
+  deliveryReason: "Lý do chốt",
+  roundBase: "Bản gốc vòng mới",
+  refPack: "Tự kiểm gói giao tại bản",
+  coachAim: "Mục tiêu nghe",
+  coachAccess: "Tư liệu",
+  coachControl: "Đối chứng A/B",
+  coachNotes: "Cặp nốt tự ghi",
+  coachLevel: "Mức hỗ trợ",
+  coachChange: "Thay đổi đã thử",
+  coachReason: "Căn cứ và tác dụng phụ",
+  coachDecision: "Xử lý bản thử",
+  coachHeard: "Điều nghe thấy",
+  coachResult: "Kết quả tự nghe",
+  coachGuess: "Giả thuyết",
+  coachRef: "Lưu kết quả tại bản",
+  coachClient: "Nháp riêng cho khách",
+  coachRequest: "Cách xử lý yêu cầu phát sinh",
   lengthAB: "Vùng A/B (giây)",
   lengthC: "Vùng so C (giây)",
   refAB: "Nhận xét A/B tại bản",

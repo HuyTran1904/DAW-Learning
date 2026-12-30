@@ -718,10 +718,66 @@ export type PracticeBook13 = {
   personalize?: boolean;
   skip_until?: number;
 };
+export type PracticeEvidence = {
+  source: string;
+  text: string;
+  reference: string;
+  limit: string;
+  check: string;
+};
+export type PracticeGuide = {
+  scene: string;
+  suggested: string;
+  topics: Array<PracticeTopic>;
+  title: string;
+  term: string;
+  example: string;
+  evidence: Array<PracticeEvidence>;
+  missing: string;
+  hypotheses: Array<string>;
+  action: string;
+  compare: string;
+  retry: string;
+  transfer: string;
+  request: string;
+  next_unit: string;
+  next_goal: string;
+  skill: string;
+  reason: string;
+  unresolved: string;
+  status: string;
+  can_finish: boolean;
+};
+export type PracticeMemory = {
+  status: string;
+  count: number;
+  first: string;
+  transfer: string;
+  review: string;
+  hidden: boolean;
+  reasons: Array<string>;
+  resume: boolean;
+};
+export type PracticePreview = {
+  scene: string;
+  level: string;
+  outcome?: string;
+};
+export type PracticeQuery = {
+  profile: string;
+  project: string;
+  kind: "beat" | "demo" | "brief" | "free" | "paid";
+  revision: number;
+  data: WorkData;
+};
 export type PracticeStep = {
   action: string;
   check: string;
   undo: string;
+};
+export type PracticeTopic = {
+  code: string;
+  title: string;
 };
 export type Profile = {
   kind: string;
@@ -1221,6 +1277,7 @@ export type WorkLog = {
   key: ProjectKey;
   existing: boolean;
   versions: Array<WorkVersion>;
+  practice?: PracticeMemory | null;
 };
 export type WorkVersion = {
   revision: number;

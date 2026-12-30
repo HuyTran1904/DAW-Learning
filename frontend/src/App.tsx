@@ -1,20 +1,16 @@
 import {ClapCheck,inCheck} from "./ClapCheck";
-import { STUDIO_VERSION } from "./version";
 import { nextAction } from "./plan";
 import { RouteFocus } from "./RouteFocus";
 import { useLocation } from "react-router-dom";
 import { StudioRibbon } from "./StudioRibbon";
-import { CommandPalette } from "./CommandPalette";
-import { Cover } from "./Cover";
+import { StudioShell, RailDailyTime } from "./StudioShell";
+import { TodayWorkspace } from "./TodayWorkspace";
 import {
   RadialGauge,
-  HeroGrooveStrip,
-  AtelierLoungeBento,
   WeeklyHeatStrip,
   DomainMasteryGrid,
 } from "./ProgressShowcase";
 import { useEffect, useState, useRef } from "react";
-import { StudyHome } from "./StudyHome";
 import "./selfstudy.css";
 import { FirstSong } from "./FirstSong";
 import { Journey, Journal, Preview } from "./Journey";
@@ -31,7 +27,7 @@ import { Diagnostic, Ear, Stems } from "./Practice";
 import { Roll } from "./Roll";
 import { lazy, Suspense } from "react";
 import { Studio } from "./Studio";
-import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 const SelfStudy=lazy(async()=>({default:(await import("./SelfStudy")).SelfStudy}));
 const Arranger=lazy(()=>import("./Arranger"));
 const GuideLab=lazy(()=>import("./GuideLab"));
@@ -39,17 +35,8 @@ const SoundLab=lazy(()=>import("./SoundLab"));
 const Project16=lazy(()=>import("./Project16"));
 import {
   AudioLines,
-  Box,
-  Flame,
-  Zap,
   CalendarDays,
-  CircleUserRound,
-  Headphones,
   Drum,
-  LibraryBig,
-  House,
-  Map,
-  ChartNoAxesColumn,
   SlidersHorizontal,
   Piano,
   ArrowRight,
@@ -63,101 +50,7 @@ import {
 import { move, type Library, type Store, type Score } from "./score";
 import { usePlayer } from "./audio";
 
-const tabs = [
-  ["today", "Hôm nay", House],
-  ["learn", "Học tập", Map],
-  ["practice", "Luyện tập", Piano],
-  ["studio", "Studio", SlidersHorizontal],
-  ["progress", "Tiến độ", ChartNoAxesColumn],
-] as const;
 const title = "Căn nhịp tiếng vỗ tay";
-function ClapHeroCard({
-  reviewClap,
-  active,
-  draftStep,
-  expectedMinutes,
-  latestMessage,
-  clapCell,
-  launch,
-  targetScore,
-  draftScore,
-}: {
-  reviewClap: boolean;
-  active: boolean;
-  draftStep: number;
-  expectedMinutes?: number;
-  latestMessage?: string;
-  clapCell: number;
-  launch: React.ReactNode;
-  targetScore: Score;
-  draftScore: Score;
-}) {
-  const { play, playing, position, level, deviceError } = usePlayer();
-  const reveal=active && draftStep===4 && !inCheck();
-  return (
-    <section className="hero atelierHeroSplit">
-      <div className="heroMainPane">
-        <b>
-          {reviewClap
-            ? "ĐẾN HẠN ÔN"
-            : active
-              ? "TIẾP TỤC · BƯỚC " + (draftStep + 1)
-              : "BÀI LUYỆN NHỊP"}{" "}
-          ·{" "}
-          {expectedMinutes ? expectedMinutes + " PHÚT · " : ""}
-          100.0 BPM
-        </b>
-        <h2>{title}</h2>
-        <p>
-          {reveal ? latestMessage : "Nghe một vòng và so tiếng vỗ tay thứ hai với phách cuối."}
-        </p>
-        {reveal && <HeroGrooveStrip
-          score={active && !reviewClap ? draftScore : targetScore}
-          playing={!!playing}
-          position={position}
-        />}
-        <div className="tools heroFooterBar">
-          {launch}
-          <Link to="/practice/clap?mode=listen">Tự kiểm bằng tai</Link>
-          <button
-            className="ghostListenBtn"
-            aria-pressed={!!playing}
-            onClick={() => play(targetScore, "Mẫu", true)}
-          >
-            {playing ? "Dừng mẫu" : "Nghe mẫu"}
-          </button>
-          {deviceError && <p role="alert">{deviceError}</p>}
-          {expectedMinutes && (
-            <small className="heroDurationTag" aria-hidden="true">
-              {expectedMinutes}:00
-            </small>
-          )}
-        </div>
-      </div>
-      <Cover
-        active={!!playing}
-        position={position}
-        level={level}
-        mode={reveal?"clap":"lesson"}
-        offsetMs={reveal?(clapCell-13)*150:0}
-      />
-    </section>
-  );
-}
-function HomeListen({
-  score,
-  label = "Nghe mẫu",
-}: {
-  score: Score;
-  label?: string;
-}) {
-  const { play, playing, deviceError } = usePlayer();
-  return (
-    <button aria-pressed={!!playing} onClick={() => play(score, "Mẫu", false)}>
-      {deviceError || (playing ? "Dừng mẫu" : label)}
-    </button>
-  );
-}
 function DailyTime() {
   const [day, set] = useState<CalendarData>();
   useEffect(() => {
@@ -174,55 +67,8 @@ function DailyTime() {
   const today = day?.week.find((d) => d.date === day.today);
   const minutes = today?.actual ?? 0,
     goal = today?.budget;
-  return (
-    <Link className="timeToday" to="/progress/calendar">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <circle
-          cx="24"
-          cy="24"
-          r="20"
-          fill="none"
-          stroke="#464d68"
-          strokeWidth="5"
-        />
-        {goal && goal > 0 ? (
-          <circle
-            cx="24"
-            cy="24"
-            r="20"
-            fill="none"
-            stroke="var(--lav)"
-            strokeLinecap="round"
-            strokeWidth="5"
-            pathLength="100"
-            strokeDasharray={Math.min(100, (minutes / goal) * 100) + " 100"}
-            transform="rotate(-90 24 24)"
-          />
-        ) : (
-          <path
-            d="M24 11v13l9 5"
-            fill="none"
-            stroke="var(--a)"
-            strokeWidth="3"
-          />
-        )}
-      </svg>
-      <span>
-        Hôm nay
-        <br />
-        {today && (
-          <>
-            <b>
-              {minutes}
-              {goal ? " / " + goal : ""} phút
-            </b>
-            <br />
-          </>
-        )}
-        Mở lịch học
-      </span>
-    </Link>
-  );
+  const tip = `Hôm nay ${minutes}${goal ? " / " + goal : ""} phút · Mở lịch học`;
+  return <RailDailyTime minutes={minutes} title={tip} />;
 }
 export function App({ store, label }: { store: Store; label: string }) {
   const [data, set] = useState<Library>(),
@@ -284,14 +130,10 @@ export function App({ store, label }: { store: Store; label: string }) {
         )}
       </main>
     );
-  const active = data.draft.revision > 0;
   const plan = nextAction(data);
   const due = data.lessons.find((l) => l.due);
-  const reviewClap = plan.kind === "review";
-  const nextLesson = "lesson" in plan ? plan.lesson : undefined;
-  const free = plan.to === "/practice";
   const intent = plan.kind === "listen" ? { advance: true } : null;
-  const latest = inCheck()?undefined:data.results[0];
+  const latest = inCheck() ? undefined : data.results[0];
   const { clap_today, eq_today, eq_correct, eq_total } = data.rewards;
   const completed = Number(clap_today) + eq_today;
   const remaining = 3 - eq_today;
@@ -303,16 +145,6 @@ export function App({ store, label }: { store: Store; label: string }) {
         : "Còn " +
           remaining +
           " lượt nghe. Đúng hay sai đều tính khi đã phát đủ ba bản.";
-  const previousResult = data.results[1];
-  const expectedMinutes = data.lessons.find(
-    (l) => l.id === "midi_edit",
-  )?.minutes;
-  const launch = (
-    <Link className="cta" to={plan.to} state={intent}>
-      {plan.label}
-      <ArrowRight />
-    </Link>
-  );
   const listen = (
     <Link to="/practice/clap" className="row">
       <Piano />
@@ -321,316 +153,25 @@ export function App({ store, label }: { store: Store; label: string }) {
     </Link>
   );
   return (
-    <>
-      <aside className="sidebar">
-        <strong className="atelierBrand">
-          <svg viewBox="0 0 40 40" aria-hidden="true">
-            <circle
-              cx="20"
-              cy="20"
-              r="17.5"
-              fill="#0f0f12"
-              stroke="#d6b27c"
-              strokeOpacity="0.65"
-              strokeWidth="1.3"
-            />
-            <line x1="13" y1="24" x2="13" y2="17" stroke="#d6b27c" strokeWidth="2" strokeLinecap="round" />
-            <line x1="17.6" y1="26" x2="17.6" y2="12" stroke="#f4f4f6" strokeWidth="2" strokeLinecap="round" />
-            <line x1="22.3" y1="25" x2="22.3" y2="15" stroke="#d6b27c" strokeWidth="2" strokeLinecap="round" />
-            <line x1="27" y1="23" x2="27" y2="18" stroke="#a1a1aa" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          <span>
-            DAW LEARNING<small title={"Studio " + STUDIO_VERSION}>ATELIER</small>
-          </span>
-        </strong>
-        <small className="sidebarLabel navGroupLabel">Điều hướng</small>
-        <nav>
-          {tabs.map(([path, name, Icon]) => (
-            <NavLink key={path} to={"/" + path}>
-              <Icon />
-              {name}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="practiceExtras">
-          <small className="sidebarLabel">Công cụ Studio</small>
-          <Link to="/practice/ear">
-            <Headphones />
-            Luyện tai
-          </Link>
-          <Link to="/practice/clap">
-            <Drum />
-            Nhịp và groove
-          </Link>
-          <Link to="/practice/triad">
-            <Piano />
-            Piano Roll
-          </Link>
-          <Link to="/studio/compare">
-            <AudioLines />
-            So sánh ABX
-          </Link>
-          <Link to="/studio/portfolio">
-            <LibraryBig />
-            Portfolio
-          </Link>
-          <DailyTime key={data.today} />
-        </div>
-      </aside>
-      <main tabIndex={-1}>
-        <RouteFocus />
-        {error && (
-          <div role="alert">
-            Chưa cập nhật tiến độ{" "}
-            <button onClick={reload}>Thử tải tiến độ</button>
-          </div>
-        )}
-        <header>
-          <span className="chapter">
-            <span className="module">
-              <Box />
-              <span>
-                <Routes>
-                  <Route
-                    path="/practice"
-                    element="Luyện tập hằng ngày · Luyện tai"
-                  />
-                  <Route path="/learn/self/*" element="Tự làm nhạc · FL Studio" />
-                  <Route path="/learn/try" element="Tự làm nhạc · Bốn ô nhịp" />
-                  <Route path="/learn/demo" element="Tự làm nhạc · Demo" />
-                  <Route path="/learn/brief" element="Thực hành · Phối cho ca sĩ" />
-                  <Route path="/studio/free" element="Portfolio · Hợp tác" />
-                  <Route path="/studio/paid" element="Portfolio · Việc trả phí" />
-                  <Route path="/learn" element="Phòng học · Lộ trình" />
-                  <Route path="/progress" element="Phòng học · Nhật ký" />
-                  <Route
-                    path="/practice/clap"
-                    element={<>Nhịp cơ bản · Bước {data.draft.step + 1}/5</>}
-                  />
-                  <Route path="/studio" element="Studio · Phòng thực hành" />
-                  <Route path="/studio/arrange" element="Studio · Phối theo từng bè" />
-                  <Route path="/studio/sound" element="Studio · Phòng nghe nhạc cụ" />
-                  <Route path="/studio/fl" element="Studio · Thực hành FL Studio" />
-                  <Route path="/studio/analyze" element="Studio · AI Coach" />
-                  <Route path="/studio/compare" element="Studio · Đối chiếu A/B và ABX" />
-                  <Route path="/studio/stems" element="Studio · Phân tích stem" />
-                  <Route path="/studio/history" element="Studio · Lịch sử dự án" />
-                  <Route path="/studio/portfolio" element="Studio · Portfolio và bàn giao" />
-                  <Route
-                    path="*"
-                    element={
-                      <>
-                        Phòng học ·{" "}
-                        {data.lessons.find((l) => l.id === data.resume)
-                          ?.title || "Nhạc nền tảng"}
-                      </>
-                    }
-                  />
-                </Routes>
-                {pathname.startsWith("/learn/self")?<small>Tự học chuyên sâu · 350 bài</small>:<small>
-                  {data.lessons.filter((l) => l.steps === 3).length}/
-                  {data.lessons.length} bài đủ bước{" "}
-                  <progress
-                    aria-label="Tiến độ lộ trình"
-                    max={data.lessons.length}
-                    value={data.lessons.filter((l) => l.steps === 3).length}
-                  />
-                </small>}
-              </span>
-            </span>
-          </span>
-          {liveAudio && (
-            <span className="liveAudioPill" aria-hidden="true">
-              <span className="eqBars">
-                <i />
-                <i />
-                <i />
-              </span>
-              {liveAudio}
-            </span>
-          )}
-          <CommandPalette lessons={data.lessons} />
-          <span className="scoreline">
-            <span>
-              <Flame />
-              {data.rewards.streak} ngày
-            </span>
-            <span>
-              <Zap />
-              {data.rewards.total} XP
-            </span>
-          </span>
-          <Link to="/profile">
-            <CircleUserRound />
-            <small title={label}>Hồ sơ</small>
-          </Link>
-        </header>
-        <Routes>
+    <StudioShell
+      data={data}
+      pathname={pathname}
+      label={label}
+      liveAudio={liveAudio}
+      error={error}
+      onReload={reload}
+      dailyTimeSlot={<DailyTime key={data.today} />}
+    >
+      <RouteFocus />
+      <Routes>
           <Route
             path="/today"
             element={
-              <>
-                <div className="loungeTopBar">
-                  <div>
-                    <small className="loungeEyebrow" aria-hidden="true">
-                      PRIVATE STUDIO LOUNGE · HÔM NAY
-                    </small>
-                    <h1>Hôm nay</h1>
-                  </div>
-                </div>
-                <StudyHome data={data} />
-                <div className="todayGrid">
-                  {nextLesson || free ? (
-                    <section className="hero atelierHeroSplit">
-                      <div className="heroMainPane">
-                        <b>
-                          {nextLesson
-                            ? "BÀI BỔ TRỢ · " +
-                              nextLesson.minutes +
-                              " PHÚT · " +
-                              nextLesson.steps +
-                              "/3 BƯỚC"
-                            : "TỰ LUYỆN · CONSOLE ABX"}
-                        </b>
-                        <h2>
-                          {nextLesson?.title ||
-                            (intent
-                              ? "Phân biệt EQ · " + eq_today + "/3 lượt"
-                              : "Chọn thử thách tiếp theo")}
-                        </h2>
-                        <p>
-                          {nextLesson?.objective ||
-                            "Nghe A và B rồi tìm bản giống X."}
-                        </p>
-                        {launch}
-                      </div>
-                      <Cover mode="lesson" />
-                    </section>
-                  ) : (
-                    <ClapHeroCard
-                      reviewClap={reviewClap}
-                      active={active}
-                      draftStep={data.draft.step}
-                      expectedMinutes={expectedMinutes}
-                      latestMessage={data.results[0]?.message}
-                      clapCell={1 + (data.draft.score.notes[3]?.tick ?? 0) / 600}
-                      launch={launch}
-                      targetScore={data.target}
-                      draftScore={data.draft.score}
-                    />
-                  )}
-                  <section className="plan atelierPlanCard">
-                    <h2>Khởi động tai và nhịp</h2>
-                    <div className="planRingBanner">
-                      <RadialGauge
-                        value={completed}
-                        max={4}
-                        tone="gold"
-                        label={`${completed}/4`}
-                      />
-                      <div>
-                        <strong>{completed * 25}% khởi động</strong>
-                        <p className="planTip">{nextStep}</p>
-                      </div>
-                    </div>
-                    <progress
-                      aria-label="Số bước luyện hôm nay"
-                      value={completed}
-                      max={4}
-                    />
-                    <Link
-                      to="/practice/clap"
-                      className={data.rewards.clap_today ? "planDone" : ""}
-                    >
-                      <span>Sửa đúng clap</span>
-                      <b>{data.rewards.clap_today ? "✓ 1/1" : "0/1"}</b>
-                    </Link>
-                    <Link
-                      to="/practice"
-                      state={{ advance: true }}
-                      className={data.rewards.eq_today === 3 ? "planDone" : ""}
-                    >
-                      <span>Luyện nghe EQ · ABX</span>
-                      <b>
-                        {data.rewards.eq_today === 3 ? "✓ " : ""}
-                        {data.rewards.eq_today}/3
-                      </b>
-                    </Link>
-                    {data.rewards.review && (
-                      <Link to="/practice/clap">
-                        <span>
-                          {data.rewards.review_due
-                            ? "Đến hạn ôn clap"
-                            : "Lịch ôn clap"}{" "}
-                          · {data.rewards.review}
-                        </span>
-                      </Link>
-                    )}
-                    {due && due.id !== nextLesson?.id && (
-                      <Link to={"/learn/" + due.id}>Ôn · {due.title}</Link>
-                    )}
-                    <small>Tự ghi hôm nay · {data.today ?? 0} phút</small>
-                    <Journal data={data} refresh={reload} />
-                  </section>
-                </div>
-                {latest && (
-                  <section className="recap">
-                    <div>
-                      <b>Clap thứ hai · Lần nộp gần nhất</b>
-                      <p>
-                        {previousResult &&
-                          "Độ lệch " +
-                            Math.abs(
-                              previousResult.score.notes[3].tick - 7200,
-                            ) /
-                              4 +
-                            " ms → " +
-                            Math.abs(latest.score.notes[3].tick - 7200) / 4 +
-                            " ms. "}
-                        {latest.message}
-                      </p>
-                      <small>
-                        {latest.passed
-                          ? "Chỉ xét nhịp thẳng trong bài này."
-                          : "Đếm bốn phách và đặt tiếng thứ hai vào ô 13."}
-                      </small>
-                    </div>
-                    <HomeListen score={latest.score} label="Nghe lại" />
-                    <Link to="/practice/clap">
-                      {latest.passed ? "Xem kết quả" : "Sửa bài"}{" "}
-                      <ChevronRight />
-                    </Link>
-                  </section>
-                )}
-                {data.resume && !nextLesson && data.resume !== due?.id && (
-                  <Link className="row" to={"/learn/" + data.resume}>
-                    Tiếp tục ·{" "}
-                    {data.lessons.find((l) => l.id === data.resume)?.title}
-                    <ChevronRight />
-                  </Link>
-                )}
-                <AtelierLoungeBento
-                  latest={latest}
-                  streak={data.rewards.streak}
-                />
-                <div className="homeLinks atelierCompactLinks">
-                  <Link to="/progress/calendar" className="row">
-                    <CalendarDays />
-                    Lịch học ngày và tuần <ChevronRight />
-                  </Link>
-                  <Link className="row" to="/learn">
-                    <Map />
-                    Hành trình của tôi
-                    <ChevronRight />
-                  </Link>
-                  <Link className="row" to="/progress">
-                    <ChartNoAxesColumn />
-                    Nhật ký luyện tập
-                    <ChevronRight />
-                  </Link>
-                </div>
-                <History latest />
-              </>
+              <TodayWorkspace
+                data={data}
+                reload={reload}
+                clapTitle={title}
+              />
             }
           />
           <Route
@@ -648,29 +189,33 @@ export function App({ store, label }: { store: Store; label: string }) {
           <Route
             path="/practice"
             element={
-              <>
-                <h1 id="daily">Luyện tập hằng ngày</h1>
+              <div className="practiceRouteStage">
+                <h1 id="daily" className="srOnlyPracticeTitle">Luyện tập hằng ngày</h1>
                 <Daily data={data} />
-                <h3>Bài tập khác</h3>
-                <Link className="row" to="/studio/sound">Phòng nghe nhạc cụ · A/B/X</Link>
-                <Link className="row" to="/practice/ear">
-                  <AudioLines />
-                  Luyện tai
-                </Link>
-                <Link className="row" to="/studio">
-                  <SlidersHorizontal />
-                  Thực hành DAW
-                </Link>
-                {listen}
-                <Link className="row" to="/practice/triad">
-                  <Piano />
-                  Dựng hợp âm Đô trưởng
-                </Link>
-                <Link className="row" to="/practice/bass">
-                  <Piano />
-                  Rút ngắn nốt bass
-                </Link>
-              </>
+                <nav className="practiceSubStrip" aria-label="Bài tập khác">
+                  <h3>Bài tập khác</h3>
+                  <div className="practiceSubLinks">
+                    <Link className="row" to="/studio/sound">Phòng nghe nhạc cụ · A/B/X</Link>
+                    <Link className="row" to="/practice/ear">
+                      <AudioLines />
+                      Luyện tai
+                    </Link>
+                    <Link className="row" to="/studio">
+                      <SlidersHorizontal />
+                      Thực hành DAW
+                    </Link>
+                    {listen}
+                    <Link className="row" to="/practice/triad">
+                      <Piano />
+                      Dựng hợp âm Đô trưởng
+                    </Link>
+                    <Link className="row" to="/practice/bass">
+                      <Piano />
+                      Rút ngắn nốt bass
+                    </Link>
+                  </div>
+                </nav>
+              </div>
             }
           />
           <Route path="/studio/arrange" element={<Suspense fallback={<p role="status">Đang mở bản phối…</p>}><Arranger/></Suspense>} />
@@ -940,9 +485,8 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={<FirstSession lessons={data.lessons} refresh={reload} />}
           />
           <Route path="/studio/portfolio" element={<Portfolio />} />
-        </Routes>
-      </main>
-    </>
+      </Routes>
+    </StudioShell>
   );
 }
 const steps = ["Nghe mẫu", "Tự làm", "So sánh", "Sửa", "Kết quả"];

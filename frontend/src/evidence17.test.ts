@@ -138,3 +138,66 @@ it("review dates come from the first independent output, not every edit", () => 
     }).map((x) => new Date(x.at).getUTCDate()),
   ).toEqual([3, 8]);
 });
+
+it("V03 V08 replacement of C invalidates comparison only, B invalidates handoff", () => {
+  const base = withFields(
+    { ...idea(), waves },
+    {
+      refAB: "1",
+      refC: "2",
+      take: "Giữ B",
+      region: "0:02",
+      wins: "rõ",
+      cost: "khô",
+      level: "đã cân",
+      after: "Quay lại B",
+      versionC: "mix",
+      changed: "0:25",
+      control: "0:42",
+      why: "giữ rộng",
+      side: "khô",
+      resultC: "rõ",
+      changeC: "vang",
+      finalSlot: "B",
+      finalRevision: "1",
+      finalDigest: waves[1].digest,
+      refPack: "3",
+      coachId: "attempt",
+      coachPair: "C",
+      coachRef: "3",
+      coachResult: "Có đánh đổi",
+      coachReason: "khô",
+      coachDecision: "Bỏ",
+      r1_target: "1",
+    },
+  );
+  function changeSlot(slot: string) {
+    return answers(
+      reconcile(
+        base,
+        {
+          ...base,
+          waves: waves.map((w) =>
+            w.slot === slot ? { ...w, digest: "d".repeat(64) } : w,
+          ),
+        },
+        "brief",
+      ),
+    );
+  }
+  const trial = changeSlot("C");
+  expect(trial.refAB).toBe("1");
+  expect(trial.refPack).toBe("3");
+  expect(trial.refC).toBeUndefined();
+  expect(trial.coachRef).toBeUndefined();
+  expect(trial.coachResult).toBeUndefined();
+  expect(trial.coachCheck).toBe("yes");
+  const replaced = changeSlot("B");
+  expect(replaced.refPack).toBeUndefined();
+  expect(replaced.finalSlot).toBeUndefined();
+  expect(replaced.r1_target).toBe("1");
+  expect(
+    answers(reconcile(base, withFields(base, { why: "Sửa chính tả" }), "brief"))
+      .coachRef,
+  ).toBe("3");
+});

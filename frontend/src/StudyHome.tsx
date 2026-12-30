@@ -1,4 +1,5 @@
-import {nextAction} from "./practice17"
+import { nextAction, repeats } from "./practice17";
+import { localDay, localDate } from "./studyReview";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { styleBriefs } from "./styleBriefs";
@@ -64,6 +65,22 @@ export function Duration({ card }: { card: UnitCard }) {
           " phút"
         : card.minutes + " phút"}
     </>
+  );
+}
+export function PracticeReasons({ work }: { work?: WorkLog }) {
+  const memory = work?.practice;
+  if (!memory || memory.hidden || memory.reasons.length !== 2) return null;
+  return (
+    <details className="heroReviewNote">
+      <summary>Vì sao có gợi ý này?</summary>
+      <p>{memory.transfer}</p>
+      {memory.reasons.map((reason) => (
+        <p key={reason}>{reason}</p>
+      ))}
+      <small>
+        Hai lượt tự ghi trong sổ này. Có thể ẩn gợi ý ở bước Làm lại.
+      </small>
+    </details>
   );
 }
 export function StudyHome({ data }: { data: Library }) {
@@ -220,6 +237,8 @@ export function StudyHome({ data }: { data: Library }) {
   const version = work?.versions.at(-1);
   const job = work && jobs[work.key.kind];
   const focus = job && version && focusProject;
+  const review =
+    work && repeats(work).find((t) => t.at >= Date.now() - 86400000);
   const resume = {
     resumeStudy: true,
     book: recent.book,
@@ -248,15 +267,37 @@ export function StudyHome({ data }: { data: Library }) {
               </h2>
               <p>
                 Đây là bước bạn đã lưu trong dự án.{" "}
-                {work&&nextAction(version.data,work.key.kind)}
+                {work?.practice?.resume
+                  ? work.practice.status + " · mở lại đúng bước đã lưu."
+                  : work && nextAction(version.data, work.key.kind)}
               </p>
               <Link
                 className="action10"
-                state={{ workKey: project }}
+                state={{ workKey: project, workCoach: work?.practice?.resume }}
                 to={job.url}
               >
-                Tiếp tục dự án →
+                {work?.practice?.resume
+                  ? "Tiếp tục nháp Coach →"
+                  : "Tiếp tục dự án →"}
               </Link>
+              {project &&
+                !work?.practice?.resume &&
+                ["beat", "demo", "brief"].includes(project.kind) && (
+                  <Link
+                    state={{ workKey: project, workCoach: true }}
+                    to={job.url}
+                  >
+                    Mở Coach tại bước này
+                  </Link>
+                )}
+              <PracticeReasons work={work} />
+              {review && work?.practice && (
+                <small>
+                  <Link to={"/progress/calendar?day=" + localDay(review.at)}>
+                    Ôn sau {review.label} · {localDate(review.at)}
+                  </Link>
+                </small>
+              )}
             </>
           ) : (
             <>

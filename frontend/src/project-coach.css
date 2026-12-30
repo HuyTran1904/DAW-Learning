@@ -1,0 +1,439 @@
+.work16 {
+  --bg-canvas: #0b0d11;
+  --bg-panel: #13161c;
+  --bg-elevated: #1b1f28;
+  --bg-control: #242936;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(255, 255, 255, 0.22);
+  --text-primary: #f3f5f8;
+  --text-secondary: #9aa3b2;
+  --text-muted: #636c7e;
+  --rhythm: #f59e0b;
+  --pitch: #38bdf8;
+  --mix: #a78bfa;
+  --good: #22c55e;
+  --warn: #eab308;
+  --error: #ef4444;
+  --num: "JetBrains Mono", "Geist Mono", monospace;
+}
+body:has(.focusCoach) {
+  overflow: hidden;
+}
+.work16.focusCoach {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  max-width: none;
+  background: var(--bg-canvas);
+  font:
+    14px/1.45 "Be Vietnam Pro",
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--text-primary);
+}
+.focusCoach > :is(h1, .workBar),
+.focusCoach > fieldset > :is(.workBar:not(.workSave), details, form) {
+  display: none;
+}
+.work16.focusCoach fieldset > section.pcCoach {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) clamp(300px, 24vw, 340px);
+  grid-template-rows: 52px minmax(0, 1fr);
+  height: calc(100dvh - 44px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg-canvas);
+}
+.pcCoach header,
+.pcRail,
+.pcDock,
+.work16.focusCoach .workSave {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-panel);
+  padding: 8px 12px;
+  margin: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0;
+}
+.pcCoach header {
+  grid-row: 1;
+  grid-column: 2/4;
+  justify-content: space-between;
+}
+.pcCoach header strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.pcCoach header span {
+  font-size: 12px;
+  color: var(--good);
+}
+.pcRail {
+  grid-row: 1/3;
+  flex-direction: column;
+}
+.pcRail a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  width: 44px;
+  color: var(--text-secondary);
+  border-radius: 9px;
+}
+.pcRail a:hover,
+.pcRail a:focus-visible {
+  background: var(--bg-control);
+  color: var(--text-primary);
+}
+.pcDock,
+.pcStage {
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #424958 var(--bg-canvas);
+  padding: 12px;
+}
+.pcDock {
+  display: block;
+}
+.pcDock nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.pcCoach h2,
+.pcCoach h3 {
+  font-size: 16px;
+}
+.pcCoach label,
+.pcCoach p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.pcCoach label {
+  display: block;
+  margin: 6px 0 10px;
+}
+.pcCoach .pcWarn {
+  color: var(--warn);
+}
+.pcCoach .workFields,
+.pcCues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 5px 0;
+}
+.pcCoach .workCard,
+.work16 .pcCoach .room17 {
+  background: var(--bg-panel);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 0;
+  border: 1px solid var(--border-subtle);
+}
+.pcCoach .workBar {
+  gap: 6px;
+  margin: 6px 0;
+}
+.pcCoach :is(.source17, details) {
+  padding: 7px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.pcCoach .source17 small {
+  display: block;
+}
+.pcCoach details {
+  margin: 6px 0;
+}
+.pcCoach summary {
+  margin: 0;
+  color: var(--text-primary);
+}
+.pcCoach button,
+.work16.focusCoach .workSave button {
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 32px;
+  background: var(--bg-control);
+  color: var(--text-primary);
+  border: 1px solid var(--border-active);
+  border-radius: 7px;
+}
+.pcCoach button:active {
+  background: var(--mix) !important;
+  color: var(--bg-canvas) !important;
+}
+.work16 .pcCoach :is(input:not([type="checkbox"]), select, textarea) {
+  font-size: 14px;
+  min-height: 32px;
+  padding: 5px 8px;
+  color: var(--text-primary);
+  background: var(--bg-control);
+  border: 1px solid var(--border-active);
+  width: 100%;
+  border-radius: 6px;
+}
+.pcCoach .room17 > p:not([role]),
+.pcCoach .room17 > .workBar:first-child small {
+  display: none;
+}
+.pcCoach .wave17 {
+  color: var(--pitch);
+}
+.pcCoach .wave17 + .wave17 {
+  color: var(--mix);
+}
+.work16 .room17 :is(small, label, input),
+.pcCoach .pcCues input,
+.pcCoach .telemetry,
+.pcCoach .measure16 {
+  font-family: var(--num);
+  font-variant-numeric: tabular-nums;
+}
+.work16 .room17 input[type="range"] {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.room17 input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--bg-control);
+  border-radius: 4px;
+  height: 6px;
+}
+.room17 input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 3px;
+  background: var(--mix) !important;
+  border: 1px solid var(--border-active);
+}
+.work16.focusCoach .workSave {
+  min-height: 44px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.work16.focusCoach .workWarn {
+  position: absolute;
+  z-index: 10;
+  top: 50px;
+  left: 70px;
+}
+.pcCoach .pcDock button {
+  margin-block: 3px;
+}
+.pcCoach .pcDock input {
+  display: block;
+}
+.pcCoach .pcDock .action10 {
+  width: 100%;
+  margin-top: 12px;
+}
+.pcCoach .pcDock a {
+  display: block;
+  padding: 8px 0;
+}
+.delivery-choice {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-active);
+  border-radius: 10px;
+  padding: 12px;
+}
+.delivery-choice select {
+  font-family: var(--num);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1080px) {
+  .pcCoach .workFields {
+    grid-template-columns: 1fr;
+  }
+  .pcCoach header span {
+    display: none;
+  }
+  .pcCoach .measure16 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.work16 .wave17 canvas {
+  width: 100%;
+  height: 56px;
+  min-width: 0;
+}
+.work16.focusCoach .pcCoach header {
+  padding: 6px 12px;
+  height: 52px;
+}
+.work16.focusCoach .pcCoach .pcDock button[aria-current],
+.work16.focusCoach .pcCoach .pcDock button.action10 {
+  background: var(--pitch) !important;
+  color: var(--bg-canvas) !important;
+}
+.work16.focusCoach .pcCoach .room17 button[aria-pressed="true"],
+.work16.focusCoach .pcCoach .room17 button.action10 {
+  color: var(--bg-canvas) !important;
+  background: var(--mix) !important;
+}
+.work16.focusCoach .pcCoach button:focus-visible,
+.work16.focusCoach .pcCoach a:focus-visible {
+  outline: 2px solid var(--pitch);
+  outline-offset: 2px;
+}
+.work16.focusCoach .pcCoach .measure16 [data-on="true"] {
+  background: var(--rhythm) !important;
+  color: var(--bg-canvas) !important;
+}
+.work16.focusCoach .pcCoach .measure16 [data-here="true"] {
+  outline: 2px solid var(--text-primary);
+}
+.work16.focusCoach fieldset > details {
+  display: none;
+}
+.pcCoach .workCard > p {
+  max-width: 78ch;
+}
+.pcCoach .pcStage .measure16 > div {
+  display: grid;
+  gap: 8px;
+  background: var(--bg-elevated);
+  border-color: var(--border-active);
+}
+.pcCoach .pcStage .measure16 .editBeat {
+  border-color: var(--rhythm);
+}
+.pcCoach .pcStage .measure16 [data-on] {
+  height: clamp(46px, 9vh, 94px);
+  font-size: 16px;
+}
+.pcCoach .pcStage .measure16 strong {
+  color: var(--text-primary);
+}
+.pcCoach .pcStage .measure16 .editBeat strong {
+  color: var(--rhythm);
+}
+.pcCoach .workBar button[aria-pressed="true"],
+.pcCoach .pcStage .workCard > .workBar button:first-child {
+  border-color: var(--rhythm);
+}
+.work16.focusCoach .pcCoach header,
+.work16.focusCoach .pcCoach .pcRail,
+.work16.focusCoach .pcCoach .pcDock,
+.work16.focusCoach .pcCoach .workCard,
+.work16.focusCoach .pcCoach .room17 {
+  background: var(--bg-panel) !important;
+}
+.work16.focusCoach .pcCoach .pcStage {
+  background: var(--bg-canvas);
+}
+.work16.focusCoach .pcCoach .pcDock summary {
+  color: var(--text-primary);
+}
+.work16.focusCoach .pcCoach .pcDock a {
+  color: var(--pitch);
+}
+.pcCoach .pcStage .source17 > button {
+  border-color: var(--pitch);
+}
+main .work16.focusCoach .pcCoach .pcDock button.action10:disabled,
+main .work16.focusCoach .workSave button:disabled,
+.pcCoach :is(.pcDock, .pcStage) button:disabled {
+  opacity: 1;
+  color: var(--text-secondary) !important;
+  background: var(--bg-control) !important;
+}
+.pcCoach .pcStage .workBar small,
+.pcCoach .telemetry,
+.workSave .pcKeys {
+  font: 12px/1.4 var(--num);
+  font-variant-numeric: tabular-nums;
+}
+.pcCoach .pcDock .tutor15 {
+  padding: 6px;
+  min-width: 0;
+}
+.pcCoach .pcDock :is(.follow15, .lesson15) {
+  display: block;
+  min-width: 0;
+}
+.work16.focusCoach .workSave {
+  flex-wrap: nowrap;
+  overflow: auto;
+  max-height: 44px;
+}
+.work16.focusCoach .workSave button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.work16.focusCoach .workSave .action10:enabled {
+  background: var(--good) !important;
+  color: var(--bg-canvas) !important;
+}
+.work16.focusCoach .workSave span {
+  overflow-wrap: anywhere;
+}
+.pcCoach :is(.pcDock, .pcStage) .pcWarn {
+  color: #facc15;
+}
+/* Keep the two comparison rows and transport together on a 720p desktop. */
+@media (max-height: 810px) {
+  .work16.focusCoach .pcStage {
+    padding-block: 5px;
+  }
+  .work16.focusCoach .pcCues {
+    margin: 0 0 6px;
+  }
+  .work16.focusCoach .pcCues label {
+    display: grid;
+    grid-template-columns: auto minmax(74px, 1fr);
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+  }
+  .work16.focusCoach .pcStage .room17 {
+    padding: 6px 10px;
+  }
+  .work16.focusCoach .room17 :is(.workBar, .workFields, label, details) {
+    margin-block: 3px;
+  }
+  .work16.focusCoach .room17 .source17 {
+    padding: 4px 8px;
+  }
+  .work16.focusCoach .room17 .workBar h3 {
+    margin-bottom: 0;
+  }
+  .work16.focusCoach .room17 .wave17 {
+    margin-block: 4px;
+    padding-block: 4px;
+  }
+  .work16.focusCoach .room17 .wave17 canvas {
+    height: 40px;
+  }
+  .work16.focusCoach .room17 > label:has(input[type="range"]) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .work16.focusCoach .room17 > label input[type="range"] {
+    min-width: 0;
+    flex: 1;
+  }
+}
+@media (max-width: 1050px) {
+  .workSave .pcKeys {
+    display: none;
+  }
+}

@@ -90,14 +90,14 @@
   padding: 10px 14px;
   min-height: 42px;
 }
-main .work16 button[aria-current="step"],
-main .work16 button.action10,
-main .work16 button[data-on="true"] {
+main .work16:not(.focusCoach) button[aria-current="step"],
+main .work16:not(.focusCoach) button.action10,
+main .work16:not(.focusCoach) button[data-on="true"] {
   color: #21170c !important;
   background: #efca91 !important;
   border-color: #f9e0be !important;
 }
-main .work16 button.action10:disabled {
+main .work16:not(.focusCoach) button.action10:disabled {
   color: #e3dacd !important;
   background: #342f2a !important;
   border-color: #786956 !important;
@@ -264,7 +264,7 @@ main .work16 button.action10:disabled {
 .wave17[data-active="true"] {
   border-color: currentColor;
 }
-.wave17 svg {
+.wave17 canvas {
   width: 100%;
   height: 56px;
   background: linear-gradient(transparent 49%, #414755 50%, transparent 51%);
