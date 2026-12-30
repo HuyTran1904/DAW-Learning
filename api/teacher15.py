@@ -200,7 +200,7 @@ def pending(request:Request,uid:str) -> Pending:
 
 
 @router.post("/close")
-async def close(request:Request,item:Ticket) -> dict:
+def close(request:Request,item:Ticket) -> dict:
     current=request.app.state.tickets15.get(item.id)
     if current and active(request,current,item.id):
         forget(request,current.session)
@@ -219,7 +219,7 @@ def status(request:Request) -> dict:
 
 
 @router.post("/grant")
-async def grant(request:Request,item:Grant) -> dict:
+def grant(request:Request,item:Grant) -> dict:
     if getattr(request.app.state,"trial12",None) or getattr(request.app.state,"matrix15",""):
         raise HTTPException(403)
     b=ledger(request)
@@ -236,7 +236,7 @@ async def grant(request:Request,item:Grant) -> dict:
 
 
 @router.post("/follow")
-async def follow(request:Request,item:Follow) -> TeacherTicket15:
+def follow(request:Request,item:Follow) -> TeacherTicket15:
     return advance(request,item)
 
 
@@ -326,6 +326,7 @@ def chat_preview(request:Request,q:Question,reply:Advice,drafted:Pending|None,
 
 @router.post("/send")
 async def send(request:Request,item:Send) -> dict:
+    from starlette.concurrency import run_in_threadpool
     if getattr(request.app.state,"trial12",None):
         raise HTTPException(403)
     ticket=pending(request,item.id)
@@ -333,7 +334,8 @@ async def send(request:Request,item:Send) -> dict:
         raise HTTPException(409)
     ticket.used=True
     session=request.app.state.sessions15[ticket.session]
-    result=await teacher.generate(ledger(request),ticket.packet,item.id,item.epoch,lambda:active(request,ticket,item.id),
+    budget=await run_in_threadpool(ledger,request)
+    result=await teacher.generate(budget,ticket.packet,item.id,item.epoch,lambda:active(request,ticket,item.id),
         request.is_disconnected,getattr(request.app.state,"matrix15",""),getattr(request.app.state,"mock15",None),session.prior)
     ticket.applied=result["lesson"] is not None
     if ticket.applied:

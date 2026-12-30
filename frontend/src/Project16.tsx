@@ -1,3 +1,5 @@
+import { nextAction } from "./practice17";
+import { AudioSession } from "./AudioSession";
 import { useEffect, useRef, useState } from "react";
 import { Link, useBlocker, useLocation } from "react-router-dom";
 import { request } from "./http";
@@ -20,6 +22,7 @@ import {
 } from "./work16";
 import { Beat, Demo } from "./Trial16";
 import { Brief, Engagement } from "./Brief16";
+import { freshDraft, reconcile } from "./evidence17";
 import { answerLabel } from "./singer16";
 import { LegacyLink } from "./WorkParts";
 import "./project16.css";
@@ -53,6 +56,7 @@ function Editor({ kind }: { kind: Kind }) {
   const [conflict, clash] = useState(false);
   const [review, inspect] = useState(0);
   const pending = useRef<ProjectWrite | undefined>(undefined);
+  const edited = useRef(false);
   const blocker = useBlocker(dirty || busy || reading);
   const latest = log?.versions.at(-1);
   const previous = log?.versions.find((v) => v.revision === review);
@@ -120,7 +124,9 @@ function Editor({ kind }: { kind: Kind }) {
         !discard &&
         (log.key.profile !== next.key.profile ||
           log.key.project !== next.key.project) &&
-        (data.answers.some((a) => a.key === "legacy") ||
+        (data.answers.some((a) =>
+          ["legacy", "refAB", "refC"].includes(a.key),
+        ) ||
           (kind === "brief" &&
             data.answers.some(
               (a) =>
@@ -158,10 +164,10 @@ function Editor({ kind }: { kind: Kind }) {
     }
   }
   function change(next: WorkData) {
-    set(next);
+    set(reconcile(data, next, kind));
     mark(true);
     say("");
-    pending.current = undefined;
+    if (pending.current) edited.current = true;
   }
   async function save(next: WorkData) {
     if (!log || busy || reading || (needsLink && !linked)) return;
@@ -169,21 +175,44 @@ function Editor({ kind }: { kind: Kind }) {
     fail("");
     say("");
     mark(true);
-    set(next);
-    const body: ProjectWrite =
-      pending.current?.data === next
-        ? pending.current
-        : {
-            ...log.key,
-            revision: latest?.revision ?? 0,
-            operation: crypto.randomUUID(),
-            data: next,
-            linked,
-          };
+    if (!pending.current) edited.current = false;
+    const body: ProjectWrite = pending.current ?? {
+      ...log.key,
+      revision: latest?.revision ?? 0,
+      operation: crypto.randomUUID(),
+      data: next,
+      linked,
+    };
     pending.current = body;
     try {
       const result = await request<WorkLog>("projects16/save", "POST", body);
-      const remembered = accept(result);
+      const remembered = accept(result, edited.current);
+      if (edited.current) {
+        set((current) => {
+          const latestSaved = result.versions.at(-1)!;
+          const retained = current.answers.map((a) => {
+            if (
+              !["refAB", "refC", "refPack"].includes(a.key) ||
+              a.value !== String(latestSaved.revision)
+            )
+              return a;
+            const already = latestSaved.data.answers.some(
+              (x) => x.key === a.key && x.value === a.value,
+            );
+            return already
+              ? a
+              : { ...a, value: String(latestSaved.revision + 1) };
+          });
+          return { ...current, answers: retained, stage: body.data.stage };
+        });
+        mark(true);
+        say(
+          "Đã xác nhận bản " +
+            result.versions.at(-1)?.revision +
+            ". Có sửa mới chưa lưu. Bấm Lưu phiên bản để giữ riêng.",
+        );
+        return;
+      }
       say(
         "Đã lưu bản " +
           result.versions.at(-1)?.revision +
@@ -192,18 +221,35 @@ function Editor({ kind }: { kind: Kind }) {
       );
     } catch (e) {
       if (e instanceof Error && e.message === "conflict") {
+        pending.current = undefined;
         clash(true);
         fail(
           "Sổ vừa thay đổi. Bản đang sửa vẫn ở đây. Mở tên mới để giữ riêng hoặc bỏ thay đổi rồi đọc lại.",
         );
         setShow(true);
+      } else if (e instanceof Error && e.message === "invalid-project") {
+        pending.current = undefined;
+        fail(
+          "Dữ liệu chưa hợp lệ. Kiểm tra mốc, phiếu và liên kết bản nghe rồi lưu lại.",
+        );
       } else
-        fail("Chưa xác nhận lưu. Kiểm tra kết nối, dữ liệu và bấm lưu lại.");
+        fail(
+          "Chưa xác nhận lưu. Bấm lưu lại để xác nhận đúng yêu cầu trước. Sửa mới sẽ được giữ riêng.",
+        );
     } finally {
       wait(false);
     }
   }
-  const desk: Desk = { data, log, dirty, busy, change, save, measuring };
+  const desk: Desk = {
+    reading,
+    data,
+    log,
+    dirty,
+    busy,
+    change,
+    save,
+    measuring,
+  };
   return (
     <div className="work16">
       <div className="workBar">
@@ -228,7 +274,7 @@ function Editor({ kind }: { kind: Kind }) {
       {busy && !log && recent ? (
         <p role="status">Đang đọc dự án…</p>
       ) : (
-        <fieldset disabled={busy || reading}>
+        <fieldset disabled={busy && !pending.current}>
           {kind === "beat" && <Beat desk={desk} />}
           {log && (
             <div className="workBar">
@@ -236,7 +282,9 @@ function Editor({ kind }: { kind: Kind }) {
                 {log.key.profile} / {log.key.project} ·{" "}
                 {latest ? "Bản " + latest.revision : "Mới"}
               </strong>
-              <button onClick={() => setShow(!show)}>Đổi dự án</button>
+              <button disabled={busy} onClick={() => setShow(!show)}>
+                Đổi dự án
+              </button>
             </div>
           )}
           {(!log || show) && (
@@ -272,7 +320,9 @@ function Editor({ kind }: { kind: Kind }) {
                   />
                 </label>
               </div>
-              <button disabled={!form.profile.trim() || !form.project.trim()}>
+              <button
+                disabled={busy || !form.profile.trim() || !form.project.trim()}
+              >
                 Mở hoặc tạo dự án
               </button>
             </form>
@@ -291,18 +341,33 @@ function Editor({ kind }: { kind: Kind }) {
             key={JSON.stringify(log?.key)}
             disabled={needsLink && !linked}
           >
-            {log && <LegacyLink desk={desk} />}
-            {log && kind === "demo" && <Demo desk={desk} />}
-            {log && kind === "brief" && <Brief desk={desk} />}
-            {log && (kind === "free" || kind === "paid") && (
-              <Engagement desk={desk} />
-            )}
+            <AudioSession>
+              {log && (
+                <>
+                  <p>
+                    <strong>Tiếp theo · </strong>
+                    {nextAction(data, kind)}
+                  </p>
+                  <LegacyLink desk={desk} />
+                </>
+              )}
+              {log && kind === "demo" && <Demo desk={desk} />}
+              {log && kind === "brief" && <Brief desk={desk} />}
+              {log && (kind === "free" || kind === "paid") && (
+                <Engagement desk={desk} />
+              )}
+            </AudioSession>
           </fieldset>
           <div className="workBar workSave">
             {log && (
               <button
                 className="action10"
-                disabled={(!dirty && !!latest) || (needsLink && !linked)}
+                disabled={
+                  busy ||
+                  reading ||
+                  (!dirty && !!latest) ||
+                  (needsLink && !linked)
+                }
                 onClick={() => save(data)}
               >
                 Lưu phiên bản
@@ -314,6 +379,7 @@ function Editor({ kind }: { kind: Kind }) {
             {error && <span role="alert">{error}</span>}
             {conflict && (
               <button
+                disabled={busy}
                 onClick={() => void open(log?.key ?? { ...form, kind }, true)}
               >
                 Bỏ thay đổi và đọc lại
@@ -359,8 +425,8 @@ function Editor({ kind }: { kind: Kind }) {
                     </p>
                   ))}
                   <button
-                    disabled={dirty}
-                    onClick={() => change(previous.data)}
+                    disabled={dirty || busy || reading}
+                    onClick={() => change(freshDraft(previous.data))}
                   >
                     Dùng làm nháp mới
                   </button>

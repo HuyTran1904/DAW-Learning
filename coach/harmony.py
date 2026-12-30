@@ -2,7 +2,6 @@
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.signal import find_peaks
 
 from .audio import Report
 
@@ -17,6 +16,7 @@ class Triad:
 
 
 def _notes(samples: np.ndarray, rate: int) -> tuple[int, ...]:
+    from scipy.signal import find_peaks
     if np.max(np.mean(samples**2, axis=0)) < 1e-6:
         return ()
     windowed = samples * np.hanning(len(samples))[:, None]

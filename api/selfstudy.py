@@ -344,7 +344,7 @@ def self_router(path: Path) -> APIRouter:
 
     @router.post("/blind")
     async def blind(request: Request) -> BlindReading:
-        return read_blind(await request.body())
+        return await run_in_threadpool(read_blind, await request.body())
 
     @router.post("/spectrum")
     async def spectrum(request: Request, start: float, duration: float) -> BandReport:

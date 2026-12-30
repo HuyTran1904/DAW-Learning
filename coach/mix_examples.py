@@ -3,7 +3,6 @@ from dataclasses import dataclass
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.signal import butter, fftconvolve, sosfilt
 
 from . import arrangement_listening as arrangement
 from . import fl_listening, fl_mix_listening, fl_rhythm_listening, fl_vocal_listening, harmony_listening
@@ -102,6 +101,7 @@ def _compress(signal: Audio, attack: float) -> Audio:
 
 
 def _reverb(sid: str, rng: np.random.Generator) -> tuple[Audio, Audio]:
+    from scipy.signal import butter, fftconvolve, sosfilt
     t = np.arange(RATE * SECONDS // 2) / RATE
     dry = (_tone(t, 220) + .5 * _tone(t, 330) + .35 * _tone(t, 2640))
     dry *= _pulse(t, 0, .38) * np.exp(-3 * t)
@@ -215,6 +215,7 @@ def _pair(sid: str) -> tuple[Audio, Audio]:
         stream = np.tile(drum * _pulse(t, 0, .65, .001), 4)
         return _compress(stream, .001), _compress(stream, .035)
     if sid == "ff-ds-split":
+        from scipy.signal import butter, sosfilt
         gate = _pulse(t, .18, .38)
         hiss = sosfilt(butter(4, 5000, btype="highpass", fs=RATE, output="sos"),
                        rng.standard_normal(len(t))) * gate

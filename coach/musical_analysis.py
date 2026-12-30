@@ -5,7 +5,6 @@ import csv
 from dataclasses import dataclass
 from io import StringIO
 import numpy as np
-from scipy.signal import correlate, find_peaks, resample_poly
 
 from .audio import Report
 
@@ -65,6 +64,7 @@ def score_intervals(rows: list[dict], notes: Iterable[tuple[float, float, int]])
 
 
 def pitch_contour(report: Report) -> list[dict]:
+    from scipy.signal import correlate, find_peaks, resample_poly
     # Prefer the most energetic channel so opposite-polarity stereo remains usable.
     channel = np.argmax(np.mean(report.samples**2, axis=0))
     divisor = gcd(report.rate, 8000)
@@ -99,6 +99,7 @@ def pitch_contour(report: Report) -> list[dict]:
 
 
 def onset_times(report: Report) -> np.ndarray:
+    from scipy.signal import find_peaks
     width = max(1, round(report.rate*.01))
     starts = np.arange(0, len(report.samples), width)
     energy = np.add.reduceat(np.mean(report.samples**2, axis=1), starts)/np.diff(np.r_[starts, len(report.samples)])

@@ -1,6 +1,5 @@
 """Controlled mixing comparisons for locally synthesized blind listening trials."""
 import numpy as np
-from scipy.signal import fftconvolve
 
 
 FREQUENCIES = (125, 500, 2000, 250, 1000, 4000)
@@ -134,6 +133,7 @@ def saturation(t: np.ndarray, hz: float, level: int, direction: int) -> tuple[np
 
 
 def reverb(t: np.ndarray, hz: float, level: int, direction: int) -> tuple[np.ndarray, np.ndarray, str]:
+    from scipy.signal import fftconvolve
     rate = round(1 / (t[1]-t[0]))
     pulse = np.sin(2*np.pi*hz*t) * np.sin(np.pi*np.clip((t-.1)/.08, 0, 1))**2
     # Share the same reflections and initial wet gain across the two tails.

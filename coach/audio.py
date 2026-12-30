@@ -5,9 +5,7 @@ from typing import BinaryIO
 import warnings
 
 import numpy as np
-import pyloudnorm
 import soundfile as sf
-from scipy.signal import welch
 
 
 MAX_DIRECT_MIB = 32
@@ -157,8 +155,19 @@ def excerpt(report: Report, start: float, duration: float) -> Report:
     return result
 
 
+def __getattr__(name: str):
+    if name == "welch":
+        from scipy.signal import welch
+        return welch
+    if name == "pyloudnorm":
+        import pyloudnorm
+        return pyloudnorm
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 def _spectrum(samples: np.ndarray, rate: int) -> tuple[np.ndarray, np.ndarray]:
     """Batch overlapping Welch windows without changing the hop or dropping a boundary."""
+    welch_fn = globals().get("welch") or __getattr__("welch")
     width = min(4096, len(samples))
     hop = width - width//2
     count = 1 + (len(samples)-width)//hop
@@ -166,7 +175,7 @@ def _spectrum(samples: np.ndarray, rate: int) -> tuple[np.ndarray, np.ndarray]:
     for first in range(0, count, 64):
         windows = min(64, count-first)
         block = samples[first*hop:(first+windows-1)*hop+width]
-        frequencies, density = welch(block, fs=rate, axis=0, nperseg=width, detrend=False, window="hann")
+        frequencies, density = welch_fn(block, fs=rate, axis=0, nperseg=width, detrend=False, window="hann")
         total += density.mean(axis=1)*windows
     return frequencies, total/count
 
@@ -186,9 +195,10 @@ def _measure(samples: np.ndarray, rate: int, subtype: str, container: str) -> Re
     hits = int(np.count_nonzero((samples >= upper) | (samples <= -1)))
     lufs = None
     if peak and len(samples) >= 0.4 * rate:
+        loudnorm = globals().get("pyloudnorm") or __getattr__("pyloudnorm")
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", RuntimeWarning)
-            level = pyloudnorm.Meter(rate).integrated_loudness(samples)
+            level = loudnorm.Meter(rate).integrated_loudness(samples)
         if np.isfinite(level):
             lufs = float(level)
     frequencies, power = _spectrum(samples, rate)

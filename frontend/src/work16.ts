@@ -118,6 +118,7 @@ export type Desk = {
   log?: WorkLog;
   dirty: boolean;
   busy: boolean;
+  reading: boolean;
   measuring: (value: boolean) => void;
   change: (next: WorkData) => void;
   save: (next: WorkData) => void;

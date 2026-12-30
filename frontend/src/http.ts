@@ -11,7 +11,13 @@ export async function request<T>(
     signal: AbortSignal.timeout(8000),
   });
   if (!response.ok)
-    throw new Error(response.status === 409 ? "conflict" : "offline");
+    throw new Error(
+      response.status === 422 && route === "projects16/save"
+        ? "invalid-project"
+        : response.status === 409
+          ? "conflict"
+          : "offline",
+    );
   return response.json();
 }
 export const http: Store = {

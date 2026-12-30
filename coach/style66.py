@@ -4,7 +4,6 @@ from itertools import product
 from io import BytesIO
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import lfilter
 
 from .practice_score import Note,Score,progression_pair,RATE
 
@@ -133,6 +132,7 @@ def validate_pair(a:Score,b:Score,style:str,focus:int)->bool:
 
 
 def weighted(x:np.ndarray)->float:
+    from scipy.signal import lfilter
     """K-weighted RMS proxy on the synthesized mono preview, without loudness gating."""
     k=np.tan(np.pi*1681.974450955533/RATE)
     q=.7071752369554196

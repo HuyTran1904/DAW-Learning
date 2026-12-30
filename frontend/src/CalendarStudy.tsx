@@ -1,3 +1,6 @@
+import { selected, jobs } from "./work16";
+import { repeats } from "./practice17";
+import type { WorkLog } from "./models";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { last } from "./studyMemory";
@@ -6,9 +9,25 @@ import type { RecordEntry } from "./models";
 import { localDate, localDay, reviewDates } from "./studyReview";
 import { root } from "./studyLabels";
 export function CalendarStudy({ day }: { day: string }) {
+  const [work, show] = useState<WorkLog>();
   const [rows, load] = useState<RecordEntry[]>([]);
   const [failed, fail] = useState(false);
   const [book] = useState(() => last().book);
+  useEffect(() => {
+    const key = selected();
+    let current = true;
+    if (key)
+      request<WorkLog>("projects16/read", "POST", key)
+        .then((log) => {
+          if (current) show(log);
+        })
+        .catch(() => {
+          if (current) fail(true);
+        });
+    return () => {
+      current = false;
+    };
+  }, []);
   useEffect(() => {
     if (!book) return;
     let live = true;
@@ -59,6 +78,18 @@ export function CalendarStudy({ day }: { day: string }) {
           · từ {localDate(r.at)}
         </p>
       ))}
+      {work &&
+        repeats(work)
+          .filter((t) => localDay(t.at) === day)
+          .map((t) => (
+            <p key={t.label}>
+              <Link to={jobs[work.key.kind].url} state={{ workKey: work.key }}>
+                Đề thử lại · {work.key.project} · {t.label}
+              </Link>{" "}
+              · {localDate(t.at)} · {t.task} Chỉ nhắc lịch, không tính thêm
+              lượt.
+            </p>
+          ))}
       <Link to={root}>Mở sổ và chọn bài khác</Link>
     </details>
   );

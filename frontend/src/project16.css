@@ -205,3 +205,157 @@ main .work16 button.action10:disabled {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.room17,
+.blind17 {
+  --sea: #92dfd6;
+  color: #edeaf1;
+  background:
+    radial-gradient(ellipse at 85% 0%, #203035 0%, transparent 54%), #15181e;
+  border: 1px solid #39434b;
+  border-radius: 18px;
+}
+.work16 fieldset > section.room17 {
+  background:
+    radial-gradient(ellipse at 85% 0%, #203035 0%, transparent 54%), #15181e;
+  border-color: #39434b;
+}
+.source17 {
+  border: 1px solid #37404b;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #0d101681;
+}
+.source17 input::file-selector-button {
+  margin-right: 10px;
+  cursor: pointer;
+  color: #d2e7f2;
+  background: #242e36;
+  border: 1px solid #445766;
+  border-radius: 8px;
+  padding: 8px;
+}
+.room17 .workBar input:not([type="checkbox"]) {
+  max-width: 160px;
+}
+.room17 input,
+.blind17 input {
+  accent-color: var(--sea);
+}
+.room17 button[aria-pressed="true"] {
+  border-color: var(--sea);
+}
+.wave17 {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  margin-block: 8px;
+  grid-template-columns: 18px minmax(0, 1fr) 70px;
+  padding: 6px 10px;
+  color: var(--sea);
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #0a0d12;
+}
+.wave17 + .wave17 {
+  color: #c0b7f7;
+}
+.wave17[data-active="true"] {
+  border-color: currentColor;
+}
+.wave17 svg {
+  width: 100%;
+  height: 56px;
+  background: linear-gradient(transparent 49%, #414755 50%, transparent 51%);
+}
+.blind17 {
+  width: min(560px, 90vw);
+  padding: 28px;
+}
+.blind17::backdrop {
+  background: #080a0f;
+}
+.blind17 button,
+.blind17 label {
+  margin: 6px 6px 6px 0;
+}
+.work16 .caution17 {
+  border-left: 3px solid #f4bf78;
+  padding-left: 14px;
+  color: #ffd9a7;
+}
+.work16 audio[hidden] {
+  display: none;
+}
+.work16 .room17:focus {
+  outline: 2px solid #92dfd6;
+  outline-offset: 4px;
+}
+.room17 {
+  scroll-margin-top: 85px;
+}
+.work16 summary {
+  line-height: 1.6;
+}
+.work16 .pick17 {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #252930;
+  border: 1px solid #444856;
+  border-radius: 9px;
+  margin-bottom: 8px;
+}
+.pick17:focus-within {
+  outline: 3px solid #a6d9ff;
+}
+.work16 .pick17 input[type="file"] {
+  cursor: pointer;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  height: 100%;
+}
+.pick17 span {
+  color: #a4efe2;
+}
+.room17 .workBar label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+}
+.work16 input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #efca91;
+}
+.room17 .workBar {
+  align-items: end;
+}
+.room17 .workBar label:has(input[type="checkbox"]) {
+  align-self: center;
+}
+.room17 button {
+  margin: 3px 0;
+}
+.work16 button:focus-visible {
+  outline: 3px solid #a6d9ff !important;
+}
+
+.work16 .preview17 {
+  display: block;
+  background: #141518;
+  width: 100%;
+  height: 470px;
+  border: 1px solid #574b38;
+  border-radius: 14px;
+  margin: 1rem 0;
+}
+.work16 .preview17 + button {
+  margin-bottom: 16px;
+}

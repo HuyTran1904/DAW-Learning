@@ -1,3 +1,7 @@
+import { useEffect } from "react";
+import { moved, transfer } from "./practice17";
+import { BlindRound } from "./BlindRound";
+import { EvidencePanel } from "./EvidencePanel";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { usePlayer } from "./audio";
@@ -8,6 +12,16 @@ export function Beat({ desk }: { desk: Desk }) {
   const { data, change } = desk;
   const [blind, hide] = useState(false);
   const player = usePlayer();
+  const [heard, heardMask] = useState(0);
+  useEffect(() => {
+    const key = player.playing;
+    if (key === "blind0" || key === "blind1")
+      heardMask((h) => h | (key === "blind0" ? 1 : 2));
+  }, [player.playing]);
+  useEffect(
+    () => () => player.stop(),
+    [desk.log?.key.profile, desk.log?.key.project],
+  );
   const original = idea().pads;
   const different = original.some((v, i) => data.pads[i] !== v);
   function toggle(i: number) {
@@ -83,6 +97,9 @@ export function Beat({ desk }: { desk: Desk }) {
           </button>
         ))}
         <button onClick={player.stop}>Dừng</button>
+        <button onClick={() => hide(!blind)}>
+          {blind ? "Hiện hướng dẫn" : "Ẩn gợi ý, giữ B"}
+        </button>
         <button
           onClick={() => {
             player.stop();
@@ -93,6 +110,27 @@ export function Beat({ desk }: { desk: Desk }) {
           {blind ? "Hiện gợi ý" : "Đặt lại B và ẩn gợi ý"}
         </button>
       </div>
+      {different && (
+        <>
+          <p>
+            Ô 4 · phách đã đổi so với A · {moved(data)}. Nếu khó nghe, đếm đều
+            qua ô 3, gõ tay ở phách đó và so khoảng nghỉ.
+          </p>
+          <BlindRound
+            desk={desk}
+            labels={["A", "B"]}
+            heard={heard}
+            clear={() => heardMask(0)}
+            play={(i) =>
+              player.play(groove(i ? data.pads : original), "blind" + i, false)
+            }
+            stop={player.stop}
+            error={player.deviceError}
+            context={"Ô 4 · phách " + moved(data)}
+          />
+          <p>Lượt độc lập · {transfer.beat[0]}</p>
+        </>
+      )}
       {player.deviceError && <p role="alert">{player.deviceError}</p>}
       <p>
         {different
@@ -164,12 +202,14 @@ const demo: [string, string, string, string, FieldList][] = [
       ["change", "Một thay đổi ở bản B"],
       ["choice", "Quyết định", ["Giữ A", "Giữ B", "Chưa phân biệt được"]],
       ["why", "Lý do và mốc kiểm lại"],
+      ["tradeoff", "Tác dụng phụ nghe được"],
     ],
   ],
 ];
 
 export function Demo({ desk }: { desk: Desk }) {
   const { data, log } = desk;
+  const [guide, setGuide] = useState(true);
   const [id, what, where, check, fields] = demo[data.stage];
   const v = answers(data);
   const savedA = log?.versions.some((r) =>
@@ -186,19 +226,37 @@ export function Demo({ desk }: { desk: Desk }) {
           Chọn chỗ đang vướng · Có thể mở bài riêng sau khi lưu nháp
         </small>
         <h2>{jobs.demo.steps[data.stage]}</h2>
-        <p>{what}</p>
-        <p>
-          <strong>Nghe ở đâu · </strong>
-          {where}
-        </p>
-        <p>
-          <strong>Sản phẩm và cách tự kiểm · </strong>
-          {check}
-        </p>
+        <button onClick={() => setGuide(!guide)}>
+          {guide ? "Ẩn gợi ý" : "Hiện gợi ý"}
+        </button>
+        {guide && (
+          <>
+            <p>{what}</p>
+            <p>
+              <strong>Nghe ở đâu · </strong>
+              {where}
+            </p>
+            <p>
+              <strong>Sản phẩm và cách tự kiểm · </strong>
+              {check}
+            </p>
+            <p>
+              Ví dụ · Giữ trống và giọng như A. Ở B, tắt riêng lớp hợp âm trong
+              một ô trước điệp khúc. Xuất WAV cùng phạm vi 60–90 giây. Nếu nghe
+              hụt nhịp, chỉ tắt nửa ô. {transfer.demo[0]}
+            </p>
+          </>
+        )}
         <LessonLink desk={desk} id={id} />
         <Fields desk={desk} items={fields} />
+        {data.stage === 4 && (
+          <Fields desk={desk} items={[["marker", "Mốc chuyển của A (m:ss)"]]} />
+        )}
         {data.stage < 4 && (
-          <button onClick={() => desk.save({ ...data, stage: data.stage + 1 })}>
+          <button
+            disabled={desk.busy || desk.reading}
+            onClick={() => desk.save({ ...data, stage: data.stage + 1 })}
+          >
             Lưu và sang bước sau
           </button>
         )}
@@ -212,7 +270,8 @@ export function Demo({ desk }: { desk: Desk }) {
                 : "Đủ ghi chú tự khai. Kiểm tra lại bản xuất trước khi đưa vào Portfolio."}
         </p>
       </section>
-      <Waves desk={desk} slots={["A", "B"]} />
+      <Waves desk={desk} />
+      <EvidencePanel desk={desk} />
     </>
   );
 }

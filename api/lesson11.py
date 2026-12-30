@@ -5,6 +5,7 @@ import sqlite3
 import os
 
 from fastapi import Request
+from starlette.concurrency import run_in_threadpool
 from coach import knowledge as kb
 from coach.gemini11 import Audit, Context, generate
 from coach.teaching11 import LessonChoice, CONTRACT, compose, constraints, intents
@@ -150,11 +151,10 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     if not modern and not a.graph_generation and not a.trace12 and not facts and q.daw in ("","FL Studio") and (len(intents(q.question))>1 or os.getenv("DAW_GRAPH11")=="1"):
         from coach.graph11 import retrieve
         from .coaching import source
-        from starlette.concurrency import run_in_threadpool
         try:
-            generation=kb.active()
+            generation=await run_in_threadpool(kb.active)
             rows=await run_in_threadpool(retrieve,q.question,kb.DEFAULT,q.daw,os.getenv("DAW_GRAPH11")=="1")
-            if generation and generation==kb.active() and (not a.index_version or generation==a.index_version):
+            if generation and generation==await run_in_threadpool(kb.active) and (not a.index_version or generation==a.index_version):
                 ids={s.id.split(":")[0] for s in a.sources}
                 a.sources.extend(source(r) for r in rows if r["id"] not in ids)
                 a.index_version=generation
@@ -165,10 +165,12 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     notes=[]
     if a.sources:
         from .coaching import source
-        try:
+        def _load_verified():
             verify(kb.DEFAULT,a)
             ids=tuple(s.id.partition(":")[0] for s in a.sources[:4])
-            version, approved=kb.lookup(ids,kb.DEFAULT)
+            return kb.lookup(ids,kb.DEFAULT)
+        try:
+            version, approved=await run_in_threadpool(_load_verified)
             current={s.id:s for s in map(source,approved)}
             if version!=a.index_version or any(current.get(s.id)!=s for s in a.sources[:4]):
                 a.cloud.reason="revoked"
@@ -246,7 +248,7 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
         trial.result=audit.model_dump()
     a.cloud=audit
     try:
-        verify(kb.DEFAULT,a)
+        await run_in_threadpool(verify, kb.DEFAULT, a)
     except ERRORS:
         clear(a)
         a.cloud.reason="revoked"

@@ -245,7 +245,7 @@ def create_app(path: Path) -> FastAPI:
 
     @api.post("/midi")
     async def read_midi(request: Request) -> service.Score:
-        return midi.decode(await request.body())
+        return await run_in_threadpool(midi.decode, await request.body())
 
     @api.post("/midi/export")
     def write_midi(score: service.Score) -> Response:
@@ -274,7 +274,7 @@ def create_app(path: Path) -> FastAPI:
 
     @api.post("/studio/import/midi")
     async def song_import(request: Request, style: str) -> studio.Project:
-        return studio.import_song(await request.body(),style)
+        return await run_in_threadpool(studio.import_song, await request.body(), style)
 
     @api.post("/studio/import/project")
     def project_import(item: studio.Project) -> studio.Project:

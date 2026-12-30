@@ -56,3 +56,39 @@ Chỉ ghi việc thực tế tự khai, tách hợp tác miễn phí và trả p
 | 90 ngày | | | | | | | | |
 
 Không liên hệ tự động. Các số liệu tự khai không đủ để kết luận quan hệ nhân quả giữa ứng dụng và thu nhập.
+
+## Phụ lục phòng nghe v17 · NOT RUN
+
+Dùng 15 chỗ đã đăng ký ở đầu phiếu, mỗi nhóm 5 người. Mỗi người giữ một mã qua bốn lượt. Đầu vào và lượt mới dùng chất liệu khác nhau được phép sử dụng, không bật AI. Thống nhất ngưỡng thời gian và điều kiện loa trước mỗi nhóm. Cho phép dừng bất cứ lúc nào.
+
+- Nhóm mới làm nhạc đổi một tiếng vỗ, nghe ẩn tên rồi thử ở phách khác.
+- Nhóm có vòng lặp xuất hai demo, nghe cùng câu trước điệp khúc và thử lại với một lớp nhạc khác.
+- Nhóm tập nhận việc đối chiếu bản đã chọn với C tại hai mốc, diễn giải quyết định, kiểm bản tập và giới thiệu dự án. Lượt mới thay yêu cầu về không gian giọng.
+- Bắt đầu tính giờ khi mở đúng bài. Dừng đồng hồ nghe đầu khi người học xác nhận nghe thấy âm thanh. Nếu không nghe được, ghi sự cố riêng. Mỗi lần người hướng dẫn can thiệp tính một trợ giúp. Ghi riêng số lần tự mở gợi ý. Tự hoàn thành đòi hỏi mở lại được đầu ra và giải thích được quyết định mà không có người làm thay.
+- Trước khi hiện tên, người hướng dẫn ghi phách hoặc mốc người học chỉ ra và đối chiếu với thay đổi thật. Tách phát hiện đúng thay đổi, chưa phân biệt và sở thích. Chấm phần giải thích qua mục tiêu, căn cứ tại mốc và tác dụng phụ. Chấp nhận bỏ C. Không gán điểm rõ lời nếu chỉ có bè thay thế.
+
+Ghi kèm phiếu cá nhân, lặp bảng này cho mỗi lượt. Để trống nếu chưa đo. Ghi mẫu số thực tế và số bỏ dở trong tổng kết, không suy từ log tự động.
+
+| Nhóm | Mã | Giây tới khi nghe | Số trợ giúp / tự xem gợi ý | Tự xong | Mốc và thay đổi phát hiện | Lý do / đánh đổi | Tự làm lại đề mới 48 h / 7 ngày |
+|---|---|---|---|---|---|---|---|
+| Mới | | | | | | | |
+| Mới | | | | | | | |
+| Mới | | | | | | | |
+| Mới | | | | | | | |
+| Mới | | | | | | | |
+| Có loop | | | | | | | |
+| Có loop | | | | | | | |
+| Có loop | | | | | | | |
+| Có loop | | | | | | | |
+| Có loop | | | | | | | |
+| Tập nhận việc | | | | | | | |
+| Tập nhận việc | | | | | | | |
+| Tập nhận việc | | | | | | | |
+| Tập nhận việc | | | | | | | |
+| Tập nhận việc | | | | | | | |
+
+| Tổng kết | Tự xong / số tham gia | Nhận ra thay đổi | Giải thích được | Làm lại đề mới | Số bỏ dở |
+|---|---|---|---|---|---|
+| Mới | | | | | |
+| Có loop | | | | | |
+| Tập nhận việc | | | | | |

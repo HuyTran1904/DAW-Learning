@@ -1,3 +1,4 @@
+import {nextAction} from "./practice17"
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { styleBriefs } from "./styleBriefs";
@@ -247,11 +248,7 @@ export function StudyHome({ data }: { data: Library }) {
               </h2>
               <p>
                 Đây là bước bạn đã lưu trong dự án.{" "}
-                {project?.kind === "beat"
-                  ? "Nghe A và B rồi làm lại khi ẩn gợi ý."
-                  : project?.kind === "paid" || project?.kind === "free"
-                    ? "Đối chiếu ngày với lịch giao, chỉ ghi các mốc đã diễn ra."
-                    : "Mở lại mốc nghe và tự kiểm trước khi chuyển bước."}
+                {work&&nextAction(version.data,work.key.kind)}
               </p>
               <Link
                 className="action10"

@@ -1,7 +1,6 @@
 """Audible FL mixing principles using original signals, independent of the vendor DSP."""
 import numpy as np
 from numpy.typing import NDArray
-from scipy.signal import butter, iirpeak, sosfilt, lfilter
 
 Audio = NDArray[np.float64]
 STEREO = {"fl-swap", "fl-pan", "fl-ping", "fl-room-width"}
@@ -87,6 +86,7 @@ def _echo(rate: int, stereo: bool) -> tuple[Audio, Audio]:
 
 
 def _room(sid: str, rate: int) -> tuple[Audio, Audio]:
+    from scipy.signal import butter, sosfilt
     n = 3*rate//2
     direct = np.zeros(n)
     attack = np.arange(rate//14) / rate
@@ -140,6 +140,7 @@ def pair(sid: str, rate: int) -> tuple[Audio, Audio]:
     if sid == "fl-knee":
         return _knee(rate)
     if sid == "fl-eq-width":
+        from scipy.signal import iirpeak, lfilter
         t = np.arange(rate//2) / rate
         phrase = np.tile(np.concatenate([_tone(t, hz) for hz in (392, 440, 494)]), 2)
         def cut(q: float) -> Audio:
@@ -172,8 +173,10 @@ def pair(sid: str, rate: int) -> tuple[Audio, Audio]:
         recovery = .22 + .78*np.clip((pulse-.065)/.31, 0., 1.)
         return kick+bottom, kick+bottom*recovery
     if sid == "fl-solo-band":
+        from scipy.signal import butter, sosfilt
         chord = bottom + .38*_tone(t, 660) + .22*_tone(t, 2640)
         return chord, sosfilt(butter(3, [560, 790], fs=rate, btype="bandpass", output="sos"), chord)
+    from scipy.signal import butter, sosfilt
     def highpass(order: int) -> Audio:
         return sosfilt(butter(order, 220, fs=rate, btype="highpass", output="sos"), tick+bottom)
     return highpass(2), highpass(4)

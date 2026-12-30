@@ -1,3 +1,8 @@
+import { Showcase } from "./Showcase17";
+import { useState } from "react";
+import { transfer, completed } from "./practice17";
+import { valid } from "./evidence17";
+import { EvidencePanel, DeliveryFiles } from "./EvidencePanel";
 import { Link } from "react-router-dom";
 import { saveBlob } from "./song";
 import { Fields, LessonLink, Steps, Waves, type FieldList } from "./WorkParts";
@@ -47,7 +52,16 @@ function Review({ desk, n }: { desk: Desk; n: number }) {
       [prefix + i + "note", "Ghi chú · " + title],
     );
   }
-  const complete = items.every(([k]) => !!v[k]?.trim());
+  const voice = target && realVoice(answers(target.data));
+  const bad =
+    target &&
+    items.some(
+      ([k]) =>
+        k.endsWith("marker") &&
+        v[k] &&
+        !valid(v[k], Math.min(90, ...target.data.waves.map((w) => w.seconds))),
+    );
+  const complete = !bad && items.every(([k]) => !!v[k]?.trim());
   return (
     <details className="workCard">
       <summary>
@@ -59,6 +73,13 @@ function Review({ desk, n }: { desk: Desk; n: number }) {
             (complete ? "Đã nhập phiếu, chưa xác minh" : "Phiếu nháp")
           : "Chưa nhập phiếu"}
       </summary>
+      {bad && <p>Kiểm lại mốc phiếu theo m:ss trước cuối bản đã nghe.</p>}
+      {target && !voice && (
+        <p>
+          Độ rõ lời · Chưa đủ dữ liệu vì bản được chọn chưa có giọng thật. Điểm
+          riêng đã nhập chỉ giữ làm ghi chú.
+        </p>
+      )}
       <button onClick={() => download(blankSheet(n), "phieu-nghe-" + n)}>
         Xuất phiếu trống {n}
       </button>
@@ -71,7 +92,12 @@ function Review({ desk, n }: { desk: Desk; n: number }) {
         Phiên bản được nghe · phiếu {n}
         <select
           value={target?.revision ?? ""}
-          disabled={!!target}
+          disabled={
+            !!target ||
+            !!desk.log?.versions
+              .at(-1)
+              ?.data.answers.some((a) => a.key === prefix + "target")
+          }
           onChange={(e) =>
             desk.change(
               withFields(desk.data, { [prefix + "target"]: e.target.value }),
@@ -89,6 +115,17 @@ function Review({ desk, n }: { desk: Desk; n: number }) {
           ))}
         </select>
       </label>
+      {!target &&
+        desk.log?.versions
+          .at(-1)
+          ?.data.answers.some((a) => a.key === prefix + "target") && (
+          <p>
+            Lưu phiếu trống trước khi chọn bản mới. Phiếu cũ nằm trong lịch sử.
+          </p>
+        )}
+      {target && !answers(target.data).refAB && (
+        <p>Chưa xác định bản đã nghe · phiếu chỉ gắn với bản ghi trong sổ.</p>
+      )}
       {target && (
         <>
           <p>
@@ -97,7 +134,7 @@ function Review({ desk, n }: { desk: Desk; n: number }) {
           </p>
           <Fields desk={desk} items={items} />
           <button
-            disabled={desk.dirty}
+            disabled={desk.dirty || desk.busy}
             onClick={() =>
               desk.change({
                 ...desk.data,
@@ -136,17 +173,32 @@ function Portfolio({ desk, unlocked }: { desk: Desk; unlocked: boolean }) {
         Xuất Portfolio Markdown
       </button>
       {desk.dirty && <p>Lưu phiên bản để xuất đúng bản xem trước.</p>}
+      <Showcase desk={desk} />
       <Link to="/studio/portfolio"> Về Portfolio</Link>
     </>
   );
 }
 
 export function Brief({ desk }: { desk: Desk }) {
+  const [guide, setGuide] = useState(true);
   const { data, log } = desk;
   const v = answers(data);
   const i = data.stage;
-  const first = log?.versions.find((row) => hasTake(row.data));
-  const missing = missingDelivery(v);
+  const first =
+    log?.versions.find((r) => String(r.revision) === v.refAB) ??
+    log?.versions
+      .slice()
+      .reverse()
+      .find(
+        (row) =>
+          hasTake(row.data) &&
+          (!row.data.waves.length || answers(row.data).refAB),
+      ) ??
+    log?.versions
+      .slice()
+      .reverse()
+      .find((row) => hasTake(row.data));
+  const missing = missingDelivery(v, data.waves);
   const links = [
     ["R01.10"],
     [],
@@ -185,42 +237,49 @@ export function Brief({ desk }: { desk: Desk }) {
           </p>
         ) : (
           <>
-            {i === 0 && (
+            <button onClick={() => setGuide(!guide)}>
+              {guide ? "Ẩn gợi ý" : "Hiện gợi ý"}
+            </button>
+            {guide && i === 0 && (
               <p>
                 Phân biệt nhu cầu tập hát với phát hành. Ghi bằng ký hiệu, tránh
                 tên thật và đường dẫn. Ví dụ, ai sẽ xác nhận tông và câu hát cần
                 giữ?
               </p>
             )}
-            {i === 1 && (
+            {guide && i === 1 && (
               <p>
                 Tách thời gian dựng bản đầu và vòng sửa. Thử đọc từ góc nhìn ca
                 sĩ. Nếu chưa rõ khi nào được yêu cầu sửa, bổ sung mốc duyệt.
               </p>
             )}
-            {i === 2 && (
+            {guide && i === 2 && (
               <p>
-                Lưu hai bản riêng. Giữ nguyên giọng, thử rút một lớp đệm ở A và
-                đổi khoảng nghỉ ở B. Cân mức rồi nghe từ hai ô trước điệp khúc
-                tới chữ cuối. Nếu chưa cân được, đừng chọn chỉ vì bản lớn hơn.
+                Lưu hai bản riêng. Giữ nguyên A. Ở B, chỉ rút lớp đệm trước điệp
+                khúc. Cân mức rồi nghe từ hai ô trước điệp khúc tới chữ cuối.
+                Nếu chưa cân được, đừng chọn chỉ vì bản lớn hơn.
               </p>
             )}
             {i === 3 && first && (
               <>
                 <strong>Yêu cầu mô phỏng sau bản {first.revision}</strong>
                 <blockquote>{feedback}</blockquote>
-                <p>
-                  Phân biệt cảm giác gần với tăng âm lượng. Thử giảm đuôi vang ở
-                  cùng mức, nghe rõ phụ âm cuối hơn hay mất chiều sâu? Trước khi
-                  hứa lịch, xem đổi tông có cần thu lại không.
-                </p>
+                {guide && (
+                  <p>
+                    Phân biệt cảm giác gần với tăng âm lượng. Thử giảm đuôi vang
+                    ở cùng mức, nghe rõ phụ âm cuối hơn hay mất chiều sâu? Trước
+                    khi hứa lịch, xem đổi tông có cần thu lại không.
+                  </p>
+                )}
               </>
             )}
-            {i === 4 && (
+            {guide && i === 4 && (
               <p>
-                Tạo bản C riêng. So lại câu cần sửa và một câu khác ở cùng mức.
-                Mở từng bản từ thư mục giao mới, nghe cả đầu lẫn đuôi và kiểm
-                bản tập còn lọt giọng không.
+                Tạo bản C riêng. Giữ giọng và nhạc cụ, chỉ rút đuôi vang ở chữ
+                cuối. Nếu bị khô, hoàn tác và thử giảm một nửa mức thay đổi. So
+                lại câu cần sửa và một câu khác ở cùng mức. Mở từng bản từ thư
+                mục giao mới, nghe cả đầu lẫn đuôi và kiểm bản tập còn lọt giọng
+                không. {transfer.brief[0]}
               </p>
             )}
             <Fields desk={desk} items={stepItems} />
@@ -243,6 +302,24 @@ export function Brief({ desk }: { desk: Desk }) {
                 ]}
               />
             )}
+            {i === 4 && <DeliveryFiles desk={desk} />}
+            {i === 4 && v.refC && v.after === "Giữ bản C" && (
+              <button
+                disabled={
+                  desk.busy ||
+                  desk.reading ||
+                  !!v.refPack ||
+                  missing.some((g) => !g.startsWith("tự kiểm lại"))
+                }
+                onClick={() =>
+                  desk.change(withFields(data, { refPack: v.refC }))
+                }
+              >
+                {v.refPack
+                  ? "Đã tự kiểm gói giao theo C của bản " + v.refPack
+                  : "Tôi đã mở lại gói giao cho C hiện tại"}
+              </button>
+            )}
             {i === 4 && (
               <p role="note">
                 {missing.length
@@ -259,7 +336,9 @@ export function Brief({ desk }: { desk: Desk }) {
             )}
             {i < 5 && (
               <button
-                disabled={i === 2 && !hasTake(data)}
+                disabled={
+                  desk.busy || desk.reading || (i === 2 && !hasTake(data))
+                }
                 onClick={() => desk.save({ ...data, stage: i + 1 })}
               >
                 Lưu và sang bước sau
@@ -273,9 +352,14 @@ export function Brief({ desk }: { desk: Desk }) {
           ))}
         </div>
       </section>
-      {(i === 2 || (i === 4 && !locked)) && (
-        <Waves desk={desk} slots={i === 2 ? ["A", "B"] : ["A", "B", "C"]} />
+      {(i === 2 || (i === 4 && !locked)) && <Waves desk={desk} />}
+      {completed(data, "brief") && (
+        <p>
+          Đủ ghi chép vòng sửa · tự kiểm bài thực hành, kể cả bỏ C. Chưa xác
+          nhận giao hàng.
+        </p>
       )}
+      <EvidencePanel desk={desk} />
       <div className="workCard">
         <strong>Minh chứng trong sổ</strong>
         <p>

@@ -322,10 +322,6 @@ def level_violation(text:str,uncertain:bool) -> str:
     return ""
 
 
-def supported_level(text:str,uncertain:bool) -> bool:
-    return not level_violation(text,uncertain)
-
-
 FIELDS=("explanation","hypothesis","exercise","self_check","follow_up","uncertainty")
 
 # Provider wire format only. A word may be offered as part of a collocation

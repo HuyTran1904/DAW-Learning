@@ -8,7 +8,6 @@ from typing import Literal
 from uuid import UUID
 
 import numpy as np
-from scipy.signal import lfilter
 import soundfile as sf
 
 from coach.first_session import starter_audio
@@ -48,6 +47,7 @@ class DailyTrial(Model):
 
 @lru_cache(maxsize=1)
 def pair() -> tuple[bytes, bytes, list[float]]:
+    from scipy.signal import lfilter
     x, rate = sf.read(BytesIO(starter_audio(False)))
     # Peaking biquad, 2.5 kHz, Q 1, -6 dB.
     w = 2 * np.pi * 2500 / rate

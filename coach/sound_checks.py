@@ -1,11 +1,11 @@
 """Measurements on one isolated patch, anchored to a learner-selected note."""
 import numpy as np
-from scipy.signal import welch
 
 from .audio import Report
 
 
 def sound_measurement(skill: str, stem: Report, window: list[float]) -> dict:
+    from scipy.signal import welch
     start, end = window
     if not (0 <= start < end <= len(stem.samples)/stem.rate and abs(end-start-.5) < 1e-8):
         raise ValueError("Chọn mốc còn đủ 0,5 giây trong stem.")

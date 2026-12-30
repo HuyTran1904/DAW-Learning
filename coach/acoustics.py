@@ -1,7 +1,5 @@
 """Descriptive acoustic measurements. No learned model or external service."""
 import numpy as np
-from pyloudnorm import Meter
-from scipy.signal import resample_poly
 
 from .audio import Report
 
@@ -32,6 +30,7 @@ INTERPOLATION_GUARD = 32
 
 
 def interpolated_peak(samples: np.ndarray) -> tuple[float, int, int]:
+    from scipy.signal import resample_poly
     """Return amplitude, frame on the 4x grid and zero-based channel."""
     # Process with overlapping guards to preserve the interpolation filter at chunk edges.
     peak = 0.0
@@ -68,6 +67,7 @@ def acoustic_metrics(report: Report) -> dict:
 
 
 def loudness_curve(report: Report, seconds: float) -> tuple[np.ndarray, np.ndarray]:
+    from pyloudnorm import Meter
     """Ungated K-weighted mean square on complete windows, on a 100 ms grid."""
     width = round(seconds * report.rate)
     if len(report.samples) < width:

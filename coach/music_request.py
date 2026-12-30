@@ -119,15 +119,8 @@ def quantity(text: str,field: str,prior: int|None) -> tuple[int|None,bool]:
     return (value,False) if valid else (None,True)
 
 
-# Conceptual questions already have a bounded lesson planner. A second classifier
-# would consume its only local request and discard the plan.
+# Conceptual questions already have a bounded lesson planner.
 LESSON_ONLY=re.compile(r"\b(?:khong (?:doi|muon|chuyen)|dung doi|tap tempo|cach dung|la gi|tep nay|file nay)\b")
-MUSICAL_CUE=re.compile(r"\b(?:hop am|chord|vong|tu dau den cuoi|nghe thu|bpm|giong|bars?)\b")
-
-
-def needs_classifier(raw: str) -> bool:
-    text=fold(raw)
-    return bool(MUSICAL_CUE.search(text) and not LESSON_ONLY.search(text))
 
 
 def clause_intent(text: str) -> str:
