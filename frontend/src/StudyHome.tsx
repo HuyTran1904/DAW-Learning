@@ -3,8 +3,19 @@ import { Link } from "react-router-dom";
 import { styleBriefs } from "./styleBriefs";
 import { request } from "./http";
 import type { UnitCard, RecordEntry, Calendar, Library } from "./models";
-import { reviewDates } from "./studyReview";
+import {
+  studyPlan,
+  starts,
+  choose,
+  situation,
+  destination,
+  studyMinutes,
+  demoGoal,
+} from "./studyDecision";
 import { last } from "./studyMemory";
+import { jobs, selected, bookOf, sameBook } from "./work16";
+import type { WorkLog } from "./models";
+import "./project16.css";
 import "./home10.css";
 
 const prefs = "study.preferences.10";
@@ -37,89 +48,32 @@ function read() {
   }
   return null;
 }
-export function studyPlan(
-  cards: UnitCard[],
-  rows: RecordEntry[],
-  id: string,
-  first: string,
-  now: number,
-) {
-  const grouped = new Map<string, RecordEntry[]>();
-  for (const row of rows) {
-    const key = row.entry.unit;
-    const list = grouped.get(key) ?? [];
-    list.push(row);
-    grouped.set(key, list);
-  }
-  const checked = new Set(
-    rows
-      .filter((r) => r.entry.state === "checked" && r.entry.brief === 1)
-      .map((r) => r.entry.unit),
+export { studyPlan } from "./studyDecision";
+export function Duration({ card }: { card: UnitCard }) {
+  const d = card.durations;
+  return (
+    <>
+      {d?.length === 3
+        ? "Đọc " +
+          d[0] +
+          " phút · Tập " +
+          d[1] +
+          " phút · Tự làm " +
+          d[2] +
+          " phút"
+        : card.minutes + " phút"}
+    </>
   );
-  const dues = [...grouped]
-    .flatMap(([unit, h]) =>
-      reviewDates(h)
-        .filter(
-          (r) =>
-            !r.done &&
-            r.at <= now &&
-            (r.challenge !== "week" || h.some((v) => v.entry.version === 91)),
-        )
-        .map((r) => ({ ...r, unit })),
-    )
-    .sort((a, b) => a.at - b.at);
-  const due = dues[0];
-  const current = grouped.get(id)?.at(-1)?.entry;
-  const i = cards.findIndex((c) => c.id === id);
-  const repeated = [
-    ...new Map(
-      (grouped.get(id) ?? []).map((r) => [r.entry.brief, r.entry]),
-    ).values(),
-  ].filter((e) => e.state === "checked" && e.ratings.includes(0)).length;
-  const gap = current?.state === "checked" && current.ratings.includes(0);
-  const next =
-    current?.state === "checked" && i >= 0 && !gap
-      ? cards.slice(i + 1).find((c) => !checked.has(c.id))
-      : undefined;
-  const unit = due?.unit ?? next?.id ?? (current ? id : first);
-  const card = cards.find((c) => c.id === unit);
-  return {
-    reason: due
-      ? "Đến hạn ôn. Làm lại với chất liệu khác."
-      : gap
-        ? repeated > 1
-          ? "Nhiều đề còn tiêu chí ở mức 0. Kiểm lại thao tác nền."
-          : "Bạn tự ghi một tiêu chí mức 0. Hãy làm đề khác trước khi đi tiếp."
-        : next
-          ? "Đã tự kiểm bài trước. Thử bước kế, chưa xác nhận thành thạo."
-          : current?.files.some((f) => f.peak === 0)
-            ? "Có tệp có đỉnh bằng 0. Kiểm tra đường tín hiệu và xuất lại."
-            : current?.help
-              ? "Lượt trước đã dùng gợi ý. Thử lại một bước trước khi mở thêm."
-              : current
-                ? "Mở đúng sổ và bước đã lưu."
-                : "Điểm bắt đầu theo mục tiêu bạn chọn. Có thể đổi trong mục lục.",
-    checked: checked.size,
-    due,
-    dues,
-    unit,
-    card,
-    current: grouped.get(unit)?.at(-1)?.entry,
-    action: due
-      ? "Ôn lại · " + due.label
-      : next
-        ? "Bài tiếp theo"
-        : current
-          ? "Tiếp tục"
-          : "Mở bài",
-  };
-}
-export function Duration({card}:{card:UnitCard}){
-  const d=card.durations;
-  return <>{d?.length===3?"Đọc "+d[0]+" phút · Tập "+d[1]+" phút · Tự làm "+d[2]+" phút":card.minutes+" phút"}</>;
 }
 export function StudyHome({ data }: { data: Library }) {
-  const [recent] = useState(last);
+  const [material, pick] = useState(situation);
+  const [project] = useState(() => selected());
+  const [work, setWork] = useState<WorkLog>();
+  const [recent] = useState<ReturnType<typeof last>>(() => {
+    const saved = last();
+    if (!project || sameBook(saved.book, project)) return saved;
+    return { book: bookOf(project), id: "", name: "" };
+  });
   const [cards, setCards] = useState<UnitCard[]>([]);
   const [rows, setRows] = useState<RecordEntry[]>([]);
   const [week, setWeek] = useState<Calendar | null>();
@@ -134,7 +88,7 @@ export function StudyHome({ data }: { data: Library }) {
     request<UnitCard[]>("self/index")
       .then((c) => {
         if (!live) return;
-        if (!c.length || (recent.book && !c.some((u) => u.id === recent.id))) {
+        if (!c.length || (recent.id && !c.some((u) => u.id === recent.id))) {
           fail(true);
           return;
         }
@@ -143,12 +97,23 @@ export function StudyHome({ data }: { data: Library }) {
       .catch(() => {
         if (live) fail(true);
       });
+    if (project)
+      request<WorkLog>("projects16/read", "POST", project)
+        .then((w) => {
+          if (!live) return;
+          if (w.versions.length) setWork(w);
+          else fail(true);
+        })
+        .catch(() => {
+          if (live) fail(true);
+        });
     if (recent.book)
       request<RecordEntry[]>("self/read", "POST", recent.book)
         .then((r) => {
           if (live) {
             setRows(r);
-            if (!r.some((x) => x.entry.unit === recent.id)) fail(true);
+            if (recent.id && !r.some((x) => x.entry.unit === recent.id))
+              fail(true);
           }
         })
         .catch(() => {
@@ -167,8 +132,8 @@ export function StudyHome({ data }: { data: Library }) {
     return () => {
       live = false;
     };
-  }, [recent, attempt]);
-  if (error || !loaded || !cards.length) {
+  }, [recent, attempt, project]);
+  if (error || !loaded || !cards.length || (project && !work)) {
     return (
       <div className="study10">
         <section className="journey10" aria-label="Tự làm nhạc">
@@ -191,6 +156,9 @@ export function StudyHome({ data }: { data: Library }) {
                   Thử đọc lại
                 </button>
                 <Link to="/learn/self">Mở mục lục</Link>
+                {project && (
+                  <Link to={jobs[project.kind].url}>Kiểm tra tên sổ dự án</Link>
+                )}
               </div>
             </div>
           ) : (
@@ -205,7 +173,13 @@ export function StudyHome({ data }: { data: Library }) {
     );
   }
   function store(values: string[]) {
+    const to = destination(values, "");
+    const selected = values.length
+      ? (Object.keys(starts).find((k) => starts[k] === to) ?? demoGoal)
+      : "";
     set(values);
+    pick(selected);
+    choose(selected);
     ask(false);
     try {
       localStorage.setItem(
@@ -217,78 +191,177 @@ export function StudyHome({ data }: { data: Library }) {
       warn(true);
     }
   }
-  const [experience, daw, style, device, minutes, goal] = settings ?? [];
-  const first =
-    !experience || experience !== "Đã làm beat"
-      ? "Z01.01"
-      : goal === "Hoàn thiện demo"
-        ? "A01.10"
-        : goal === "Làm beat"
-          ? "P02.06"
-          : "Z01.01";
-  const { unit, card, current, action, checked, dues, reason } = studyPlan(
-    cards,
-    rows,
-    recent.id,
-    first,
-    Date.now(),
-  );
+  const [, daw, style, device, minutes, goal] = settings ?? [];
+  const first = destination(settings ?? [], material);
+  const route = first.startsWith("/") || !first;
+  const explicit = !!material || (!!settings?.length && !rows.length && !work);
+  const {
+    unit,
+    card,
+    current,
+    action,
+    checked,
+    dues,
+    reason,
+    due,
+    draft,
+    focusProject,
+  } = studyPlan(cards, rows, recent.id, first, Date.now(), explicit, !!work);
+  const alternate = route && unit === first;
+  const special = !first
+    ? "Hoàn thiện demo · Bạn có gì rồi?"
+    : first === "/learn/try"
+      ? "Thử làm nhạc ngay"
+      : "Luyện tai riêng";
+  const back = draft?.unit ?? recent.id;
   const hint = styleBriefs.find((s) => s[0] === style)?.[1];
-  const active = !!recent.book && rows.some((r) => r.entry.unit === recent.id);
-  const expected = card?.minutes ?? recent.minutes;
-  const target =
-    "/learn/self/" +
-    unit +
-    (style ? "?style=" + encodeURIComponent(style) : "");
+  const active = !!recent.book && !!rows.length;
+  const version = work?.versions.at(-1);
+  const job = work && jobs[work.key.kind];
+  const focus = job && version && focusProject;
+  const resume = {
+    resumeStudy: true,
+    book: recent.book,
+    fromWork: project?.kind,
+    anchor: recent.id,
+  };
+  const expected = card ? studyMinutes(card) : recent.minutes;
+  const target = alternate
+    ? first || "/learn/self?start=demo"
+    : "/learn/self/" +
+      unit +
+      (style ? "?style=" + encodeURIComponent(style) : "");
   const count = data.lessons.filter((x) => x.steps === 3).length;
   return (
     <div className="study10">
       <div className="journey10">
         <div>
-          <small>
-            Tiếp tục học · {card?.module ?? "Tự làm nhạc"} · {unit}
-            {card && " · Cấp " + card.level}
-          </small>
-          <h2>{card?.goal ?? (recent.name || "Bắt đầu với FL Studio")}</h2>
-          <p>
-            {card?.listen ??
-              "Mở một dự án trống, kiểm tra đầu ra ở mức nhỏ và tập dừng chủ động."}
-          </p>
-          <Link
-            className={
-              "action10" + (active && unit === recent.id ? " continueSelf" : "")
-            }
-            state={
-              active ? { resumeStudy: true, anchor: recent.id } : undefined
-            }
-            to={target}
-          >
-            {action} · {unit}
-            {active ? " · " + recent.book?.project : ""} →
-          </Link>
-          <small>
-            {!settings?.length && !current && !active
-              ? "Lần đầu dùng DAW? Bắt đầu ở đây hoặc chọn lộ trình riêng."
-              : reason}
-          </small>
-          {current && (
+          {focus ? (
+            <>
+              <small>
+                Sản phẩm đang làm · {project?.profile} / {project?.project} ·
+                bản {version.revision}
+              </small>
+              <h2>
+                {job.name} · {job.steps[version.data.stage]}
+              </h2>
+              <p>
+                Đây là bước bạn đã lưu trong dự án.{" "}
+                {project?.kind === "beat"
+                  ? "Nghe A và B rồi làm lại khi ẩn gợi ý."
+                  : project?.kind === "paid" || project?.kind === "free"
+                    ? "Đối chiếu ngày với lịch giao, chỉ ghi các mốc đã diễn ra."
+                    : "Mở lại mốc nghe và tự kiểm trước khi chuyển bước."}
+              </p>
+              <Link
+                className="action10"
+                state={{ workKey: project }}
+                to={job.url}
+              >
+                Tiếp tục dự án →
+              </Link>
+            </>
+          ) : (
+            <>
+              <small>
+                {active || work
+                  ? "Sổ " + recent.book?.profile + " · " + recent.book?.project
+                  : "Chưa có sản phẩm · Lưu nháp để bắt đầu"}{" "}
+                · {card?.module ?? "Tự làm nhạc"} {card && unit}
+                {card && " · Cấp " + card.level}
+              </small>
+              <h2>
+                {alternate
+                  ? special
+                  : (card?.goal ?? (recent.name || "Bắt đầu với FL Studio"))}
+              </h2>
+              <p>
+                {alternate
+                  ? !first
+                    ? "Chọn vòng lặp, bố cục hoặc bản thu để đi tiếp."
+                    : "Thử nghe ở mức nhỏ và dừng để so sánh."
+                  : (card?.listen ??
+                    "Mở một dự án trống, kiểm tra đầu ra ở mức nhỏ và tập dừng chủ động.")}
+              </p>
+              <Link
+                className={
+                  "action10" +
+                  (active && unit === recent.id ? " continueSelf" : "")
+                }
+                state={active || project ? resume : undefined}
+                onClick={() => {
+                  if (!alternate) choose("");
+                }}
+                to={target}
+              >
+                {alternate ? special : action + " · " + unit}
+                {active ? " · " + recent.book?.project : ""} →
+              </Link>
+              <small>
+                {!explicit && !current && !active
+                  ? "Lần đầu dùng DAW? Bắt đầu ở đây hoặc chọn lộ trình riêng."
+                  : reason}
+              </small>
+              {current && (
+                <p>
+                  {current.product && current.product + " · "}Bước{" "}
+                  {(current.step ?? 0) + 1}
+                  {current.help > 0
+                    ? " · Đã dùng gợi ý mức " + current.help
+                    : ""}
+                </p>
+              )}
+            </>
+          )}
+          {!open && (
+            <label>
+              Bạn đang có gì hoặc muốn tập gì?{" "}
+              <select
+                value={material}
+                onChange={(e) => {
+                  pick(e.target.value);
+                  warn(!choose(e.target.value));
+                }}
+              >
+                <option value="">Theo sổ và lịch ôn</option>
+                {material === demoGoal && <option>{demoGoal}</option>}
+                {Object.keys(starts).map((k) => (
+                  <option key={k}>{k}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {unit === "A01.10" && (
             <p>
-              {current.product && current.product + " · "}Bước{" "}
-              {(current.step ?? 0) + 1}
-              {current.help > 0 ? " · Đã dùng gợi ý mức " + current.help : ""}
+              Bài nền gợi ý · <Link to="/learn/self/A01.01">A01.01</Link> ·{" "}
+              <Link to="/learn/self/A01.02">A01.02</Link>
             </p>
           )}
           <div className="links10">
-            {active && unit !== recent.id && (
+            {job && !focus && (
               <Link
-                className="continueSelf"
-                to={"/learn/self/" + recent.id}
-                state={{ resumeStudy: true }}
+                state={{ workKey: project }}
+                to={job.url}
+                onClick={() => choose("")}
               >
-                Mở lại · {recent.id}
+                Về dự án · {project?.project}
               </Link>
             )}
-            <Link className={!active ? "continueSelf" : ""} to="/learn/self">
+            {active && back && unit !== back && (
+              <Link
+                className="continueSelf"
+                to={"/learn/self/" + back}
+                state={resume}
+                onClick={() => choose("")}
+              >
+                Mở lại · {back}
+              </Link>
+            )}
+            <Link
+              className={!active ? "continueSelf" : ""}
+              state={recent.book ? resume : undefined}
+              to="/learn/self"
+            >
               Mục lục 350 bài
             </Link>
             <button aria-expanded={open} onClick={() => ask(!open)}>
@@ -297,22 +370,44 @@ export function StudyHome({ data }: { data: Library }) {
           </div>
         </div>
         <div>
-          <b>Buổi học {minutes && "· " + minutes + " phút"}</b>
+          <b>
+            Buổi học ·{" "}
+            {minutes || (focus ? 15 : card ? studyMinutes(card) : 10)} phút
+          </b>
           <p>
-            {card && <><Duration card={card}/><br/></>}
-            {expected && Number(minutes) < expected
-              ? "Chia nhỏ, làm một bước rồi lưu nháp."
-              : dues.length
-                ? "Làm đề mới trước khi xem ghi chú cũ."
-                : "Nghe, thực hành rồi tự kiểm trên bản riêng."}
+            {card && !focus && (
+              <>
+                <Duration card={card} />
+                <br />
+              </>
+            )}
+            {focus
+              ? "Dành buổi này cho một bước. Lưu lại trước khi dừng."
+              : expected && Number(minutes) < expected
+                ? "Đọc mục tiêu, nghe một mốc rồi lưu nháp. Tổng bài dài hơn quỹ giờ."
+                : dues.length
+                  ? "Làm đề mới trước khi xem ghi chú cũ."
+                  : "Nghe, thực hành rồi tự kiểm trên bản riêng."}
           </p>
           <Link to="/progress/calendar">
             {dues.length} lượt ôn tự học đến hạn
           </Link>
+          {due && (
+            <Link
+              state={resume}
+              onClick={() => choose("")}
+              to={"/learn/self/" + due.unit}
+            >
+              Chuyển sang ôn · {due.unit} · {due.label}
+            </Link>
+          )}
           <small>
-            350 bài để thực hành, 65 kỹ năng để tra theo mục tiêu. Cùng một lộ trình.<br/>
-            {checked}/350 bài tự kiểm · {count}/{data.lessons.length} kỹ năng đủ
-            bước
+            350 bài để thực hành, 65 kỹ năng để tra theo mục tiêu. Cùng một lộ
+            trình.
+            <br />
+            Bài đã tự kiểm trong sổ · {checked}/350
+            <br />
+            Hồ sơ · {count}/{data.lessons.length} kỹ năng đủ bước
           </small>
           <small>
             {week
@@ -324,6 +419,13 @@ export function StudyHome({ data }: { data: Library }) {
                 : "Đang đọc lịch tuần…"}
           </small>
         </div>
+      </div>
+      <div className="workLinks">
+        {target !== "/learn/try" && (
+          <Link to="/learn/try">Thử làm nhạc ngay</Link>
+        )}
+        <Link to="/learn/demo">Demo 60–90 giây</Link>
+        <Link to="/learn/brief">Phối cho ca sĩ · Mô phỏng</Link>
       </div>
       {open && (
         <form
@@ -346,7 +448,7 @@ export function StudyHome({ data }: { data: Library }) {
               </select>
             </label>
           ))}
-          <button className="action10">Áp dụng trên máy</button>
+          <button>Áp dụng trên máy</button>
           <button type="button" onClick={() => store([])}>
             Bỏ qua
           </button>

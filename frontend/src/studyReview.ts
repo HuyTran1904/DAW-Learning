@@ -47,5 +47,5 @@ export const symptoms: Record<string, string> = {
   "P06.04": "chorus không mở",
   "I04.09": "giọng bị chìm giọng bị che",
   "I05.07": "giọng bị chìm lời không rõ",
-  "A01.10": "chorus không mở giọng bị chìm",
+  "A01.10": "đổi hòa âm tái hòa âm dưới bè chính",
 };

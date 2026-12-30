@@ -1,5 +1,7 @@
 # Phiếu thử tự nguyện trên PC
 
+Với bản thử học qua dự án, dùng thêm [phiếu ba nhóm, mỗi nhóm dự kiến năm người](../PROJECT-TRIAL-PC.md). Giữ nguyên kết quả từng lượt kể cả khi chưa hoàn thành.
+
 **Chưa đánh giá hiệu quả học tập.** Phiếu trắng. Không cần ghi tên thật. Người tham gia có thể bỏ câu, dừng hoặc từ chối chia sẻ tệp. Không tự ghi âm, không chuyển tệp lên mạng. Tách ghi chú người học, người nghe và người hướng dẫn.
 
 ## Trước buổi

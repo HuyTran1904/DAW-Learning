@@ -36,6 +36,7 @@ const SelfStudy=lazy(async()=>({default:(await import("./SelfStudy")).SelfStudy}
 const Arranger=lazy(()=>import("./Arranger"));
 const GuideLab=lazy(()=>import("./GuideLab"));
 const SoundLab=lazy(()=>import("./SoundLab"));
+const Project16=lazy(()=>import("./Project16"));
 import {
   AudioLines,
   Box,
@@ -296,7 +297,7 @@ export function App({ store, label }: { store: Store; label: string }) {
   const remaining = 3 - eq_today;
   const nextStep =
     completed === 4
-      ? "Đã xong kế hoạch. Bạn có thể nghỉ hoặc nghe lại bài."
+      ? "Đã xong khởi động. Mở lại sản phẩm khi sẵn sàng."
       : !clap_today
         ? "Đặt tiếng vỗ tay thứ hai vào phách 4."
         : "Còn " +
@@ -395,6 +396,11 @@ export function App({ store, label }: { store: Store; label: string }) {
                     element="Luyện tập hằng ngày · Luyện tai"
                   />
                   <Route path="/learn/self/*" element="Tự làm nhạc · FL Studio" />
+                  <Route path="/learn/try" element="Tự làm nhạc · Bốn ô nhịp" />
+                  <Route path="/learn/demo" element="Tự làm nhạc · Demo" />
+                  <Route path="/learn/brief" element="Thực hành · Phối cho ca sĩ" />
+                  <Route path="/studio/free" element="Portfolio · Hợp tác" />
+                  <Route path="/studio/paid" element="Portfolio · Việc trả phí" />
                   <Route path="/learn" element="Phòng học · Lộ trình" />
                   <Route path="/progress" element="Phòng học · Nhật ký" />
                   <Route
@@ -479,7 +485,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                       <div className="heroMainPane">
                         <b>
                           {nextLesson
-                            ? "BÀI THEO LỘ TRÌNH · " +
+                            ? "BÀI BỔ TRỢ · " +
                               nextLesson.minutes +
                               " PHÚT · " +
                               nextLesson.steps +
@@ -514,7 +520,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                     />
                   )}
                   <section className="plan atelierPlanCard">
-                    <h2>Kế hoạch hôm nay</h2>
+                    <h2>Khởi động tai và nhịp</h2>
                     <div className="planRingBanner">
                       <RadialGauge
                         value={completed}
@@ -523,7 +529,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                         label={`${completed}/4`}
                       />
                       <div>
-                        <strong>{completed * 25}% hoàn thành</strong>
+                        <strong>{completed * 25}% khởi động</strong>
                         <p className="planTip">{nextStep}</p>
                       </div>
                     </div>
@@ -679,6 +685,11 @@ export function App({ store, label }: { store: Store; label: string }) {
           <Route path="/studio/compare" element={<Compare />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/practice/ear" element={<Ear />} />
+          <Route path="/learn/try" element={<Suspense fallback={<p>Đang mở phòng nhịp…</p>}><Project16 kind="beat"/></Suspense>}/>
+          <Route path="/learn/demo" element={<Suspense fallback={<p>Đang đọc dự án…</p>}><Project16 kind="demo"/></Suspense>}/>
+          <Route path="/learn/brief" element={<Suspense fallback={<p>Đang đọc đề bài…</p>}><Project16 kind="brief"/></Suspense>}/>
+          <Route path="/studio/free" element={<Suspense fallback={<p>Đang đọc sổ…</p>}><Project16 kind="free"/></Suspense>}/>
+          <Route path="/studio/paid" element={<Suspense fallback={<p>Đang đọc sổ…</p>}><Project16 kind="paid"/></Suspense>}/>
           <Route path="/studio/stems" element={<Stems />} />
           <Route
             path="/learn/check"
@@ -693,7 +704,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                   <section>
                     <div className="cardHeadGauge">
                       <h2>
-                        <CalendarDays /> Hôm nay
+                        <CalendarDays /> Khởi động tai và nhịp hôm nay
                       </h2>
                       <RadialGauge
                         value={completed}
@@ -703,7 +714,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                       />
                     </div>
                     <p>
-                      {completed}/4 bước · {data.today ?? 0} phút tự ghi
+                      {completed}/4 bước khởi động · {data.today ?? 0} phút tự ghi
                     </p>
                     <progress
                       aria-label="Bước luyện hôm nay"

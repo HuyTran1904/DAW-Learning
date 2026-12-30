@@ -96,6 +96,15 @@
     padding: 0;
   }
 }
+.study10 .journey10 label {display:block; margin:10px 0; font-size:.92rem}
+.journey10 select {max-width:100%; padding:6px 10px}
+.songRibbonNode.submitted b {border-color:#edba77;color:#edba77}
+.songRibbonNode.skipped {border-style:dashed;border-color:#b2a89b}
+.songRibbonNode.skipped b {color:#d5ced0}
+.songRibbonNode.done b {color:#9cdbbd}
+.songRibbonNode.missing b {color:#ffac99}
+.songRibbonNode.stale b {color:#ffac99}
+.songRibbonMeta {flex-wrap:wrap;gap:.4rem}
 
 .cloudSettings,.blindClap11 {
   border: 1px solid #53483c;

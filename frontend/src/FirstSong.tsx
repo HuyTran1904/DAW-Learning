@@ -5,7 +5,7 @@ import type {Song, SongRevision, SongWrite, Workshop, Milestone, ReviewMetric} f
 import {Audition} from "./Workshops";
 import {StudioReview} from "./StudioReview";
 import {compareMetric, displayValue, measures} from "./submissionMetrics";
-import {adjust, goal, initialSong, marks, markStep, paths, stages, starting} from "./songCourse";
+import {adjust, goal, initialSong, marks, markStep, paths, stages, starting, songProgress, stageStatus} from "./songCourse";
 import {Studies} from "./Studies";
 import {ClapLab} from "./ClapLab";
 import "./song.css";
@@ -79,8 +79,12 @@ export function FirstSong(){
     if(!next.key.trim()||!next.section.trim()||!next.mood.trim()||!Number.isInteger(next.bpm)||next.bpm<30||next.bpm>300){
       say("Điền giọng, cảm xúc, đoạn và tempo nguyên từ 30 đến 300 BPM.");return;
     }
-    if(song && next.cursor!==song.cursor && song.steps[song.cursor].mark==="new"){say("Chọn trạng thái hoặc bỏ qua có lý do trước khi tiếp tục.");return;}
-    if(next.steps.some(s=>s.mark==="skipped"&&!s.note.trim())){
+    if(song && next.cursor!==song.cursor){
+      const state=stageStatus(song.steps[song.cursor]);
+      if(state==="new"){say("Chọn trạng thái hoặc bỏ qua có lý do trước khi tiếp tục.");return;}
+      if(state==="stale"){say("Mục tiêu đã đổi. Kiểm lại chặng này hoặc lưu dở.");return;}
+    }
+    if(next.steps.some(s=>stageStatus(s)==="missing")){
       say("Cần ghi lý do bỏ qua.");return;
     }
     if(saving.current)return;
@@ -139,7 +143,7 @@ export function FirstSong(){
   const sample=items.find(l=>l.id===song.style+"-"+keys.split(" ")[i]);
   const history=song.readings.filter(r=>r.algorithm==="studio-1"&&r.goal===goal(song)&&r.stage===i).map(r=>({...r.metric,note:"",date:r.date}));
   const comparable=history.length>=2 && compareMetric(history[0],history[1])!==undefined;
-  const done=song.steps.every(s=>!s.stale&&["checked","skipped"].includes(s.mark));
+  const {done,checked,submitted,skipped,stale}=songProgress(song);
   const change=(patch:Partial<Song>)=>update(adjust(song,patch));
   const mark=(patch:Partial<Milestone>)=>update(markStep(song,patch));
   const jump=(cursor:number)=>{update({...song,cursor});move()};
@@ -165,26 +169,18 @@ export function FirstSong(){
     {pending&&<button disabled={busy} onClick={()=>save(pending.song)}>Gửi lại cùng lượt</button>}
     <Studies key={JSON.stringify(['study',profile,project,song.style])} profile={profile} project={project} style={song.style}/>
     <ClapLab key={JSON.stringify([profile,project,song.style])} profile={profile} project={project} style={song.style}/>
-    <div className="songTimelineRibbon" aria-hidden="true">
+    <div className="songTimelineRibbon">
       <div className="songRibbonMeta">
         <span>TIẾN TRÌNH SẢN XUẤT 10 CHẶNG</span>
         <span>
-          {song.steps.filter((s) => !s.stale && ["checked", "submitted", "skipped"].includes(s.mark)).length}/10 hoàn tất · Bản {rev}
+          {checked} đã tự kiểm, {submitted} chờ tự kiểm · {skipped} bỏ qua · {stale} cần kiểm lại · Bản {rev}
         </span>
       </div>
       <div className="songRibbonTrack">
         {stages.map(([label], idx) => {
           const st = song.steps[idx];
-          const stateClass =
-            idx === i
-              ? " current"
-              : st.stale
-                ? " stale"
-                : st.mark === "checked" || st.mark === "submitted"
-                  ? " done"
-                  : st.mark === "tried" || st.mark === "read"
-                    ? " active"
-                    : "";
+          const status=stageStatus(st);
+          const stateClass=" "+(status==="checked"?"done":status)+(idx===i?" current":"");
           return (
             <div key={label} className={"songRibbonNode" + stateClass}>
               <b>{String(idx + 1).padStart(2, "0")}</b>
@@ -196,8 +192,8 @@ export function FirstSong(){
     </div>
     <fieldset disabled={busy||!!pending} className="songGrid">
       <div className="labSteps">{stages.map(([label],j)=>
-        <button key={label} data-mark={song.steps[j].stale ? "stale" : song.steps[j].mark} aria-current={j===i?"step":undefined} onClick={()=>jump(j)}>
-          {j+1}. {j===6&&song.vocal?"Vocal":label}<small>{song.steps[j].stale?"Kiểm lại":marks[song.steps[j].mark]}</small>
+        <button key={label} data-mark={stageStatus(song.steps[j])} aria-current={j===i?"step":undefined} onClick={()=>jump(j)}>
+          {j+1}. {j===6&&song.vocal?"Vocal":label}<small>{song.steps[j].stale?"Kiểm lại":stageStatus(song.steps[j])==="missing"?"Thiếu lý do":marks[song.steps[j].mark]}</small>
         </button>)}</div>
       <div className="labBody" key={epoch}>
         <small>Chặng {i+1}/10 · {song.vocal?"Có lời":"Instrumental"} · Chưa có người duyệt</small>

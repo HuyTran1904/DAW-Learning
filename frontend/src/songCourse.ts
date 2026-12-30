@@ -13,7 +13,18 @@ export const starting = {
   midi:"MIDI · nhập vào Piano roll, chọn tiếng",
   voice:"Vocal · đặt câu thu trên Playlist, gõ theo",
 };
-export const marks = {new:"Chưa làm",read:"Đã đọc",tried:"Đã thử",submitted:"Đã nộp",checked:"Đã tự kiểm",skipped:"Bỏ qua"};
+export const marks = {new:"Chưa làm",read:"Đã đọc",tried:"Đã thử",submitted:"Đã nộp · Chờ tự kiểm",checked:"Đã tự kiểm",skipped:"Bỏ qua"};
+export function stageStatus(step:Milestone){
+  if(step.mark==="skipped"&&!step.note.trim())return "missing";
+  if(step.stale)return "stale";
+  return step.mark;
+}
+export function songProgress(song:Song){
+  const states=song.steps.map(stageStatus);
+  const count=(key:ReturnType<typeof stageStatus>)=>states.filter(s=>s===key).length;
+  const checked=count("checked"), skipped=count("skipped");
+  return {checked,skipped,stale:count("stale"),submitted:count("submitted"),done:checked+skipped===stages.length};
+}
 export const stages = [
   ["Ý tưởng","Chọn một cảm xúc. Gõ theo click ở tempo thử, sau đó giảm 5 BPM.","Chọn tốc độ cho phép ngân hết câu. Nếu bí, thử 80 và 95 BPM rồi ghi cảm giác."],
   ["Vòng hợp âm","Trong Piano roll vẽ mỗi hợp âm một ô, lặp đủ 4–8 ô. So thế gốc với bè gần nhất.","Giữ một nốt chung để bớt nhảy. Thử D F A → B♭ D F rồi đưa B♭ xuống dưới, giữ D F ở cùng cao độ. Nghe riêng bè trên."],

@@ -1,5 +1,7 @@
 # DAW Learning 15 · Windows PC
 
+[Bản thử học qua dự án trên PC](docs/PROJECT-LEARNING-PC.md) · Mở **Hôm nay** để thử bốn ô nhịp, hoàn thiện demo 60–90 giây hoặc luyện phối cho ca sĩ. Dùng được với AI tắt. Đọc hướng dẫn sao lưu cả sổ trước khi đổi thư viện.
+
 Mở `.\start-v2.cmd` rồi vào Studio → AI Coach. Nhấn **Gemini · gia sư** trước khi hỏi hoặc đo để xem thông tin có thể chia sẻ. Chỉ xác nhận khi đồng ý. Có thể học hoàn toàn ngoại tuyến. So bản WAV hoặc MIDI qua **Đo trên máy**. Hướng dẫn [Windows](docs/v15/SETUP-WINDOWS.md), [quyền riêng tư](docs/v15/PRIVACY.md) và [khôi phục](docs/v15/ROLLBACK.md).
 
 # DAW Learning 14.0 · Ứng viên PC ngoại tuyến

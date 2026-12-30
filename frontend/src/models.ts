@@ -742,6 +742,20 @@ export type Project = {
   active: number;
   mode: "PAT" | "SONG";
 };
+export type ProjectKey = {
+  profile: string;
+  project: string;
+  kind: "beat" | "demo" | "brief" | "free" | "paid";
+};
+export type ProjectWrite = {
+  profile: string;
+  project: string;
+  kind: "beat" | "demo" | "brief" | "free" | "paid";
+  revision: number;
+  operation: string;
+  linked: boolean;
+  data: WorkData;
+};
 export type Question = {
   topic: string;
   topics: Array<string>;
@@ -1192,6 +1206,26 @@ export type Window = {
   start: number;
   end: number;
   share: number;
+};
+export type WorkAnswer = {
+  key: string;
+  value: string;
+};
+export type WorkData = {
+  stage: number;
+  pads: Array<0 | 1>;
+  answers: Array<WorkAnswer>;
+  waves: Array<WaveProof>;
+};
+export type WorkLog = {
+  key: ProjectKey;
+  existing: boolean;
+  versions: Array<WorkVersion>;
+};
+export type WorkVersion = {
+  revision: number;
+  saved: string;
+  data: WorkData;
 };
 export type Workshop = {
   id: string;

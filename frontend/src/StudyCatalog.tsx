@@ -1,12 +1,13 @@
 import { useLayoutEffect, useState, useEffect } from "react";
 import {Duration} from "./StudyHome";
+import {starts,choose,studyMinutes} from "./studyDecision";
 import {useSearchParams} from "react-router-dom";
 import { Link } from "react-router-dom";
 import { searchText, symptoms } from "./studyReview";
 import { root, modes, phases, scales } from "./studyLabels";
 import { styleBriefs, gear } from "./styleBriefs";
 import { StudyProgress } from "./StudyPortfolio";
-import type { Practice, RecordEntry, UnitCard } from "./models";
+import type { Practice, RecordEntry, UnitCard, Notebook } from "./models";
 import { WaveFormat } from "./StudyMedia";
 const diagnoses = [
   [
@@ -43,16 +44,18 @@ const diagnoses = [
 export function Index({
   units,
   rows,
+  resume,
 }: {
   units: UnitCard[];
   rows: RecordEntry[];
+  resume?: {resumeStudy:boolean;book?:Notebook;fromWork?:string};
 }) {
   const [params,setParams]=useSearchParams();
   const q=params.get("search")??"";
   const update=(field:string,v:string)=>{
     const next=new URLSearchParams(params);
     if(v)next.set(field,v);else next.delete(field);
-    setParams(next,{replace:true});
+    setParams(next,{replace:true,state:resume});
   };
   useLayoutEffect(()=>{
     try{
@@ -84,13 +87,13 @@ export function Index({
     return ()=>{clearTimeout(timer);controller.abort();};
   },[q,section]);
   const recent = rows.at(-1);
-  const time=Number(params.get("minutes"))||180;
+  const time=Number(params.get("minutes"))||0;
   const kit=params.get("gear")??"",style=params.get("genre")??"";
   const filtered = units.filter(
     (t) =>
       (!kit || (kit === "basic" ? !gear(t.id) : gear(t.id).includes(kit))) &&
       (!style || ["P01.01", "A08.02", "A08.10"].includes(t.id)) &&
-      t.minutes <= time &&
+      (!time || studyMinutes(t) <= time) &&
       searchText(
         [t.id, t.goal, t.module, t.listen, symptoms[t.id], ...t.legacy].join(
           " ",
@@ -100,10 +103,14 @@ export function Index({
   return (
     <>
       <h1>Bạn muốn làm gì hôm nay?</h1>
+      <p><Link to="/learn/try">Thử làm nhạc ngay</Link> · <Link to="/learn/demo">Tạo demo 60–90 giây</Link> · <Link to="/learn/brief">Phối cho ca sĩ · Mô phỏng</Link></p>
       <Link className="action10" to={root + "/Z01.01"}>Tôi chưa từng dùng DAW</Link>
-      <details><summary>Chọn điểm bắt đầu khác</summary><div className="starts">
+      <details open={params.get("start")==="demo"}><summary>Chọn điểm bắt đầu khác</summary><div className="starts">
         <Link to={root + "/P02.06"}>Tôi đã biết làm beat</Link>
-        <Link to={root + "/A01.10"}>Tôi muốn hoàn thiện bài đang làm</Link>
+        <strong>Hoàn thiện demo · Bạn đã có vòng lặp, bố cục hay bản thu?</strong>
+        {Object.entries(starts).map(([label,id])=><span key={id}><Link state={resume} onClick={()=>choose(label)}
+          to={id.startsWith("/")?id:root+"/"+id}>{label}</Link>{!id.startsWith("/")&&" · "+id}</span>)}
+        <p>Nền cho đổi hòa âm · <Link state={resume} to={root+"/A01.01"}>Nốt neo</Link> · <Link state={resume} to={root+"/A01.02"}>Lực hút tới hợp âm phụ</Link></p>
       </div>
       <p>
         Muốn học tuần tự?{" "}
@@ -113,7 +120,7 @@ export function Index({
       </details>
       {recent && (
         <p>
-          <Link to={root + "/" + recent.entry.unit}>
+          <Link state={resume} to={root + "/" + recent.entry.unit}>
             Tiếp tục {recent.entry.unit} · {phases[recent.entry.state]}
           </Link>
         </p>
@@ -139,7 +146,7 @@ export function Index({
           <input value={q} onChange={(e) => {suggest([]);update("search",e.target.value)}} />
         </label>
         <label>
-          Thể loại
+          Thể loại · đổi lời đề của 3 bài
           <select value={style} onChange={(ev) => update("genre",ev.target.value)}>
             <option value="">Mọi phong cách</option>
             {styleBriefs.map(([name]) => (
@@ -158,8 +165,9 @@ export function Index({
           </select>
         </label>
         <label>
-          Thời gian tối đa
+          Thời gian tối đa · tổng đọc, tập và tự làm
           <select value={time} onChange={(e) => update("minutes",e.target.value)}>
+            <option value={0}>Không giới hạn</option>
             {[15, 25, 45, 90, 180].map((n) => (
               <option key={n} value={n}>
                 {n} phút
@@ -168,6 +176,8 @@ export function Index({
           </select>
         </label>
       </div>
+      {time===15 && <p>Chỉ có 15 phút? <Link to={root+"/Z01.01"}>Mở Z01.01</Link>, kiểm tra đầu ra ở mức nhỏ rồi lưu nháp. Đây là một bước của bài.</p>}
+      {(!!params.size || !!section) && <button onClick={()=>{setParams({},{state:resume});scope("");suggest([])}}>Xóa mọi bộ lọc</button>}
       {q.length>=4 && (!!links.length || !!section) && <section aria-label="Gợi ý theo tình huống">
         <label>Giới hạn gợi ý trong học phần <select value={section} onChange={e=>{suggest([]);scope(e.target.value)}}>
           <option value="">Toàn bộ giáo trình</option>
@@ -201,8 +211,8 @@ export function Index({
       )}
       {style && (
         <p>
-          Ba đề theo phong cách · nghe, đổi cách phối và tự làm. Dùng nhạc của
-          bạn hoặc nguồn được phép.
+          Chỉ đổi lời đề của P01.01, A08.02 và A08.10. Để làm cả bài theo phong cách,
+          mở <Link to="/learn/song">Làm bài nhạc đầu tiên</Link>.
         </p>
       )}
       {!filtered.length && !links.length && <p>Không có bài khớp. Thử bỏ một điều kiện lọc.</p>}
@@ -217,7 +227,7 @@ export function Index({
               const r = rows.filter((r) => r.entry.unit === t.id).at(-1);
               return (
                 <p key={t.id}>
-                  <Link id={"unit-"+t.id} state={{catalogSearch:params.toString()}} onClick={()=>{try{sessionStorage.setItem("catalog11",t.id)}catch{/* optional */}}}
+                  <Link id={"unit-"+t.id} state={{...resume,catalogSearch:params.toString()}} onClick={()=>{try{sessionStorage.setItem("catalog11",t.id)}catch{/* optional */}}}
                     to={
                       root +
                       "/" +

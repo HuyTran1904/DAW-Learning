@@ -26,6 +26,9 @@ for (const percent of [100, 125, 150, 200])
           "today",
           "practice",
           "learn",
+          "learn/try",
+          "learn/demo",
+          "learn/brief",
           "studio",
           "studio/sound",
           "progress",
@@ -33,6 +36,22 @@ for (const percent of [100, 125, 150, 200])
           "learn/self/A01.10",
         ]) {
           await page.goto(server.url + "/" + tab);
+          if (["learn/try","learn/demo","learn/brief"].includes(tab)) {
+            const work=page.locator(".work16");
+            await work.getByLabel("Hồ sơ làm nhạc").fill("QA");
+            await work.getByLabel("Tên dự án").fill(tab.split("/")[1]);
+            await work.getByText("Mở hoặc tạo dự án").click();
+            await expect(work.getByText("Đổi dự án")).toBeVisible();
+            await page.evaluate(()=>document.fonts.ready);
+            expect(await work.locator("button, input, select").evaluateAll(nodes=>nodes.filter(n=>{
+              const box=n.getBoundingClientRect();
+              return box.width>0&&(box.left<0||box.right>innerWidth+1)
+            }).length)).toBe(0);
+            const session=await context.newCDPSession(page);
+            const capture=await session.send("Page.captureScreenshot",{format:"png",fromSurface:true});
+            await writeFile(info.outputPath("project-"+percent+"-"+tab.split("/")[1]+".png"),Buffer.from(capture.data,"base64"));
+            await session.detach();
+          }
           await page
             .locator(
               tab === "practice"

@@ -72,6 +72,7 @@ NOTES = {
     "songs_v1": "Phiên bản sáng tác",
     "self_v1": "Lượt lưu tự học",
     "clap_v1": "Bài clap đã lưu",
+    "project_v16": "Phiên bản dự án thực hành",
 }
 
 
@@ -79,6 +80,7 @@ def _inspect_book(path: Path) -> list[Count]:
     from .clap68 import ClapState, Book
     from .selfstudy import StudyLog
     from .song38 import Song, Notebook
+    from .projects16 import inspect_projects
 
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True)) as db:
         db.execute("PRAGMA trusted_schema=OFF")
@@ -105,6 +107,11 @@ def _inspect_book(path: Path) -> list[Count]:
                 if isinstance(entry,StudyLog) and ident != entry.unit:
                     raise ValueError("Mismatched lesson")
                 counts[table] += 1
+        if "project_v16" in tables:
+            counts["project_v16"] = inspect_projects(db)
+        else:
+            # ZIP manifests created before the project log had only three notebook counts.
+            del counts["project_v16"]
         if "clap_v1" in tables:
             for profile, project, style, target, body in db.execute(
                 "SELECT profile,project,style,target,body FROM clap_v1"
@@ -112,7 +119,7 @@ def _inspect_book(path: Path) -> list[Count]:
                 Book(profile=profile, project=project, style=style, target=target)
                 ClapState.model_validate_json(body)
                 counts["clap_v1"] += 1
-        return [Count(title=title,count=counts[key]) for key,title in NOTES.items()]
+        return [Count(title=NOTES[key],count=count) for key,count in counts.items()]
 
 
 def _snapshot(path: Path, root: Path) -> list[str]:

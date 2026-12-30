@@ -25,6 +25,10 @@ import { root, modes, phases, scales } from "./studyLabels";
 import { Waves, Groove, differentLengths } from "./StudyMedia";
 import { Index, History, participationLabels } from "./StudyCatalog";
 import { last, remember } from "./studyMemory";
+import { jobs, park, type Kind } from "./work16";
+function gallery(value:unknown):Kind|undefined{
+  return typeof value==="string"&&Object.hasOwn(jobs,value)?value as Kind:undefined;
+}
 export function SelfStudy({ skills }: { skills: Skill[] }) {
   const { id } = useParams();
   const [units, load] = useState<UnitCard[]>([]);
@@ -41,8 +45,12 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
       .catch(() => fail("Chưa mở được giáo trình. Thử tải lại."));
   }, []);
   const navigation = useLocation();
+  const [fromWork,returnTo]=useState(()=>gallery(navigation.state?.fromWork));
   const [pending, setPending] = useState(() => {
     const recent = last();
+    const book=navigation.state?.book as Notebook | undefined;
+    if(book && navigation.state?.resumeStudy && typeof book.profile==="string" && typeof book.project==="string")
+      return {book,id,anchor:typeof navigation.state.anchor==="string"?navigation.state.anchor:""};
     return navigation.state?.resumeStudy === true &&
       recent.book &&
       id &&
@@ -57,7 +65,7 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
     request<RecordEntry[]>("self/read", "POST", pending.book)
       .then((entries) => {
         if (!live) return;
-        if (!entries.some((r) => r.entry.unit === pending.anchor)) {
+        if (pending.anchor && !entries.some((r) => r.entry.unit === pending.anchor)) {
           fail(
             "Chưa tìm thấy lượt lưu trong thư viện này. Kiểm tra lại tên sổ.",
           );
@@ -152,7 +160,8 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
   return (
     <div className="self">
       <div className="snav">
-        <Link to={{pathname:root,search:id&&typeof navigation.state?.catalogSearch==="string"
+        {fromWork&&<Link state={{workKey:book&&{...book,kind:fromWork}}} to={jobs[fromWork].url}>← Quay lại dự án · {jobs[fromWork].name}</Link>}
+        <Link state={{resumeStudy:!!book,book,fromWork}} to={{pathname:root,search:id&&typeof navigation.state?.catalogSearch==="string"
             ? navigation.state.catalogSearch : ""}}>Tự làm nhạc</Link> · FL Studio trên Windows · Ngoại
         tuyến
         {book && (
@@ -161,6 +170,7 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
             <button
               onClick={() => {
                 open(undefined);
+                returnTo(undefined);
                 set([]);
               }}
               disabled={!!id}
@@ -171,11 +181,11 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
         )}
       </div>
       {problem && <p role="alert">{problem}</p>}
-      {!id && formNode}
+      {!id && !restoring && formNode}
       {restoring ? (
         <p role="status">Đang khôi phục sổ và bước đã lưu…</p>
       ) : !units.length ? null : !id ? (
-        <Index units={units} rows={rows} />
+        <Index units={units} rows={rows} resume={{resumeStudy:!!book,book,fromWork}} />
       ) : u && detail?.unit.id !== u.id ? (
         <p>Đang mở học liệu…</p>
       ) : u && detail ? (
@@ -312,6 +322,7 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
       );
       patch({ help: entry.help, independent: false });
       try {
+        if(!gallery(location.state?.fromWork))park();
         localStorage.setItem(
           remember,
           JSON.stringify({
@@ -351,6 +362,7 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
       edit(entry);
       say(phases[state] + " · đã lưu trên máy");
       try {
+        if(!gallery(location.state?.fromWork))park();
         localStorage.setItem(
           remember,
           JSON.stringify({

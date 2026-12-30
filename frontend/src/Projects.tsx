@@ -125,7 +125,14 @@ export function Portfolio() {
   return (
     <>
       <Link to="/studio">← Studio</Link>
-      <h1>Portfolio</h1><Link to="/learn/self">Hồ sơ sản phẩm tự làm · mở sổ</Link>
+      <h1>Portfolio</h1>
+      <div className="workLinks">
+        <Link to="/learn/demo">Demo 60–90 giây</Link>
+        <Link to="/learn/brief">Phối cho ca sĩ · Mô phỏng</Link>
+        <Link to="/studio/free">Hợp tác miễn phí · Tự khai</Link>
+        <Link to="/studio/paid">Việc trả phí · Tự khai</Link>
+      </div>
+      <Link to="/learn/self">Hồ sơ sản phẩm tự làm · mở sổ</Link>
       <label>
         Hồ sơ dự án
         <select
