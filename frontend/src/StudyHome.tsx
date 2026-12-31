@@ -83,7 +83,7 @@ export function PracticeReasons({ work }: { work?: WorkLog }) {
     </details>
   );
 }
-export function StudyHome({ data }: { data: Library }) {
+export function StudyHome({ data, compact = false }: { data: Library; compact?: boolean }) {
   const [material, pick] = useState(situation);
   const [project] = useState(() => selected());
   const [work, setWork] = useState<WorkLog>();
@@ -252,6 +252,33 @@ export function StudyHome({ data }: { data: Library }) {
       unit +
       (style ? "?style=" + encodeURIComponent(style) : "");
   const count = data.lessons.filter((x) => x.steps === 3).length;
+  if (compact) return (
+    <div className="study10 studyRouteStrip">
+      <label>
+        <span className="srOnly">Bạn đang có gì hoặc muốn tập gì?</span>
+        <select value={material} onChange={(e) => {
+          pick(e.target.value);
+          warn(!choose(e.target.value));
+        }}>
+          <option value="">Theo sổ và lịch ôn</option>
+          {material === demoGoal && <option>{demoGoal}</option>}
+          {Object.keys(starts).map((k) => <option key={k}>{k}</option>)}
+        </select>
+      </label>
+      <Link className="action10" to={focus ? job.url : target}
+        state={focus ? { workKey: project, workCoach: work?.practice?.resume } : resume}>
+        {focus ? "Tiếp tục · " + job.name : alternate ? special : action + " · " + unit}
+      </Link>
+      {unit === "A01.10" && <><Link to="/learn/self/A01.01">A01.01</Link><Link to="/learn/self/A01.02">A01.02</Link></>}
+      {current && !focus && <span>Bước {(current.step ?? 0) + 1}</span>}
+      {active && back && unit !== back && <Link to={"/learn/self/"+back} state={resume} onClick={()=>choose("")}>Mở lại · {back}</Link>}
+      {due && <Link to={"/learn/self/"+due.unit} state={resume} onClick={()=>choose("")}>Chuyển sang ôn · {due.unit} · {due.label}</Link>}
+      <Link to="/learn/foundation">Nền tảng</Link>
+      <Link to="/learn/foundation/practice">Tự luyện</Link>
+      <Link to="/learn/foundation/piece">Bản 16 ô</Link>
+      {temporary && <span role="status">Chỉ lưu trong phiên</span>}
+    </div>
+  );
   return (
     <div className="study10">
       <div className="journey10">

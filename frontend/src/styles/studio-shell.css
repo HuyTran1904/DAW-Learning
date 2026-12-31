@@ -48,7 +48,7 @@ aside.sidebar.studioRail {
   width: var(--rail-w) !important;
   min-width: var(--rail-w) !important;
   max-width: var(--rail-w) !important;
-  padding: 10px 6px 10px !important;
+  padding: 10px 6px 18px !important;
   background: linear-gradient(180deg, #0d111a 0%, var(--bg-rail) 100%) !important;
   border-right: 1px solid var(--border-subtle) !important;
   display: flex !important;
@@ -404,6 +404,12 @@ main.studioMain > .studioScrollViewport {
 
 main.studioMain.lockedStage > .studioScrollViewport {
   padding: 8px 16px 8px !important;
+}
+
+@media (min-width: 901px) {
+  main.studioMain.lockedStage > .studioScrollViewport:has(> .learnStudioWorkspace) {
+    overflow: hidden !important;
+  }
 }
 
 /* Top Bar (54px — Clean Single-Row Alignment, Zero Clipping on 0/65 bài đủ bước!) */

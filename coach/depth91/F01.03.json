@@ -23,6 +23,7 @@
   "predict": "Ở cùng BPM, chia một phách thành ba phần đều có làm phách sau đến muộn hơn chia đôi không?",
   "explain": "Không. Khoảng giữa hai click giữ nguyên. Ba phần chiếm cùng quãng thời gian nên mỗi phần ngắn hơn. Chia ba một phách cũng không tự đổi nhịp 4/4 thành 3/4.",
   "principles": [
+    "Trong 4/4, một nốt đen chiếm một phách, hai móc đơn hoặc bốn móc kép lấp cùng thời gian đó. Dùng sáu móc đơn đều để thử nhóm đôi ba lần (3/4), rồi nhóm ba hai lần (6/8). Giữ khoảng giữa các tiếng khi chuyển trọng âm.",
     "Khoảng từ click tới click kế là một phách trong bài. Khi chia đôi, tiếng ‘và’ đặt chính giữa. Khi chia ba đều, hai tiếng đệm đặt ở một phần ba và hai phần ba khoảng đó.",
     "Những chữ có số trùng mốc lớn. Khi tay bỏ gõ trên số và chỉ gõ tiếng đệm, mốc vẫn chạy trong đầu. Nếu tay lôi chân theo, hãy tách riêng từng bộ phận trước."
   ],

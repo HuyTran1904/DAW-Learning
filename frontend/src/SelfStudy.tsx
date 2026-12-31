@@ -10,6 +10,7 @@ import type {
   DeepLesson,
 } from "./models";
 import { request } from "./http";
+import {PracticeLink} from "./FoundationPractice"
 
 import { useStages, ListenStage } from "./Stages10";
 import { UnsavedChangesDialog } from "./UnsavedChangesDialog";
@@ -484,6 +485,10 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
             </Link>
           ))}{" "}
         {u.prior && <Link to={root + "/" + u.prior}>Bài trước {u.prior}</Link>}
+        <PracticeLink unit={u.id} book={book}/>
+        {["F03.10","F04.08","F04.10","F05.10"].includes(u.id)&&<Link state={{foundationBook:book}} to="/learn/foundation/piece">Làm bản 16 ô</Link>}
+        {["F03.01","F03.02","F03.03"].includes(u.id) && <Link state={{foundationBook:book}} to="/learn/foundation/degree">Chọn hợp âm trong giọng</Link>}
+        {["Z02.03","F01.03","F02.04","F02.07","F03.06","F05.08"].includes(u.id) && <Link state={{foundationBook:book}} to={"/learn/foundation/sound?unit="+u.id}>Thử trên phím đàn</Link>}
       </div>
       <h1>{u.goal}</h1>
       {location.state?.resumeStudy &&

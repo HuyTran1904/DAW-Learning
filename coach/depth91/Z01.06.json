@@ -10,6 +10,11 @@
   ],
   "prerequisites": [
     {
+      "id": "Z01.05",
+      "why": "Đặt một nốt dễ nhận để phân biệt Pattern trống với lỗi phát trên Playlist.",
+      "kind": "Cần thao tác"
+    },
+    {
       "id": "Z01.04",
       "why": "Phân biệt nguồn và mẫu.",
       "kind": "Cần thao tác"

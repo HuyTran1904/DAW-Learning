@@ -32,6 +32,7 @@ const SelfStudy=lazy(async()=>({default:(await import("./SelfStudy")).SelfStudy}
 const Arranger=lazy(()=>import("./Arranger"));
 const GuideLab=lazy(()=>import("./GuideLab"));
 const SoundLab=lazy(()=>import("./SoundLab"));
+const Foundation=lazy(()=>import("./Foundation"));
 const Project16=lazy(()=>import("./Project16"));
 import {
   AudioLines,
@@ -230,6 +231,7 @@ export function App({ store, label }: { store: Store; label: string }) {
           <Route path="/studio/compare" element={<Compare />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/practice/ear" element={<Ear />} />
+          <Route path="/learn/foundation/:tab?" element={<Suspense fallback={<p>Đang mở phòng học…</p>}><Foundation/></Suspense>}/>
           <Route path="/learn/try" element={<Suspense fallback={<p>Đang mở phòng nhịp…</p>}><Project16 kind="beat"/></Suspense>}/>
           <Route path="/learn/demo" element={<Suspense fallback={<p>Đang đọc dự án…</p>}><Project16 kind="demo"/></Suspense>}/>
           <Route path="/learn/brief" element={<Suspense fallback={<p>Đang đọc đề bài…</p>}><Project16 kind="brief"/></Suspense>}/>

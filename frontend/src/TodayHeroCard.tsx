@@ -25,6 +25,8 @@ import { last } from "./studyMemory";
 import { jobs, selected, bookOf, sameBook } from "./work16";
 import { TodayMiniStudio } from "./TodayMiniStudio";
 import { PracticeReasons } from "./StudyHome";
+import { currentBook } from "./FoundationBook";
+import type { PieceTake, ReviewPlan } from "./models";
 
 const PREFS_KEY = "study.preferences.10";
 const QUESTIONS = [
@@ -76,6 +78,19 @@ export function TodayHeroCard({ data }: { data: Library }) {
   const [temporary, warn] = useState(false);
   const [loaded, ready] = useState(!recent.book);
   const [attempt, retry] = useState(0);
+  const [piece, resumePiece] = useState<PieceTake>();
+  const [reviewSkill, suggest] = useState<ReviewPlan>();
+  useEffect(() => {
+    const key = currentBook();
+    let live = true;
+    request<PieceTake[]>("foundation/piece","POST",key).then(list=>{
+      if (live) resumePiece(list.at(-1));
+    }).catch(()=>{ /* Existing study links stay available offline. */ });
+    request<ReviewPlan[]>("foundation/reviews","POST",key).then(list=>{
+      if(live)suggest(list.filter(x=>x.due>0&&x.due*1000<=Date.now()).sort((a,b)=>a.due-b.due)[0]);
+    }).catch(()=>{ /* No due claim without a readable notebook. */ });
+    return ()=>{live=false};
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -214,7 +229,9 @@ export function TodayHeroCard({ data }: { data: Library }) {
   const active = !!recent.book && !!rows.length;
   const version = work?.versions.at(-1);
   const job = work && jobs[work.key.kind];
-  const focus = job && version && focusProject;
+  const hasSketch = !!piece && !piece.submitted && !explicit && !draft &&
+    (!version || Date.parse(piece.saved) >= Date.parse(version.saved));
+  const focus = job && version && focusProject && !hasSketch;
   const review =
     work && repeats(work).find((t) => t.at >= Date.now() - 86400000);
   const resume = {
@@ -274,15 +291,15 @@ export function TodayHeroCard({ data }: { data: Library }) {
           ) : (
             <>
               <h2>
-                {alternate
+                {hasSketch ? "Tiếp tục bản 16 ô" : alternate
                   ? special
                   : (card?.goal ?? (recent.name || "Thử làm nhạc ngay"))}
               </h2>
               <p className="heroSubtitle">
-                {alternate
+                {hasSketch ? "Mở nháp ở ô " + (piece.data.cursor + 1) + " và thử một thay đổi ở phần hai." : alternate
                   ? !first
                     ? "Chọn vòng lặp, bố cục hoặc bản thu để đi tiếp."
-                    : "Nghe groove Pop R&B 108 BPM, bật/tắt từng lớp nhạc cụ và so sánh trực tiếp."
+                    : first === "/learn/try" ? "10–15 phút · Bỏ một tiếng vỗ ở ô cuối, nghe khoảng nghỉ rồi lưu bản bạn chọn." : "Tập nhận ra thay đổi bằng tai."
                   : (card?.listen ??
                     "Mở dự án mới, kiểm tra đầu ra ở mức nhỏ và tập dừng chủ động.")}
               </p>
@@ -398,12 +415,12 @@ export function TodayHeroCard({ data }: { data: Library }) {
                 onClick={() => {
                   if (!alternate) choose("");
                 }}
-                to={target}
+                to={hasSketch?"/learn/foundation/piece":target}
               >
                 <Play aria-hidden="true" />
                 <span>
-                  {alternate ? special : action + " · " + unit}
-                  {active ? " · " + recent.book?.project : ""} →
+                  {hasSketch?"Mở nháp":alternate ? special : action + " · " + unit}
+                  {!hasSketch&&active ? " · " + recent.book?.project : ""} →
                 </span>
               </Link>
             )}
@@ -418,6 +435,9 @@ export function TodayHeroCard({ data }: { data: Library }) {
               Mục lục 350 bài
             </Link>
 
+            <Link className="heroGhostLink" to="/learn/foundation">Buổi đầu FL · Thử sức</Link>
+            <Link className="heroGhostLink" to={reviewSkill?"/learn/foundation/practice?skill="+reviewSkill.skill+"&seed="+reviewSkill.seed:"/learn/foundation/practice"}>{reviewSkill?"Đến hạn ôn · "+reviewSkill.last?.lesson:"Luyện và ôn từng kỹ năng"}</Link>
+            {piece&&!hasSketch&&<Link className="heroGhostLink" to="/learn/foundation/piece">Bản 16 ô</Link>}
             {target !== "/learn/try" && !focus && (
               <Link className="heroGhostLink" to="/learn/try">
                 Thử làm nhạc ngay

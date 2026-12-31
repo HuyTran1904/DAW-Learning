@@ -406,6 +406,31 @@ export type Draft = {
   score: Score;
   step: number;
 };
+export type DrillAnswer = {
+  skill: "ear" | "grid" | "interval" | "scale" | "chord" | "repair";
+  seed: number;
+  application_bar?: number;
+  values: Array<number>;
+  other?: Array<number>;
+  hint: number;
+  listening: "pending" | "heard" | "device" | "unsure";
+};
+export type DrillFeedback = {
+  code: string;
+  detail: string;
+};
+export type DrillPrompt = {
+  spellings: Array<string>;
+  lesson: string;
+  task: string;
+  hints: Array<string>;
+  sounds: Array<ListeningExample>;
+  anchor: number;
+};
+export type DrillSpec = {
+  skill: "ear" | "grid" | "interval" | "scale" | "chord" | "repair";
+  seed: number;
+};
 export type DrumMove = {
   target: "kick" | "snare" | "clap" | "hi-hat";
   direction: -1 | 1;
@@ -465,6 +490,13 @@ export type Foundation = {
   kind: "C\u1ea7n thao t\u00e1c" | "N\u00ean bi\u1ebft" | "\u0110\u1ecdc th\u00eam";
   why: string;
 };
+export type FoundationTopic = {
+  unit_id: string;
+  title: string;
+  listen: string;
+  action: string;
+  examples: Array<ListeningExample>;
+};
 export type Frame14 = {
   version: "pc-14.0";
   goal: string;
@@ -510,6 +542,21 @@ export type Journal = {
   note: string;
   expected: number | null;
   expected_note: string;
+};
+export type JournalEvent = {
+  request: JournalWrite;
+  lesson: string;
+  version: 1;
+  attempt: number;
+  at: number;
+  feedback: DrillFeedback;
+};
+export type JournalWrite = {
+  profile: string;
+  project: string;
+  operation: string;
+  answer: DrillAnswer;
+  action: "check" | "hint" | "postpone";
 };
 export type KeyReport = {
   digest: string;
@@ -572,6 +619,14 @@ export type Library = {
   goal: string;
   today: number | null;
   minutes: number;
+};
+export type ListeningExample = {
+  label: string;
+  notes: Array<Note>;
+  beats: number;
+  bpm?: number;
+  ppq?: number;
+  unit?: number;
 };
 export type Log = {
   token: string;
@@ -677,6 +732,50 @@ export type Past = {
   level: number;
   selected: string;
   correct: string;
+};
+export type PieceBar = {
+  kick: number;
+  clap: number;
+  bass: Array<number>;
+  harmony: number;
+  melody: Array<number>;
+};
+export type PieceData = {
+  bars: Array<PieceBar>;
+  tonic: 0 | 2 | 5 | 7 | 9;
+  minor: boolean;
+  bpm: number;
+  cursor: number;
+  support: "blank" | "four" | "eight" | "guided";
+  rationale: string;
+  repair: string;
+  change_bar: number;
+  compared: boolean;
+  fl: boolean;
+  checked: boolean;
+  wave: WaveProof | null;
+  matches: boolean;
+};
+export type PieceEvidence = {
+  title: string;
+  detail: string;
+  lesson: string;
+  observed: boolean;
+};
+export type PieceTake = {
+  revision: number;
+  saved: string;
+  submitted: boolean;
+  data: PieceData;
+  evidence: Array<PieceEvidence>;
+};
+export type PieceWrite = {
+  profile: string;
+  project: string;
+  operation: string;
+  revision: number;
+  submitted: boolean;
+  data: PieceData;
 };
 export type Plan = {
   total: number;
@@ -881,6 +980,15 @@ export type ReviewMetric = {
   used: number;
   total: number;
   extra?: number;
+};
+export type ReviewPlan = {
+  skill: "ear" | "grid" | "interval" | "scale" | "chord" | "repair";
+  stage: string;
+  due: number;
+  round: number;
+  seed: number;
+  last: JournalEvent | null;
+  recent: Array<JournalEvent>;
 };
 export type ReviewResult = {
   cloud?: Audit | null;

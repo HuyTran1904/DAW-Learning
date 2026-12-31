@@ -57,8 +57,11 @@ export function StudioShell({
 }) {
   const doneLessons = data.lessons.filter((l) => l.steps === 3).length;
   const isToday = pathname === "/today" || pathname === "/";
+  const isLearn = pathname === "/learn";
+  const localExercise = pathname.startsWith("/learn/foundation") || pathname === "/learn/try";
   const isPractice = pathname === "/practice";
   const isLockedStage =
+    isLearn ||
     isPractice ||
     pathname === "/studio/analyze" ||
     pathname === "/practice/triad" ||
@@ -141,6 +144,7 @@ export function StudioShell({
                       element="Tự học · FL Studio (350 bài)"
                     />
                     <Route path="/learn/try" element="Tự làm nhạc · Bốn ô nhịp" />
+                    <Route path="/learn/foundation/*" element="Nền tảng · Tự làm nhạc" />
                     <Route path="/learn/demo" element="Tự làm nhạc · Demo" />
                     <Route
                       path="/learn/brief"
@@ -235,7 +239,7 @@ export function StudioShell({
               {liveAudio}
             </span>
           ) : (
-            !isToday && (
+            !isToday && !localExercise && (
               <span className="studioTelemetryBar" aria-hidden="true">
                 <i className="teleDot" />
                 <strong>{activeBpm.toFixed(1)} BPM</strong>
@@ -307,6 +311,25 @@ export function StudioShell({
                   <kbd>Ctrl+K</kbd> Tìm nhanh
                 </span>
               </>
+            ) : isLearn ? (
+              <>
+                <span className="shortcutItem">
+                  <kbd>1</kbd>
+                  <kbd>2</kbd> Bản đồ / Danh sách
+                </span>
+                <span className="shortcutItem">
+                  <kbd>↑↓←→</kbd> Chọn kỹ năng
+                </span>
+                <span className="shortcutItem">
+                  <kbd>/</kbd> Tìm bài
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Enter</kbd> Mở bài học
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Ctrl+K</kbd> Tìm nhanh
+                </span>
+              </>
             ) : isPractice ? (
               <>
                 <span className="shortcutItem">
@@ -340,7 +363,7 @@ export function StudioShell({
           </div>
           <span className="localDspPill">
             DSP CỤC BỘ{" "}
-            <span className="dspSub">· 48 kHz · WEB AUDIO</span>
+            <span className="dspSub">· {localExercise ? "" : "48 kHz · "}WEB AUDIO</span>
           </span>
         </div>
       </main>

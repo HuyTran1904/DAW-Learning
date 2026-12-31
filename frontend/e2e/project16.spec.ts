@@ -27,6 +27,7 @@ test("T02 T07 T08 shared destination and real time @pc", async ({
   await expect(start).toHaveAttribute("href", "/learn/self/P06.01");
   await layout(page, info.outputPath("today.png"));
   await page.goto(server.url + "/learn");
+  await page.getByRole("button", { name: "Bổ trợ" }).press("Enter");
   await expect(start).toHaveAttribute("href", "/learn/self/P06.01");
   await ui.getByLabel("Bạn đang có gì").selectOption("Đổi hòa âm");
   await expect(start).toHaveAttribute("href", "/learn/self/A01.10");
@@ -468,6 +469,8 @@ test("T03 T09 actual notebook with draft and due reminder across tabs @pc", asyn
   await page.clock.setFixedTime(new Date(Date.parse(saved) + 48 * 3600000));
   for (const route of ["/today", "/learn"]) {
     await page.goto(server.url + route);
+    if (route === "/learn")
+      await page.getByRole("button", { name: "Bổ trợ" }).press("Enter");
     const panel = page.locator(".study10");
     await expect(panel.locator("a.action10")).toContainText(
       "Tiếp tục · Z01.02",
@@ -579,6 +582,7 @@ test("T02 demo goal asks for existing material instead of choosing harmony @pc",
   await catalog.getByRole("link", { name: "Vòng lặp", exact: true }).click();
   await expect(page).toHaveURL(/learn\/self\/P06.01$/);
   await page.goto(server.url + "/learn");
+  await page.getByRole("button", { name: "Bổ trợ" }).press("Enter");
   await expect(panel.locator("a.action10")).toHaveAttribute("href", /P06.01/);
 });
 

@@ -29,6 +29,7 @@
   "explain": "Chưa. Một thứ tự bước khác vẫn có thể cộng thành 12. Đối chiếu riêng hai vị trí hẹp giữa bậc ba với bốn và bảy với tám.",
   "principles": [
     "Âm giai là tập cao độ được sắp theo thứ tự trong một phạm vi. Ở đây bạn chọn âm chủ trước, gọi điểm đầu là bậc một. Bậc tám là điểm lặp cùng tên ở quãng trên.",
+    "Để dựng thứ tự nhiên, đi 2, 1, 2, 2, 1, 2, 2 bán âm. Thử từ La qua Si, Đô, Rê, Mi, Fa, Sol rồi về La cao. Hai bước hẹp ở Si–Đô và Mi–Fa, tức bậc 2–3 và 5–6. Đổi điểm đầu sang Sol rồi tìm lại hai bước hẹp trước khi nghe cả vòng.",
     "Trong âm giai trưởng, độ dài bảy bước tính bằng bán âm là 2, 2, 1, 2, 2, 2, 1. Bậc đếm vị trí trong thang, bán âm đếm số lần dời hàng phím. Chọn một phím đen làm đầu không làm đổi quan hệ này."
   ],
   "example": "Bạn về đúng phím cùng tên nhưng nghe một bước gần cuối quá rộng. So giấy thấy đã đi một bước ngắn giữa bậc sáu và bảy rồi hai bước tới tám. Đổi vị trí riêng bậc bảy, kiểm lại hai bên. Tổng vẫn 12 nhưng điểm áp sát đích nay đúng chỗ.",

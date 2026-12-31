@@ -1,14 +1,28 @@
-import {StudyHome} from "./StudyHome";
-import { StudioRibbon } from "./StudioRibbon";
-import { useState } from "react";
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Link,
+  Navigate,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import type { Library } from "./score";
 import { request } from "./http";
-import { ArrowLeft, ChevronRight } from "lucide-react";
 import { LessonBody } from "./LessonBody";
-import { SkillConstellation } from "./SkillConstellation";
+import { LearnControlBar } from "./LearnControlBar";
+import { LearnPatchBay } from "./LearnPatchBay";
+import { LearnTierGrid } from "./LearnTierGrid";
+import { LearnInspectorDock } from "./LearnInspectorDock";
+import {
+  buildPatchBayGraph,
+  type GenreFilterId,
+  type LearnViewMode,
+} from "./learnDomain";
+import "./styles/learn-studio.css";
 
 type Props = { data: Library; refresh: () => void };
+
 export function plain(s: string) {
   return s
     .toLowerCase()
@@ -52,41 +66,90 @@ export function Journal({
   );
 }
 
-function PathMap({data}:{data:Library}){
- const path=(data.path.length ? data.path : data.lessons.map(l=>l.id)).flatMap(id=>data.lessons.filter(l=>l.id===id))
- const current=path.find(l=>l.id===data.resume&&l.steps<3)??path.find(l=>l.steps<3)
- const due=data.lessons.filter(l=>l.due)
- const name=(id:string)=>data.lessons.find(l=>l.id===id)?.title
- return <section className="pathMap"><h2>Bạn đang ở đây</h2>
- {current?<p>{current.title} · {current.objective} <Link to={"/learn/"+current.id}>Mở bài</Link></p>:<p>Đã đủ bước trong chặng này.</p>}
- <small>Cần ôn · {due.map(l=>l.title).join(", ")||"Chưa có bài đến hạn"}</small>
- <SkillConstellation lessons={path} activeGoal={data.goal} resumeId={current?.id || data.resume} />
- <details><summary>Bản đồ lộ trình · {path.length} bài</summary>
- {path.map(l=><details key={l.id}><summary>{l.title} · {l.due?"Đến hạn ôn":l.confirmed?"Có minh chứng":l.steps>=3?"Đủ bước":l.steps?"Đang học":"Chưa học"}</summary>
- <p>Bài nền · {l.prerequisites.map(name).join(", ")||"Không yêu cầu"} <Link to={"/learn/"+l.id}>Học bài này</Link></p></details>)}
- </details></section>
-}
 export function Journey({ data, refresh }: Props) {
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [status, set] = useState("");
+  const [viewMode, setViewMode] = useState<LearnViewMode>("map");
+  const [genre, setGenre] = useState<GenreFilterId>("all");
+  const [dueOnly, setDueOnly] = useState(false);
+  const [selectedId, setSelectedId] = useState<string>(
+    () =>
+      data.goal ||
+      data.resume ||
+      data.lessons.find((l) => l.steps < 3)?.id ||
+      data.lessons[0]?.id ||
+      "",
+  );
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
   const q = params.get("q") || "";
   const full = params.has("all") || !data.path.length || !!q;
-  const lessons = full
-    ? data.lessons
-    : data.path.flatMap((id) => data.lessons.filter((l) => l.id === id));
-  const visible = lessons.filter((l) =>
-    plain(l.title + " " + l.objective + " " + l.id).includes(plain(q)),
+
+  const baseLessons = useMemo(
+    () =>
+      full
+        ? data.lessons
+        : data.path.flatMap((id) => data.lessons.filter((l) => l.id === id)),
+    [full, data.lessons, data.path],
   );
-  // Adjacent levels only. Reordering by category can break prerequisite order.
-  const groups: {start:number;items:typeof visible}[]=[];
-  visible.forEach((item,i)=>{
-    if(item.level!==visible[i-1]?.level)groups.push({start:i,items:[]});
-    groups[groups.length-1].items.push(item);
-  });
-  async function change(goal: string) {
+
+  const dueLessons = useMemo(
+    () => data.lessons.filter((l) => l.due),
+    [data.lessons],
+  );
+
+  const visible = useMemo(() => {
+    const textFiltered = q
+      ? baseLessons.filter((l) =>
+          plain(l.title + " " + l.objective + " " + l.id).includes(plain(q)),
+        )
+      : baseLessons;
+    return dueOnly ? textFiltered.filter((l) => l.due) : textFiltered;
+  }, [baseLessons, q, dueOnly]);
+
+  const resumeLesson = useMemo(() => {
+    if (data.resume) {
+      const exact = data.lessons.find((l) => l.id === data.resume);
+      if (exact) return exact;
+    }
+    return (
+      baseLessons.find((l) => l.steps < 3) ||
+      data.lessons.find((l) => l.steps < 3) ||
+      data.lessons[0]
+    );
+  }, [data.resume, data.lessons, baseLessons]);
+
+  const effectiveSelectedId = useMemo(() => {
+    if (visible.some((l) => l.id === selectedId)) return selectedId;
+    if (visible.length > 0) return visible[0].id;
+    return selectedId || data.lessons[0]?.id || "";
+  }, [visible, selectedId, data.lessons]);
+
+  const navGraph = useMemo(
+    () =>
+      buildPatchBayGraph(visible, data.lessons, effectiveSelectedId, genre),
+    [visible, data.lessons, effectiveSelectedId, genre],
+  );
+
+  const inspectedLesson =
+    data.lessons.find((l) => l.id === effectiveSelectedId) || visible[0];
+  const inspectedPlacement = navGraph.placements.get(effectiveSelectedId);
+  const inspectedCode =
+    navGraph.codeMap.get(effectiveSelectedId) ||
+    String(
+      Math.max(
+        0,
+        data.lessons.findIndex((l) => l.id === effectiveSelectedId),
+      ) + 1,
+    ).padStart(2, "0");
+  const inspectedTier = inspectedPlacement?.tierIndex ?? 0;
+
+  async function changeGoal(goal: string) {
     set("Đang lưu…");
     try {
       await request("goal/" + goal, "PUT");
+      setSelectedId(goal);
       refresh();
       setParams({});
       set("Đã lưu mục tiêu");
@@ -94,113 +157,188 @@ export function Journey({ data, refresh }: Props) {
       set("Không lưu được mục tiêu. Hãy chọn lại.");
     }
   }
-  return (
-    <>
-      <StudioRibbon kind="learn" title="Hành trình của tôi"/>
-      {!q&&<StudyHome data={data}/>}
-      <div className="tools support11" role="group" aria-label="Công cụ học tập">
-        <small>Bổ trợ</small>
-        <Link to="/learn/self">Tự làm nhạc</Link>
-        <Link to="/learn/song">Làm bài nhạc đầu tiên →</Link>
-        <Link to="/learn/start">Buổi học đầu tiên →</Link>
-        <Link to="/learn/check">Khảo sát kiến thức →</Link>
-        <Link to="/studio/analyze?workshops=1">Lộ trình theo dòng nhạc →</Link>
-        <Link to="/learn/course">Giáo trình của tôi →</Link>
-      </div>
-      {!q && <PathMap data={data}/>}
-      <label>
-        Mục tiêu học
-        <select
-          value={data.goal}
-          disabled={status === "Đang lưu…"}
-          onChange={(e) => change(e.target.value)}
-        >
-          <option value="" disabled>
-            Chọn khi bạn sẵn sàng
-          </option>
-          {data.lessons.map((l) => (
-            <option value={l.id} key={l.id}>
-              {l.title}
-            </option>
-          ))}
-        </select>
-      </label>
-      <span role="status">{status}</span>
-      {!q && data.resume && (
-        <Link className="row" to={"/learn/" + data.resume}>
-          Tiếp tục · {data.lessons.find((l) => l.id === data.resume)?.title}
-        </Link>
-      )}
-      {!q && data.suggested.length > 0 && (
-        <details>
-          <summary>Gợi ý hôm nay</summary>
-          {data.suggested.map((id) => {
-            const lesson = data.lessons.find((l) => l.id === id);
-            return (
-              lesson && (
-                <Link key={id} to={"/learn/" + id}>
-                  {lesson.title} · {lesson.reason}
-                </Link>
-              )
-            );
-          })}
-        </details>
-      )}
-      <div className="tools">
-        <input
-          aria-label="Tìm bài"
-          type="search"
-          placeholder="Tìm bài, có hoặc không dấu"
-          value={q}
-          onChange={(e) =>
-            setParams(e.target.value ? { q: e.target.value } : {}, {
-              replace: true,
-            })
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName || "";
+      const inField =
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        Boolean(target?.isContentEditable);
+
+      if (inField) {
+        if (e.key === "Escape" && target === searchInputRef.current) {
+          searchInputRef.current?.blur();
+        }
+        return;
+      }
+
+      if (e.key === "1") {
+        e.preventDefault();
+        setViewMode("map");
+        return;
+      }
+      if (e.key === "2") {
+        e.preventDefault();
+        setViewMode("list");
+        return;
+      }
+      if (e.key === "/") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+        return;
+      }
+      if (
+        e.key === "Enter" &&
+        effectiveSelectedId &&
+        tag !== "BUTTON" &&
+        tag !== "A"
+      ) {
+        e.preventDefault();
+        navigate("/learn/" + effectiveSelectedId);
+        return;
+      }
+
+      if (
+        e.key === "ArrowUp" ||
+        e.key === "ArrowDown" ||
+        e.key === "ArrowLeft" ||
+        e.key === "ArrowRight"
+      ) {
+        if (!visible.length) return;
+        e.preventDefault();
+
+        if (viewMode === "map" && navGraph.columns.length > 0) {
+          let cIdx = navGraph.columns.findIndex((c) =>
+            c.lessons.some((l) => l.id === effectiveSelectedId),
+          );
+          if (cIdx < 0) cIdx = 0;
+          const col = navGraph.columns[cIdx];
+          let rIdx = col.lessons.findIndex(
+            (l) => l.id === effectiveSelectedId,
+          );
+          if (rIdx < 0) rIdx = 0;
+
+          if (e.key === "ArrowUp") {
+            const nextRow = Math.max(0, rIdx - 1);
+            setSelectedId(col.lessons[nextRow].id);
+          } else if (e.key === "ArrowDown") {
+            const nextRow = Math.min(col.lessons.length - 1, rIdx + 1);
+            setSelectedId(col.lessons[nextRow].id);
+          } else if (e.key === "ArrowLeft" && cIdx > 0) {
+            const prevCol = navGraph.columns[cIdx - 1];
+            const nextRow = Math.min(prevCol.lessons.length - 1, rIdx);
+            setSelectedId(prevCol.lessons[nextRow].id);
+          } else if (
+            e.key === "ArrowRight" &&
+            cIdx < navGraph.columns.length - 1
+          ) {
+            const nextCol = navGraph.columns[cIdx + 1];
+            const nextRow = Math.min(nextCol.lessons.length - 1, rIdx);
+            setSelectedId(nextCol.lessons[nextRow].id);
           }
-        />
-        {data.goal && (
-          <button onClick={() => setParams(full ? {} : { all: "1" })}>
-            {full ? "Về mục tiêu" : "Toàn bộ bài"}
-          </button>
+          return;
+        }
+
+        // Mode B (3-column Tier Grid)
+        const flatList = navGraph.columns.flatMap((c) => c.lessons);
+        if (!flatList.length) return;
+        const idx = Math.max(
+          0,
+          flatList.findIndex((l) => l.id === effectiveSelectedId),
+        );
+        const delta =
+          e.key === "ArrowLeft"
+            ? -1
+            : e.key === "ArrowRight"
+              ? 1
+              : e.key === "ArrowUp"
+                ? -3
+                : 3;
+        const nextIdx = Math.max(0, Math.min(flatList.length - 1, idx + delta));
+        setSelectedId(flatList[nextIdx].id);
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [effectiveSelectedId, navGraph.columns, navigate, viewMode, visible]);
+
+  return (
+    <div className="learnStudioWorkspace">
+      <LearnControlBar
+        data={data}
+        resumeLesson={resumeLesson}
+        dueCount={dueLessons.length}
+        dueOnly={dueOnly}
+        onToggleDueOnly={() => setDueOnly((prev) => !prev)}
+        onOpenLesson={(id) => navigate("/learn/" + id)}
+        query={q}
+        onQueryChange={(nextQ) =>
+          setParams(nextQ ? { q: nextQ } : {}, { replace: true })
+        }
+        searchInputRef={searchInputRef}
+        viewMode={viewMode}
+        onViewModeChange={setViewMode}
+      />
+
+      <div className="learnSplitWorkspace">
+        {viewMode === "map" ? (
+          <LearnPatchBay
+            lessons={visible}
+            allLessons={data.lessons}
+            selectedId={effectiveSelectedId}
+            onSelect={setSelectedId}
+            onOpenLesson={(id) => navigate("/learn/" + id)}
+            genre={genre}
+            onGenreChange={setGenre}
+            activeGoal={data.goal}
+            goalSaving={status === "Đang lưu…"}
+            onGoalChange={(goal) => void changeGoal(goal)}
+            isFull={full}
+            onToggleFull={() => setParams(full ? {} : { all: "1" })}
+            goalStatus={status}
+          />
+        ) : (
+          <LearnTierGrid
+            lessons={visible}
+            allLessons={data.lessons}
+            selectedId={effectiveSelectedId}
+            onSelect={setSelectedId}
+            onOpenLesson={(id) => navigate("/learn/" + id)}
+            genre={genre}
+            onGenreChange={setGenre}
+            activeGoal={data.goal}
+            goalSaving={status === "Đang lưu…"}
+            onGoalChange={(goal) => void changeGoal(goal)}
+            isFull={full}
+            onToggleFull={() => setParams(full ? {} : { all: "1" })}
+            goalStatus={status}
+          />
         )}
-      </div>
-      {!full && (
-        <p>Học từ trên xuống để đi qua các bài nền trước khi đến mục tiêu.</p>
-      )}
-      {!visible.length && <p>Không tìm thấy bài. Thử từ khóa ngắn hơn.</p>}
-      {groups.map(({start,items})=>(
-        <details key={items[0].id} className="skillGroup11"
-          open={!!q || !start || items.some(l=>l.steps>0||l.due||l.id===data.resume)}>
-          <summary>{items[0].level} · {items.filter(l=>l.steps===3).length}/{items.length} kỹ năng đủ bước</summary>
-          {items.map((l,i)=><Link key={l.id}
-            to={"/learn/" + l.id}
-            className={
-              "row lessonNode" +
-              (l.confirmed
-                ? " nodeConfirmed"
-                : l.due
-                  ? " nodeDue"
-                  : l.steps === 3
-                    ? " nodeDone"
-                    : "")
+
+        <LearnInspectorDock
+          lesson={inspectedLesson}
+          allLessons={data.lessons}
+          tierIndex={inspectedTier}
+          code={inspectedCode}
+          dueLessons={dueLessons}
+          codeMap={navGraph.codeMap}
+          onSelectSkill={(id) => {
+            if (dueOnly && !dueLessons.some((d) => d.id === id)) {
+              setDueOnly(false);
             }
-          >
-            <b>{String(start + i + 1).padStart(2, "0")}</b>
-            <div>
-              {l.title}
-              <br />
-              <small>
-                {l.minutes} phút ·{" "}
-                {l.steps === 3 ? "Đã lưu đủ bước" : l.steps + "/3 bước"}
-                {l.due ? " · Đến hạn ôn" : ""}
-                {l.confirmed ? " · Có minh chứng thành thạo" : ""}
-              </small>
-            </div>
-            <ChevronRight />
-          </Link>)}
-        </details>
-      ))}
-    </>
+            setSelectedId(id);
+          }}
+          onOpenLesson={(id) => navigate("/learn/" + id)}
+          onSelectGenre={setGenre}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -237,7 +375,7 @@ export function Preview({ data, refresh }: Props) {
           Rút ngắn nốt bass
         </Link>
       )}
-      <Link to={"/learn/self/"+l.id}>Thực hành độc lập trên FL Studio</Link>
+      <Link to={"/learn/self/" + l.id}>Thực hành độc lập trên FL Studio</Link>
       <LessonBody key={l.id} id={l.id} refresh={refresh} />
       {l.reason && <p>{l.reason}</p>}
       {!!l.prerequisites.length && <h3>Bài nền</h3>}

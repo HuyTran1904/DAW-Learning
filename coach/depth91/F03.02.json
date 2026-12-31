@@ -23,6 +23,7 @@
   "predict": "Nếu chỉ chuyển gốc đang nằm dưới lên một quãng tám, nốt nào thành đáy? Gốc cũ có biến mất khỏi tập tên không?",
   "explain": "Khi bắt đầu bằng thế sát gốc, nốt ba trở thành thấp nhất. Gốc vẫn có mặt ở vùng trên. Quan hệ tên nốt trong hợp âm vẫn còn.",
   "principles": [
+    "Trước khi nối hai khối, hãy chọn một bậc trong âm giai trưởng rồi lấy cách một bậc hai lần. Trong Đô trưởng, bắt đầu từ Rê được Rê–Fa–La, cách nhau 3 rồi 4 bán âm nên là Rê thứ. Thử tìm khối khác có chung Fa trước khi đổi cách xếp.",
     "Gốc là mốc dùng để gọi và xây cấu trúc hợp âm. Bass là nốt thấp nhất đang vang trong bối cảnh xét. Khi nốt ba nằm thấp nhất gọi là đảo một, khi nốt năm ở dưới là đảo hai đối với hợp âm ba đang xét.",
     "Thế đảo liên quan nốt đáy. Cách xếp bè còn gồm khoảng cách và nốt trên cùng. Đổi vị trí hai bè trên không nhất thiết đổi thế đảo. Khi bật lại một nhạc cụ trầm riêng, nó có thể quyết định đáy thực của cả nhóm."
   ],

@@ -5,11 +5,18 @@ import { EvidencePanel } from "./EvidencePanel";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { usePlayer } from "./audio";
-import { answers, groove, idea, jobs, present, type Desk } from "./work16";
+import { answers, groove, idea, jobs, present, withFields, type Desk } from "./work16";
 import { Fields, LessonLink, Steps, Waves, type FieldList } from "./WorkParts";
 
 export function Beat({ desk }: { desk: Desk }) {
   const { data, change } = desk;
+  const [muted,mute]=useState<string[]>([]);
+  const [slow,slowDown]=useState(false);
+  const [undo,remember]=useState<typeof data.pads>();
+  function arrange(pads:typeof data.pads){
+    const score=groove(pads);
+    return {...score,bpm:slow?72:100,notes:score.notes.filter(n=>!muted.includes(n.track))};
+  }
   const [blind, hide] = useState(false);
   const [heard, heardMask] = useState(0);
   const grid = useRef<HTMLDivElement>(null);
@@ -58,7 +65,7 @@ export function Beat({ desk }: { desk: Desk }) {
         if (e.key === " " && player.playing) player.stop();
         else
           player.play(
-            groove(e.key === "2" ? data.pads : idea().pads),
+            arrange(e.key === "2" ? data.pads : idea().pads),
             e.key === "2" ? "B" : "A",
             false,
           );
@@ -84,17 +91,17 @@ export function Beat({ desk }: { desk: Desk }) {
     player.stop();
     const pads = [...data.pads];
     pads[i] = pads[i] ? 0 : 1;
-    change({
-      ...data,
-      pads,
-      answers: data.answers.filter((a) => a.key !== "blindNote"),
-    });
+    replacePads(pads);
+  }
+  function replacePads(pads:typeof data.pads){
+    player.stop(); heardMask(0); remember(data.pads);
+    change(withFields({...data,pads},{blindNote:"",beatChoice:""}));
   }
   return (
     <section className="workCard">
       <h2>Thay tiếng vỗ ở ô cuối</h2>
       <p>
-        Mỗi ô có bốn nhịp đếm đều. Hạ âm lượng trước khi nghe. A là bản đầu, B
+        Mỗi ô có bốn phách đếm đều. BPM là số phách mỗi phút. Nghe nhỏ. A là bản đầu, B
         là bản của bạn.
       </p>
       {!blind && (
@@ -149,7 +156,7 @@ export function Beat({ desk }: { desk: Desk }) {
             aria-pressed={player.playing === name}
             onClick={() =>
               player.play(
-                groove(name === "A" ? original : data.pads),
+                arrange(name === "A" ? original : data.pads),
                 name,
                 false,
               )
@@ -165,13 +172,24 @@ export function Beat({ desk }: { desk: Desk }) {
         <button
           onClick={() => {
             player.stop();
-            if (!blind && different) change({ ...data, pads: original });
+            if (!blind && different) replacePads(original);
             hide(!blind);
           }}
         >
           {blind ? "Hiện gợi ý" : "Đặt lại B và ẩn gợi ý"}
         </button>
       </div>
+      <div className="workBar">
+        {["Kick","Clap","HiHat"].map((track,i)=><button key={track} aria-pressed={!muted.includes(track)}
+          disabled={muted.length===2&&!muted.includes(track)}
+          onClick={()=>{player.stop();mute(muted.includes(track)?muted.filter(t=>t!==track):[...muted,track])}}>
+          {["Trống trầm","Vỗ tay","Chũm chọe"][i]} · {muted.includes(track)?"tắt":"bật"}
+        </button>)}
+        <button aria-pressed={slow} onClick={()=>{player.stop();slowDown(!slow)}}>{slow?"72 BPM · về tốc độ gốc":"100 BPM · nghe chậm"}</button>
+        <button disabled={!undo} onClick={()=>{if(undo)replacePads(undo);remember(undefined)}}>Hoàn tác</button>
+        {["A","B"].map(x=><button key={x} aria-pressed={answers(data).beatChoice===x} onClick={()=>change(withFields(data,{beatChoice:x}))}>Giữ {x}{answers(data).beatChoice===x?" ✓":""}</button>)}
+      </div>
+      <small>Mở sổ bên dưới rồi lưu để giữ cả hai bản và lựa chọn. Lượt ẩn tên dùng đủ lớp ở tốc độ gốc.</small>
       {different && (
         <>
           <p>
@@ -214,8 +232,9 @@ export function Beat({ desk }: { desk: Desk }) {
         </p>
         <LessonLink desk={desk} id="Z01.01" />
       </details>
-      <Link to="/practice/clap">Tập thêm nhịp trong trình duyệt</Link> · Bài thử
+      <Link to="/learn/foundation">Học cùng FL Studio</Link> · <Link to="/practice/clap">Tập thêm nhịp trong trình duyệt</Link> · Bài thử
       không xác nhận kỹ năng FL Studio.
+      <p><Link state={{foundationBook:desk.log?.key}} to="/learn/foundation/piece">Từ bốn ô tới bản nhạc 16 ô</Link></p>
     </section>
   );
 }

@@ -21,6 +21,10 @@ from coach.weekly import LOCAL_ZONE, add_minutes
 from .song38 import song_router
 from .projects16 import project_router
 from .selfstudy import self_router
+from .foundation import router as foundation_router
+from .foundation_drills import router as drills_router
+from .foundation_journal import journal_router
+from .foundation_piece import piece_router
 from .studies75 import router as studies_router
 from .clap68 import router as clap_router
 from .labs37 import router as workshops_router
@@ -125,7 +129,7 @@ def create_app(path: Path) -> FastAPI:
             if not size.isdecimal() or len(size)>9 or int(size)>limit:
                 return error(413, "size")
         response = await call_next(request)
-        if request.url.path.startswith(("/learn/self","/learn/try","/learn/demo","/learn/brief","/studio/paid","/studio/free")):
+        if request.url.path.startswith(("/learn/foundation","/learn/self","/learn/try","/learn/demo","/learn/brief","/studio/paid","/studio/free")):
             response.headers["Content-Security-Policy"] = "connect-src 'self'; media-src 'self' blob:; font-src 'self'; img-src 'self' data: blob:"
         response.headers["Cache-Control"] = "no-store"
         return response
@@ -469,6 +473,10 @@ def create_app(path: Path) -> FastAPI:
     api.include_router(song_router(path))
     api.include_router(project_router(path))
     api.include_router(self_router(path))
+    api.include_router(foundation_router)
+    api.include_router(drills_router)
+    api.include_router(journal_router(path))
+    api.include_router(piece_router(path))
     api.include_router(clap_router(path))
     from .memory13 import router as practice_router
     app.state.practice_library = path

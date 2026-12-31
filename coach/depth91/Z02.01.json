@@ -10,6 +10,11 @@
   ],
   "prerequisites": [
     {
+      "id": "Z01.10",
+      "why": "Dùng lại bản giao đã mở kiểm, đặt WAV và Pattern ở hai thời điểm riêng.",
+      "kind": "Nên biết"
+    },
+    {
       "id": "Z01.05",
       "why": "Mở lệnh trong Piano roll.",
       "kind": "Cần thao tác"

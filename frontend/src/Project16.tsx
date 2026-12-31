@@ -288,7 +288,7 @@ function Editor({ kind }: { kind: Kind }) {
         <p role="status">Đang đọc dự án…</p>
       ) : (
         <fieldset disabled={busy && !pending.current}>
-          {kind === "beat" && !coaching && <Beat desk={desk} />}
+          {kind === "beat" && !coaching && <Beat key={JSON.stringify(log?.key)} desk={desk} />}
           {log && (
             <div className="workBar">
               <strong>

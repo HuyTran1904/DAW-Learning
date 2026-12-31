@@ -2,7 +2,7 @@
   "id": "Z01.01",
   "problem": "Bấm Play lần đầu mà chưa biết tiếng sẽ ra đâu. Bạn sẽ chọn đúng đầu nghe, nhận ra tiếng đầu và chủ động dừng được bằng chuột.",
   "input": "Máy Windows có FL Studio và một đầu nghe đang cắm. Đặt mức nhỏ trước khi phát. Tìm nút vuông Stop cạnh tam giác Play trước khi bấm bất cứ nút phát nào.",
-  "alternative": "Loa tích hợp cũng dùng được. Nếu chưa có đầu nghe, tập tìm tên thiết bị và Stop, ghi chưa nghe được rồi giữ nháp.",
+  "alternative": "Chưa có FL Studio? Mở Bốn ô nhịp trên trình duyệt, hạ mức, thử nghe A rồi Dừng. Nếu thiếu đầu nghe, chỉ tập tìm Stop và giữ nháp. Chưa xác nhận đầu ra FL.",
   "minutes": [
     3,
     6,

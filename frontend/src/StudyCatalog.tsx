@@ -105,6 +105,7 @@ export function Index({
       <h1>Bạn muốn làm gì hôm nay?</h1>
       <p><Link to="/learn/try">Thử làm nhạc ngay</Link> · <Link to="/learn/demo">Tạo demo 60–90 giây</Link> · <Link to="/learn/brief">Phối cho ca sĩ · Mô phỏng</Link></p>
       <Link className="action10" to={root + "/Z01.01"}>Tôi chưa từng dùng DAW</Link>
+      <Link to="/learn/foundation">Buổi đầu · Luyện nền tảng</Link>
       <details open={params.get("start")==="demo"}><summary>Chọn điểm bắt đầu khác</summary><div className="starts">
         <Link to={root + "/P02.06"}>Tôi đã biết làm beat</Link>
         <strong>Hoàn thiện demo · Bạn đã có vòng lặp, bố cục hay bản thu?</strong>

@@ -23,6 +23,8 @@
   "predict": "Đổi thứ tự hai nốt rời, độ rộng có đổi theo hướng không?",
   "explain": "Nếu đúng hai cao độ cũ chỉ đảo thứ tự, số bước tuyệt đối giữ nguyên, hướng đảo. Dời một nốt sang quãng tám khác trước khi nghe là một phép khác.",
   "principles": [
+    "Đếm cả tên đầu và cuối để gọi số quãng. Đô–Rê–Mi là ba tên. Đô lên Mi là ba trưởng (4 bán âm), lên Mi♭ là ba thứ (3 bán âm). Từ Rê lên Fa♯ cũng là ba trưởng. Viết Sol♭ sẽ chỉ cùng phím nhưng Rê–Mi–Fa–Sol đã là bốn tên.",
+    "Thử từ Đô lên Fa (bốn đúng, 5 bán âm), rồi lên Sol (năm đúng, 7 bán âm). Khi đi xuống, đếm ngược cả tên lẫn phím. Từ Đô xuống Sol là Đô–Si–La–Sol, một quãng bốn đúng. Dùng cùng tiếng đàn để kiểm lại.",
     "Quãng ở đây là khoảng giữa hai cao độ. Ghi hai đặc điểm độc lập là hướng và độ rộng. Cùng nốt là không bước. Khi đi xuống, số bước vẫn cho độ rộng dương dù hướng mang dấu âm.",
     "Cao độ tương đối là khả năng tìm quan hệ từ một mốc mới. Khi cả hai nốt cùng dời một lượng, độ rộng được giữ. Khoảng thời gian giữa hai lần nhấp không tham gia phép tính này."
   ],

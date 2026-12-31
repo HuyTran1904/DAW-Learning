@@ -73,6 +73,8 @@ NOTES = {
     "self_v1": "Lượt lưu tự học",
     "clap_v1": "Bài clap đã lưu",
     "project_v16": "Phiên bản dự án thực hành",
+    "foundation_log": "Lượt luyện nền tảng",
+    "foundation_piece": "Bài thực hành 16 ô",
 }
 
 
@@ -94,6 +96,16 @@ def _inspect_book(path: Path) -> list[Count]:
         if not tables or db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError("Corrupt notebook")
         counts = {name: 0 for name in NOTES}
+        if "foundation_piece" in tables:
+            from .foundation_piece import inspect_pieces
+            counts["foundation_piece"] = inspect_pieces(db)
+        else:
+            del counts["foundation_piece"]
+        if "foundation_log" in tables:
+            from .foundation_journal import inspect_journal
+            counts["foundation_log"] = inspect_journal(db)
+        else:
+            del counts["foundation_log"]
         for table, column, model in (("songs_v1","data",Song), ("self_v1","payload",StudyLog)):
             if table not in tables:
                 continue
