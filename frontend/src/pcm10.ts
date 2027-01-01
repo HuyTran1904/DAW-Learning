@@ -55,6 +55,10 @@ export function headroom<T extends Float32Array>(pcm: T, ceiling = 0.92) {
 }
 
 export function wave24(channels: Float32Array[], rate: number) {
+  return pcmWave(channels,rate,24)
+}
+export function pcmWave(channels: Float32Array[], rate: number, bits:16|24) {
+  const size=bits/8
   if (![44100, 48000].includes(rate) || ![1, 2].includes(channels.length))
     throw new RangeError("Định dạng WAV");
   const frames = channels[0].length;
@@ -62,7 +66,7 @@ export function wave24(channels: Float32Array[], rate: number) {
     if (c.length !== frames || inspectPcm(c).peak > 1)
       throw new RangeError("Kiểm tra số mẫu và mức đỉnh.");
   }
-  const bytes = frames * channels.length * 3;
+  const bytes = frames * channels.length * size;
   const data = new DataView(new ArrayBuffer(44 + bytes + (bytes % 2)));
   function tag(at: number, name: string) {
     for (let i = 0; i < 4; i++) data.setUint8(at + i, name.charCodeAt(i));
@@ -75,14 +79,19 @@ export function wave24(channels: Float32Array[], rate: number) {
   data.setUint16(20, 1, true);
   data.setUint16(22, channels.length, true);
   data.setUint32(24, rate, true);
-  data.setUint32(28, rate * channels.length * 3, true);
-  data.setUint16(32, channels.length * 3, true);
-  data.setUint16(34, 24, true);
+  data.setUint32(28, rate * channels.length * size, true);
+  data.setUint16(32, channels.length * size, true);
+  data.setUint16(34, bits, true);
   tag(36, "data");
   data.setUint32(40, bytes, true);
   let offset = 44;
   for (let i = 0; i < frames; i++)
     for (const channel of channels) {
+      if(bits===16){
+        data.setInt16(offset, Math.min(32767,Math.round(channel[i]*32768)),true)
+        offset+=2
+        continue
+      }
       const value = Math.min(8388607, Math.round(channel[i] * 8388608));
       data.setUint8(offset++, value);
       data.setUint8(offset++, value >> 8);

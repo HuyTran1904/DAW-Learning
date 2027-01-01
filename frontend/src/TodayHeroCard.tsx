@@ -438,7 +438,8 @@ export function TodayHeroCard({ data }: { data: Library }) {
             <Link className="heroGhostLink" to="/learn/foundation">Buổi đầu FL · Thử sức</Link>
             <Link className="heroGhostLink" to="/learn/foundation/path">Nhạc lý từ đầu · 6 chặng</Link>
             <Link className="heroGhostLink" to="/learn/foundation/practice?skill=ear&seed=4000">Luyện tai nhanh</Link>
-            <Link className="heroGhostLink" to={reviewSkill?"/learn/foundation/practice?skill="+reviewSkill.skill+"&seed="+reviewSkill.seed:"/learn/foundation/practice"}>{reviewSkill?"Đến hạn ôn · "+reviewSkill.last?.lesson:"Luyện và ôn từng kỹ năng"}</Link>
+            <Link className="heroGhostLink" to="/learn/foundation/production">Sản xuất và bàn giao</Link>
+            <Link className="heroGhostLink" to={reviewSkill?"/learn/foundation/practice?skill="+reviewSkill.skill+"&seed="+reviewSkill.seed+"&mode=exam":"/learn/foundation/practice"}>{reviewSkill?"Đến hạn ôn · "+reviewSkill.last?.lesson:"Luyện và ôn từng kỹ năng"}</Link>
             {piece&&!hasSketch&&<Link className="heroGhostLink" to="/learn/foundation/piece">Bản 16 ô</Link>}
             {target !== "/learn/try" && !focus && (
               <Link className="heroGhostLink" to="/learn/try">

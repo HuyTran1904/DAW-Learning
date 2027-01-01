@@ -360,6 +360,24 @@ export type DeepLesson = {
   source: string;
   review: string;
 };
+export type DeepResponse = {
+  context: string;
+  challenge: string;
+  tip: string;
+  prompts: Array<string>;
+  options: Array<Array<string>>;
+  examples: Array<ListeningExample>;
+  feedback: Array<string>;
+  correct: boolean;
+};
+export type DeepTask = {
+  topic: number;
+  variant: number;
+  attempts: Array<number>;
+  guide: boolean;
+  flat?: boolean;
+  keyboard?: Array<number>;
+};
 export type Deliverable = {
   approach_a?: string;
   approach_b?: string;
@@ -561,7 +579,7 @@ export type Journal = {
 export type JournalEvent = {
   request: JournalWrite;
   lesson: string;
-  version: 1 | 2;
+  version: 1 | 2 | 3;
   attempt: number;
   at: number;
   feedback: DrillFeedback;
@@ -741,6 +759,24 @@ export type Overlap = {
   first_share: number;
   second_share: number;
 };
+export type PageKey = {
+  profile: string;
+  project: string;
+  lane: string;
+};
+export type PageRow = {
+  revision: number;
+  saved: string;
+  payload: string;
+};
+export type PageWrite = {
+  profile: string;
+  project: string;
+  lane: string;
+  revision: number;
+  operation: string;
+  payload: string;
+};
 export type Pair = {
   a: string;
   b: string;
@@ -769,6 +805,7 @@ export type PathLesson = {
   project: string;
 };
 export type PieceBar = {
+  interpretation?: string;
   inversion?: number;
   accent?: number;
   kick: number;
@@ -812,6 +849,7 @@ export type PieceTake = {
   data: PieceData;
   evidence: Array<PieceEvidence>;
   milestones: Array<FoundationGoal>;
+  reports: Array<string>;
 };
 export type PieceWrite = {
   profile: string;
@@ -863,6 +901,9 @@ export type PracticeBook13 = {
 };
 export type PracticeClip = {
   version?: 1;
+  source_tonic?: number | null;
+  source_minor?: boolean | null;
+  source_degree?: number;
   layer: "rhythm" | "voicing" | "line";
   notes: Array<Note>;
 };
@@ -1031,6 +1072,10 @@ export type ReviewMetric = {
   extra?: number;
 };
 export type ReviewPlan = {
+  formulas: number;
+  recognized: number;
+  legacy_scale: boolean;
+  retry: boolean;
   viewed: boolean;
   independent: number;
   helped: boolean;
@@ -1232,6 +1277,15 @@ export type StrikeReading = {
   velocity: number;
   duration: number;
   lane: number;
+};
+export type StudioLesson = {
+  title: string;
+  unit: string;
+  listen: string;
+  experiment: string;
+  daw: string;
+  independent: string;
+  repair: string;
 };
 export type StudyAnswer = {
   prompt: string;

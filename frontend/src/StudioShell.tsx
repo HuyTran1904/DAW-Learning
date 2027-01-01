@@ -30,10 +30,10 @@ const RAIL_TABS = [
 ] as const;
 
 const QUICK_TOOLS = [
-  ["/studio/compare", "Đối chiếu A/B & ABX", Activity],
-  ["/practice/clap", "Nhịp & Lưới 16 bước", Grid2x2],
-  ["/practice/triad", "Piano Roll & Hòa âm", Piano],
-  ["/studio/analyze", "Đo phổ & AI MixCoach", ChartNoAxesColumn],
+  ["/studio/compare", "Đối chiếu A/B & ABX", Activity, "A/B"],
+  ["/practice/clap", "Nhịp & Lưới 16 bước", Grid2x2, ""],
+  ["/practice/triad", "Piano Roll & Hòa âm", Piano, ""],
+  ["/studio/analyze", "Đo phổ & AI MixCoach", ChartNoAxesColumn, ""],
 ] as const;
 
 export function StudioShell({
@@ -71,6 +71,7 @@ export function StudioShell({
     pathname !== "/learn/course";
   const localExercise = pathname.startsWith("/learn/foundation") || pathname === "/learn/try";
   const isPractice = pathname === "/practice";
+  const isPracticeClap = pathname === "/practice/clap";
   const [practiceTab, setPracticeTab] = useState<
     "abx" | "drum" | "ear" | "chord" | "bass"
   >("abx");
@@ -92,12 +93,17 @@ export function StudioShell({
   }, []);
   const isSelfCatalog = pathname === "/learn/self";
   const isStudioWorkstation = pathname === "/studio";
+  const isCompare = pathname === "/studio/compare";
+  const isProgress = pathname === "/progress";
   const isLockedStage =
     isLearn ||
     isSelfCatalog ||
     isLessonDetail ||
     isPractice ||
+    isPracticeClap ||
     isStudioWorkstation ||
+    isCompare ||
+    isProgress ||
     pathname === "/studio/analyze" ||
     pathname === "/practice/triad" ||
     pathname === "/practice/bass";
@@ -115,17 +121,21 @@ export function StudioShell({
             ? "BÀI ĐẦU TIÊN"
             : pathname.startsWith("/learn")
               ? "BÀI KỸ NĂNG"
-              : pathname.startsWith("/practice")
-                ? "PHÒNG TẬP"
-                : pathname.startsWith("/studio/analyze")
-                  ? "MIX COACH"
-                  : pathname.startsWith("/studio")
-                    ? "MIX STUDIO"
-                    : pathname.startsWith("/progress")
-                      ? "TIẾN ĐỘ"
-                      : pathname.startsWith("/profile")
-                        ? "HỒ SƠ"
-                        : "STUDIO";
+              : isPracticeClap
+                ? "CĂN NHỊP CLAP"
+                : pathname.startsWith("/practice")
+                  ? "PHÒNG TẬP"
+                  : pathname === "/studio/compare"
+                    ? "A/B COMPARE"
+                    : pathname.startsWith("/studio/analyze")
+                      ? "MIX COACH"
+                      : pathname.startsWith("/studio")
+                        ? "MIX STUDIO"
+                        : pathname.startsWith("/progress")
+                          ? "TIẾN ĐỘ"
+                          : pathname.startsWith("/profile")
+                            ? "HỒ SƠ"
+                            : "STUDIO";
 
   return (
     <>
@@ -150,6 +160,7 @@ export function StudioShell({
             <NavLink
               key={path}
               to={"/" + path}
+              end={path === "studio"}
               data-domain={domain}
               title={tip}
             >
@@ -163,13 +174,32 @@ export function StudioShell({
           <small className="railToolLabel" aria-hidden="true">
             TOOLS
           </small>
-          {QUICK_TOOLS.map(([to, title, Icon]) => (
-            <Link key={to} to={to} title={title} aria-label={title}>
+          {QUICK_TOOLS.map(([to, title, Icon, shortTag]) => (
+            <NavLink
+              key={to}
+              to={to}
+              end
+              className={({ isActive }) =>
+                [
+                  shortTag ? "hasMiniTag" : "",
+                  isActive ? "isToolActive" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ") || undefined
+              }
+              title={title}
+              aria-label={title}
+            >
               <Icon />
+              {shortTag && (
+                <span className="railToolMiniTag" aria-hidden="true">
+                  {shortTag}
+                </span>
+              )}
               <span className="railTooltipText" aria-hidden="true">
                 {title}
               </span>
-            </Link>
+            </NavLink>
           ))}
           {dailyTimeSlot}
         </div>
@@ -260,7 +290,7 @@ export function StudioShell({
                     />
                     <Route
                       path="/studio/compare"
-                      element="Studio · Đối chiếu A/B và ABX"
+                      element="Đối chiếu A/B và ABX"
                     />
                     <Route
                       path="/studio/stems"
@@ -289,6 +319,10 @@ export function StudioShell({
                 {pathname.startsWith("/learn/self") ? (
                   <small className="topProgressPill">
                     350 bài tự học
+                  </small>
+                ) : isCompare ? (
+                  <small className="topProgressPill">
+                    Cân âm lượng tự động
                   </small>
                 ) : (
                   <small className="topProgressPill">
@@ -321,7 +355,7 @@ export function StudioShell({
                 <i className="teleDot" />
                 <strong>{activeBpm.toFixed(1)} BPM</strong>
                 <span className="teleSep">·</span>
-                <span>C Maj</span>
+                <span>{isPracticeClap ? "4/4" : "C Maj"}</span>
                 <span className="teleSep">·</span>
                 <span>{domainHint}</span>
               </span>
@@ -425,6 +459,26 @@ export function StudioShell({
                   <kbd>Ctrl+K</kbd> Tìm nhanh
                 </span>
               </>
+            ) : isPracticeClap ? (
+              <>
+                <span className="shortcutItem">
+                  <kbd>Space</kbd> Phát bản của tôi
+                </span>
+                <span className="shortcutItem">
+                  <kbd>M</kbd> Nghe mẫu
+                </span>
+                <span className="shortcutItem">
+                  <kbd>←</kbd>
+                  <kbd>→</kbd> Dịch Clap 2
+                </span>
+                <span className="shortcutItem">
+                  <kbd>E</kbd> Tự kiểm bằng tai
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Ctrl+Z</kbd>
+                  <span className="shortcutPseudo" data-label="Hoàn tác" />
+                </span>
+              </>
             ) : isPractice ? (
               practiceTab === "drum" ? (
                 <>
@@ -511,6 +565,22 @@ export function StudioShell({
                   </span>
                 </>
               )
+            ) : isProgress ? (
+              <>
+                <span className="shortcutItem">
+                  <kbd>1</kbd>
+                  <kbd>2</kbd> Chuyển Nhật ký
+                </span>
+                <span className="shortcutItem">
+                  <kbd>G</kbd> Ghi +15 phút
+                </span>
+                <span className="shortcutItem">
+                  <kbd>C</kbd> Mở lịch tháng
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Ctrl+K</kbd> Tìm nhanh
+                </span>
+              </>
             ) : isStudioWorkstation ? (
               <>
                 <span className="shortcutItem">
@@ -531,19 +601,47 @@ export function StudioShell({
                   <kbd>Click phải</kbd> Xóa clip nhanh
                 </span>
               </>
+            ) : isCompare ? (
+              <>
+                <span className="shortcutItem">
+                  <kbd>Space</kbd> Phát/Dừng
+                </span>
+                <span className="shortcutItem">
+                  <kbd>1</kbd>
+                  <kbd>2</kbd>
+                  <kbd>3</kbd> Nghe A / B / X
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Tab</kbd> Đổi nhanh A ↔ B
+                </span>
+                <span className="shortcutItem">
+                  <kbd>L</kbd> Cân âm lượng
+                </span>
+                <span className="shortcutItem">
+                  <kbd>H</kbd> Lịch sử &amp; CSV
+                </span>
+              </>
             ) : pathname === "/studio/analyze" ? (
               <>
                 <span className="shortcutItem">
-                  <kbd>Enter</kbd> Gửi câu hỏi Coach
+                  <kbd>Space</kbd> Phát/Dừng
                 </span>
                 <span className="shortcutItem">
-                  <kbd>Shift+Enter</kbd> Xuống dòng
+                  <kbd>A</kbd>
+                  <kbd>B</kbd> Bản của tôi / Tham chiếu
+                </span>
+                <span className="shortcutItem">
+                  <kbd>M</kbd> Mono Check
+                </span>
+                <span className="shortcutItem">
+                  <kbd>1</kbd>
+                  <kbd>2</kbd> Coach / Lịch sử
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Enter</kbd> Gửi Coach
                 </span>
                 <span className="shortcutItem">
                   <kbd>Ctrl+K</kbd> Tìm nhanh
-                </span>
-                <span className="shortcutItem">
-                  <kbd>Esc</kbd> Đóng bảng
                 </span>
               </>
             ) : pathname === "/practice/triad" || pathname === "/practice/bass" ? (
@@ -555,7 +653,8 @@ export function StudioShell({
                   <kbd>Del</kbd> Xóa nốt
                 </span>
                 <span className="shortcutItem">
-                  <kbd>Ctrl+Z</kbd> Hoàn tác
+                  <kbd>Ctrl+Z</kbd>
+                  <span className="shortcutPseudo" data-label="Hoàn tác" />
                 </span>
                 <span className="shortcutItem">
                   <kbd>Ctrl+D</kbd> Nhân bản nốt
@@ -587,11 +686,18 @@ export function StudioShell({
 
 export function RailDailyTime({
   minutes,
+  goal = 30,
   title,
 }: {
   minutes: number;
+  goal?: number;
   title: string;
 }) {
+  const pct = Math.max(0, Math.min(1, minutes / Math.max(15, goal)));
+  const r = 17.5;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - pct);
+
   return (
     <Link
       className="timeToday"
@@ -599,7 +705,36 @@ export function RailDailyTime({
       title={title}
       aria-label={`Hôm nay ${minutes} phút · Mở lịch học`}
     >
-      <span className="railTimeCircle">{minutes}P</span>
+      <span className="railTimeCircle" style={{ position: "relative" }}>
+        <svg
+          viewBox="0 0 38 38"
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: -1.5,
+            width: 38,
+            height: 38,
+            pointerEvents: "none",
+          }}
+        >
+          <circle
+            cx="19"
+            cy="19"
+            r={r}
+            fill="none"
+            stroke="#E5C17A"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeDasharray={circ}
+            strokeDashoffset={offset}
+            transform="rotate(-90 19 19)"
+            style={{
+              transition: "stroke-dashoffset 260ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          />
+        </svg>
+        {minutes}P
+      </span>
       <small>Hôm nay</small>
     </Link>
   );

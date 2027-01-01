@@ -594,6 +594,13 @@ function PracticeRound({
       </section>
       <aside>
         <h2>Thử lại có chủ đích</h2>
+        {k==="scale" && plan && <details open>
+          <summary>Âm giai · tự dựng đúng {plan.independent} đề phím</summary>
+          <p>Công thức nhớ đúng {plan.formulas}/2 · nhận biết bằng tai {plan.recognized} đề.</p>
+          {plan.legacy_scale && <p>Sổ cũ giữ mốc ôn. Phần dựng phím cần xác nhận riêng.</p>}
+          <button onClick={()=>go(k,plan.seed>=2000 && plan.seed<3000?plan.seed:2000)}>Dựng bằng phím</button>
+          <Link to="/learn/foundation/piece">Dùng trong câu nhạc · xem Mốc dự án</Link>
+        </details>}
         {result && (
           <p role="status" data-passed={result.code === "ok"}>
             {result.detail}
@@ -789,12 +796,12 @@ function PracticeRound({
             {plan.due > 0 && (
               <>
                 <small>
-                  Ôn {plan.round === 1 ? "sau 48 giờ" : "sau 7 ngày"} ·{" "}
+                  Ôn {plan.retry ? "củng cố sau 24 giờ" : plan.round === 1 ? "sau 48 giờ" : "sau 7 ngày"} ·{" "}
                   {new Date(plan.due * 1000).toLocaleString("vi-VN")}
                 </small>
                 {plan.ready && (
                   <div className="fd-row">
-                    <button onClick={() => go(k, plan.seed)}>Ôn đề khác</button>
+                    <button onClick={() => go(k, plan.seed,"exam")}>Ôn đề khác</button>
                     <button
                       disabled={busy}
                       onClick={() => submit("pending", "postpone")}

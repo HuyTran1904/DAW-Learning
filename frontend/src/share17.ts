@@ -86,6 +86,9 @@ const table = Uint32Array.from({ length: 256 }, (_, n) => {
   return n >>> 0;
 });
 export function bundle(html: string, before: ArrayBuffer, after: ArrayBuffer) {
+  return packFiles([["index.html",new TextEncoder().encode(html).buffer],["before.wav",before],["after.wav",after]])
+}
+export function packFiles(files:[string,ArrayBuffer][]) {
   const encoder = new TextEncoder();
   const local: BlobPart[] = [],
     central: Uint8Array<ArrayBuffer>[] = [];
@@ -115,13 +118,14 @@ export function bundle(html: string, before: ArrayBuffer, after: ArrayBuffer) {
     central.push(entry);
     offset += head.length + data.byteLength;
   }
-  add("index.html", encoder.encode(html));
-  add("before.wav", new Uint8Array(before));
-  add("after.wav", new Uint8Array(after));
+  for(const [name,data] of files){
+    if(!/^[a-z0-9_-]+\.(?:html|wav|json)$/i.test(name))throw Error("Tên tệp không hợp lệ.")
+    add(name,new Uint8Array(data))
+  }
   const end = new DataView(new ArrayBuffer(22));
   end.setUint32(0, 0x06054b50, true);
-  end.setUint16(8, 3, true);
-  end.setUint16(10, 3, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
   end.setUint32(
     12,
     central.reduce((n, b) => n + b.length, 0),

@@ -52,8 +52,9 @@ def test_wrong_retry_help_and_delay(tmp_path:Path)->None:
     assert journal(path,delay,t)[1].due==t+86400
     bad=write(5)
     bad.answer.values[0]=0
-    assert not journal(path,bad,t+86401)[1].due
-    assert not journal(path,write(5),t+86402)[1].due
+    # A free attempt after postponement cannot cancel the review.
+    assert journal(path,bad,t+86401)[1].due==t+86400
+    assert journal(path,write(5),t+86402)[1].due==t+86400
 
 
 def test_archive(tmp_path:Path)->None:
@@ -153,4 +154,3 @@ def test_chord_review_needs_new_key_and_self_report(tmp_path:Path)->None:
     pending=chord(4,week)
     assert pending.round==2 and pending.last.feedback.code=="application"
     assert chord(4,week+1,9).round==3
-

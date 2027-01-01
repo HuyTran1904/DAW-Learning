@@ -75,6 +75,7 @@ NOTES = {
     "project_v16": "Phiên bản dự án thực hành",
     "foundation_log": "Lượt luyện nền tảng",
     "foundation_piece": "Bài thực hành 16 ô",
+    "production_work": "Quyết định và bản sản xuất",
 }
 
 
@@ -96,6 +97,11 @@ def _inspect_book(path: Path) -> list[Count]:
         if not tables or db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError("Corrupt notebook")
         counts = {name: 0 for name in NOTES}
+        if "production_work" in tables:
+            from .production import inspect_work
+            counts["production_work"] = inspect_work(db)
+        else:
+            del counts["production_work"]
         if "foundation_piece" in tables:
             from .foundation_piece import inspect_pieces
             counts["foundation_piece"] = inspect_pieces(db)

@@ -229,6 +229,46 @@ aside.studioRail .practiceExtras > a:not(.timeToday) svg {
   height: 15px !important;
 }
 
+aside.studioRail .practiceExtras > a.hasMiniTag:not(.timeToday) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  width: 44px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+}
+
+aside.studioRail .practiceExtras > a .railToolMiniTag {
+  font-family: var(--font-mono) !important;
+  font-size: 8.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.02em !important;
+}
+
+aside.studioRail .practiceExtras > a.isToolActive:not(.timeToday) {
+  background: var(--accent-primary-soft) !important;
+  color: var(--accent-primary) !important;
+  border-color: var(--accent-primary-border) !important;
+}
+
+aside.studioRail .practiceExtras > a.isToolActive:not(.timeToday)::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -16px !important;
+  top: 8px !important;
+  bottom: 8px !important;
+  width: 2.5px !important;
+  border-radius: 0 3px 3px 0 !important;
+  background: var(--accent-primary) !important;
+}
+
+aside.studioRail .practiceExtras > a.hasMiniTag.isToolActive:not(.timeToday)::before {
+  left: -12px !important;
+}
+
 aside.studioRail .practiceExtras > a:not(.timeToday) .railTooltipText {
   position: absolute !important;
   left: 48px !important;
@@ -699,6 +739,10 @@ main.studioMain > div.studioShortcutStrip {
   align-items: center !important;
   gap: 5px !important;
   white-space: nowrap !important;
+}
+
+.studioShortcutStrip .shortcutPseudo::after {
+  content: attr(data-label);
 }
 
 .studioShortcutStrip kbd {

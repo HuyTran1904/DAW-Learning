@@ -10,7 +10,10 @@ async function identify(page:Page,name="Ca khúc"){
 for(const vocal of [true,false])test("PC simulated first song and revision "+(vocal?"vocal":"instrumental")+" @pc",async({page,server},info)=>{
   test.setTimeout(90000);
   await page.goto(server.url+"/learn");
-  await page.getByRole("link",{name:/Làm bài nhạc đầu tiên/}).click();
+  await page.getByRole("button",{name:"Bổ trợ",exact:true}).press("Enter");
+  const song=page.getByRole("menuitem",{name:"Làm bài nhạc đầu tiên",exact:true});
+  await expect(song).toHaveAttribute("href","/learn/song");
+  await song.press("Enter");
   await identify(page);
   page.setDefaultTimeout(5000);
   const ui=page.locator(".songDesk");

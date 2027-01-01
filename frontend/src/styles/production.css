@@ -1,0 +1,109 @@
+.fd .prod {
+  padding: 12px;
+  min-width: 0;
+}
+.fd .prod-tabs {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.fd .prod-deck {
+  background: var(--bg-elevated);
+  padding: 8px;
+  border-radius: 6px;
+}
+.fd .prod-map {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.fd .prod .fd-row label {
+  flex: 1 1 112px;
+  min-width: 0;
+  margin: 4px 0;
+}
+.fd .prod .fd-row .fd-wave-file {
+  flex: 0 1 auto;
+}
+.fd .prod-dock details {
+  margin: 6px 0;
+}
+.fd .prod-dock > p {
+  margin: 8px 0;
+}
+.fd .prod .fd-row select {
+  max-width: 100%;
+}
+.fd .prod output {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.fd .prod input[type="number"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.fd .prod fieldset {
+  margin: 6px 0;
+}
+.fd .prod a {
+  display: inline-block;
+  padding: 5px 0;
+}
+.fd .prod .fd-row + details {
+  margin-top: 6px;
+}
+
+.fd .prod .prod-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+.fd .prod .prod-box input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--text-primary);
+}
+.fd .prod .prod-tabs {
+  gap: 4px;
+}
+.fd .prod .prod-tabs button {
+  padding-inline: 8px;
+}
+.fd .prod details {
+  margin: 10px 0;
+}
+.fd .prod-dock select,
+.fd .prod-dock input {
+  width: 100%;
+  max-width: 100%;
+}
+
+.fd .prod .fd-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  align-items: end;
+}
+.fd .prod .fd-answers label {
+  width: 100%;
+  min-width: 0;
+  margin: 4px 0;
+}
+.fd .prod .fd-answers input,
+.fd .prod .fd-answers select {
+  min-width: 0;
+  width: 100%;
+}
+.fd .prod .fd-answers .fd-row label {
+  flex: 1 1 60px;
+}
+.fd .prod p,
+.fd .prod-dock h2 {
+  overflow-wrap: anywhere;
+}
+.fd .prod :focus-visible,
+.fd .prod-dock :focus-visible {
+  outline: 2px solid rgba(229, 193, 122, 0.65);
+  outline-offset: 2px;
+}

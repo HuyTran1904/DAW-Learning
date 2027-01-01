@@ -190,7 +190,7 @@ export function ProjectSteps({
               </Link>{" "}
               · {r.viewed ? "đã xem" : "chưa ghi nhận xem"} ·{" "}
               {r.helped ? "có hỗ trợ" : "chưa ghi hỗ trợ"} · tự làm đúng{" "}
-              {r.independent} đề {r.confirmation ? "· cần xác nhận lại" : ""} ·{" "}
+              {r.independent} đề {r.skill==="scale" && <span>phím · {r.formulas} công thức · {r.recognized} đề nghe · {take?.milestones[1]?.observed?"đã đổi nốt kết trong giọng":"chưa kiểm câu nhạc"}</span>} {r.confirmation ? "· cần xác nhận lại" : ""} ·{" "}
               {take?.milestones[application]?.observed
                 ? "có sản phẩm liên quan"
                 : "chưa kiểm vận dụng"}{" "}

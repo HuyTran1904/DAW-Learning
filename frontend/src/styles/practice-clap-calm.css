@@ -1,0 +1,1317 @@
+/* ==========================================================================
+   PRACTICE CLAP — SILKY CALM STUDIO (/practice/clap)
+   Locked 100vh 2-column Split Workspace (1fr Sequencer + 360px Result & FL Guide).
+   4-beat grouped 16-step pads, brushed platinum Kick, Champagne/Emerald Clap,
+   60fps Playhead pulse, zero outer scrollbars.
+   ========================================================================== */
+
+main.studioMain.lockedStage > .studioScrollViewport:has(> .calmClapWorkstation) {
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  background:
+    radial-gradient(640px 260px at 18% 0%, rgba(229, 193, 122, 0.042), transparent 72%),
+    radial-gradient(580px 260px at 84% 0%, rgba(52, 211, 153, 0.036), transparent 72%),
+    #090b10 !important;
+}
+
+.calmClapWorkstation {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: #eef1f6;
+}
+
+.calmClapWorkstation section,
+.calmClapWorkstation header,
+.calmClapWorkstation nav,
+.calmClapWorkstation aside {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Silky Layered Surfaces */
+.calmClapWorkstation .calm-card {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 30, 42, 0.52) 0%,
+    rgba(15, 19, 27, 0.94) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.055) !important;
+  border-radius: 15px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 10px 30px -16px rgba(0, 0, 0, 0.72) !important;
+}
+
+.calmClapWorkstation .calm-subpanel {
+  background: rgba(9, 11, 16, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.045) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+.calmClapWorkstation .silky-card-pass {
+  background:
+    radial-gradient(280px 140px at 14% 0%, rgba(52, 211, 153, 0.11), transparent 72%),
+    linear-gradient(180deg, rgba(22, 32, 36, 0.58) 0%, rgba(14, 19, 26, 0.95) 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.22) !important;
+  border-radius: 15px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(52, 211, 153, 0.18),
+    0 10px 30px -16px rgba(0, 0, 0, 0.72) !important;
+  transition:
+    background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calmClapWorkstation .silky-card-warn {
+  background:
+    radial-gradient(280px 140px at 14% 0%, rgba(229, 193, 122, 0.1), transparent 72%),
+    linear-gradient(180deg, rgba(28, 29, 38, 0.58) 0%, rgba(15, 19, 27, 0.95) 100%) !important;
+  border: 1px solid rgba(229, 193, 122, 0.2) !important;
+  border-radius: 15px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(229, 193, 122, 0.16),
+    0 10px 30px -16px rgba(0, 0, 0, 0.72) !important;
+  transition:
+    background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. Lesson Header Bar (54px frosted single row)
+   -------------------------------------------------------------------------- */
+.clpHeaderBar {
+  flex: 0 0 54px;
+  height: 54px;
+  padding: 0 24px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgba(9, 11, 16, 0.65) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055) !important;
+}
+
+.clpHeaderLeft,
+.clpHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.clpBackPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd3e0;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clpBackPill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.clpBackPill:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #eef1f6;
+}
+
+.clpHeaderTitle {
+  margin: 0 !important;
+  font-size: 15.5px !important;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #eef1f6;
+  white-space: nowrap;
+}
+
+.clpStepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(15, 19, 27, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.clpStepPill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #6e7787;
+  white-space: nowrap;
+  transition:
+    background 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clpStepPill.isDone {
+  color: #9ca6b8;
+}
+
+.clpStepPill.isActive {
+  background: rgba(229, 193, 122, 0.14);
+  border: 1px solid rgba(229, 193, 122, 0.32);
+  color: #eed194;
+}
+
+/* Shared Silky Toggle Switch (Ear Check + Count Beats) */
+.clpEarToggleWrap,
+.clpCountToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmClapWorkstation .clpSwitch {
+  appearance: none;
+  position: relative;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: 34px !important;
+  height: 19px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  cursor: pointer;
+  transition:
+    background 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calmClapWorkstation .clpSwitch.isOn {
+  background: rgba(229, 193, 122, 0.32) !important;
+  border-color: rgba(229, 193, 122, 0.62) !important;
+}
+
+.clpSwitchThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #9ca6b8;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clpSwitch.isOn .clpSwitchThumb {
+  transform: translateX(15px);
+  background: #eed194;
+}
+
+.clpEarToggleLbl,
+.clpCountLbl {
+  font-size: 12px;
+  font-weight: 500;
+  color: #cbd3e0;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.clpBpmChip {
+  display: inline-flex;
+  align-items: center;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(15, 19, 27, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  color: #9ca6b8;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   2. Locked 100vh 2-Column Split Workspace (1fr + 360px)
+   -------------------------------------------------------------------------- */
+.clpMainGrid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  padding: 16px 24px;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   3. Left Column — Audio Reference + 16-Step Grouped Sequencer
+   -------------------------------------------------------------------------- */
+.clpStageCard {
+  height: 100%;
+  min-height: 0;
+  padding: 16px 18px 14px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.clpStageTopRow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.clpPromptLine {
+  margin: 0 !important;
+  max-width: none !important;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #9ca6b8;
+}
+
+.clpPromptLine strong {
+  color: #eef1f6;
+}
+
+.clpAccentText {
+  color: #e5c17a;
+  font-weight: 600;
+}
+
+.clpBeatCounter {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(9, 11, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  color: #8f98a8;
+  font-size: 11.5px;
+  white-space: nowrap;
+  transition:
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clpBeatCounter.isLive {
+  border-color: rgba(229, 193, 122, 0.38);
+  color: #eed194;
+}
+
+/* Unified Audio Reference Bar */
+.clpTransportRow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  flex-wrap: wrap;
+}
+
+.clpTransportBtns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calmClapWorkstation .clpAudioBtn,
+.calmClapWorkstation .clpAudioBtn[aria-pressed="true"] {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 0 !important;
+  height: 34px !important;
+  padding: 0 12px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  box-shadow: none !important;
+  color: #dbe1ec !important;
+  font-size: 12.5px !important;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calmClapWorkstation .clpAudioBtn svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+.calmClapWorkstation .clpAudioBtn kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #8f98a8;
+  font-size: 10px;
+}
+
+.calmClapWorkstation .clpAudioBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #eef1f6 !important;
+}
+
+.calmClapWorkstation .clpAudioBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.calmClapWorkstation .clpAudioBtn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.calmClapWorkstation .clpAudioBtn.isPlaying,
+.calmClapWorkstation .clpAudioBtn[aria-pressed="true"].isPlaying {
+  background: rgba(229, 193, 122, 0.12) !important;
+  border-color: rgba(229, 193, 122, 0.42) !important;
+  color: #eed194 !important;
+}
+
+.clpMiniEq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.clpMiniEq i {
+  width: 2.2px;
+  border-radius: 999px;
+  background: #e5c17a;
+  animation: clpEqWave 640ms ease-in-out infinite alternate;
+}
+
+.clpMiniEq i:nth-child(1) {
+  height: 5px;
+  animation-delay: 0ms;
+}
+.clpMiniEq i:nth-child(2) {
+  height: 12px;
+  animation-delay: 140ms;
+}
+.clpMiniEq i:nth-child(3) {
+  height: 7px;
+  animation-delay: 260ms;
+}
+
+@keyframes clpEqWave {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* 16-Step Grouped Sequencer Box */
+.clpSequencerBox {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 16px 18px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.clpSeqMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.clpSeqTitleGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.clpSeqEyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #9ca6b8;
+  white-space: nowrap;
+}
+
+.clpSeqHint {
+  font-size: 11.5px;
+  color: #636c7c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clpStepMs {
+  font-size: 11px;
+  color: #6e7787;
+  white-space: nowrap;
+}
+
+.clpGridShell {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.clpTrackCol {
+  display: grid;
+  grid-template-rows: 52px 1fr 1fr;
+  gap: 12px;
+  height: 100%;
+  max-height: 266px;
+}
+
+.clpTrackSpacer {
+  height: 52px;
+}
+
+.clpTrackTag {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.clpTrackTag strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd3e0;
+}
+
+.clpTrackTag.isClap strong {
+  color: #e5c17a;
+}
+
+.clpTrackTag small {
+  font-size: 10.5px;
+  color: #636c7c;
+}
+
+/* 4 Beat Clusters (grid-cols-4 gap-2.5) */
+.clpBeatClusters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  height: 100%;
+  max-height: 266px;
+}
+
+.clpBeatCluster {
+  display: grid;
+  grid-template-rows: 26px 16px 1fr 1fr;
+  gap: 8px;
+  padding: 0;
+  min-width: 0;
+}
+
+.clpClusterHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 11px;
+  font-weight: 500;
+  color: #8f98a8;
+  transition:
+    background 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clpBeatCluster.isBeatClap1 .clpClusterHead {
+  background: rgba(229, 193, 122, 0.07);
+  border-color: rgba(229, 193, 122, 0.2);
+  color: #e5c17a;
+}
+
+.clpBeatCluster.isBeatLocked .clpClusterHead {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #34d399;
+}
+
+.clpClusterName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clpClusterRange {
+  font-size: 10px;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.clpStepNums {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.clpStepNum {
+  text-align: center;
+  font-size: 10.5px;
+  color: #636c7c;
+  transition: color 90ms;
+}
+
+.clpStepNum.isPlayhead {
+  color: #eed194;
+  font-weight: 600;
+}
+
+.clpPadRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  min-height: 0;
+}
+
+/* Tactile Silicone Hardware Pads */
+.calmClapWorkstation .clpPad,
+.calmClapWorkstation .clpPad[aria-pressed="true"] {
+  appearance: none;
+  position: relative;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 64px !important;
+  max-height: 88px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.055) !important;
+  background: rgba(20, 25, 35, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  transition:
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clpBeatCluster.isEvenBeat .clpPad {
+  background: rgba(26, 32, 44, 0.56) !important;
+}
+
+.calmClapWorkstation .clpPad:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(34, 42, 58, 0.68) !important;
+}
+
+.calmClapWorkstation .clpPad:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.clpPadDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clpPadLed {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 7px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: transparent;
+  transition: background 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft Brushed Platinum Kick (ZERO harsh pure white) */
+.calmClapWorkstation .clpPad.isKickOn {
+  background: linear-gradient(
+    180deg,
+    rgba(203, 213, 225, 0.24) 0%,
+    rgba(148, 163, 184, 0.14) 100%
+  ) !important;
+  border-color: rgba(203, 213, 225, 0.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+.clpPad.isKickOn .clpPadDot {
+  width: 6px;
+  height: 6px;
+  background: #e2e8f0;
+}
+
+.clpPad.isKickOn .clpPadLed {
+  background: rgba(226, 232, 240, 0.65);
+}
+
+/* Warm Champagne Clap (Clap 1 & editable Clap 2) */
+.calmClapWorkstation .clpPad.isClap1On,
+.calmClapWorkstation .clpPad.isClap2On {
+  background: linear-gradient(
+    180deg,
+    rgba(229, 193, 122, 0.2) 0%,
+    rgba(229, 193, 122, 0.08) 100%
+  ) !important;
+  border-color: rgba(229, 193, 122, 0.52) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 220, 168, 0.28),
+    0 6px 16px -10px rgba(229, 193, 122, 0.45) !important;
+}
+
+.clpPad.isClap1On .clpPadDot,
+.clpPad.isClap2On .clpPadDot {
+  width: 6px;
+  height: 6px;
+  background: #eed194;
+}
+
+.clpPad.isClap1On .clpPadLed,
+.clpPad.isClap2On .clpPadLed {
+  background: #e5c17a;
+}
+
+/* Emerald Locked Beat-4 Clap (Step 13 when !earCheck) */
+.calmClapWorkstation .clpPad.isClapLocked {
+  background: linear-gradient(
+    180deg,
+    rgba(52, 211, 153, 0.24) 0%,
+    rgba(52, 211, 153, 0.1) 100%
+  ) !important;
+  border-color: rgba(52, 211, 153, 0.58) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(110, 231, 183, 0.28),
+    0 6px 18px -10px rgba(52, 211, 153, 0.48) !important;
+}
+
+.clpPad.isClapLocked .clpPadDot {
+  width: 6px;
+  height: 6px;
+  background: #34d399;
+}
+
+.clpPad.isClapLocked .clpPadLed {
+  background: #34d399;
+}
+
+/* Dashed Target Guide on Step 13 when off-beat & !earCheck */
+.calmClapWorkstation .clpPad.isTargetGuide {
+  border: 1.5px dashed rgba(52, 211, 153, 0.48) !important;
+  background: rgba(52, 211, 153, 0.04) !important;
+}
+
+/* 60fps Live Playhead Highlight & Active Hit Pulse (90ms) */
+.calmClapWorkstation .clpPad.isPlayingStep {
+  border-color: rgba(229, 193, 122, 0.72) !important;
+  box-shadow: inset 0 0 14px rgba(229, 193, 122, 0.18) !important;
+}
+
+.calmClapWorkstation .clpPad.isHitPulse {
+  transform: scale(1.04);
+  transition-duration: 90ms;
+}
+
+/* Status Strip (220ms smooth color transitions) */
+.clpStatusStrip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(9, 11, 16, 0.6);
+  transition:
+    background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clpStatusStrip.isLocked {
+  background: rgba(52, 211, 153, 0.075);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.clpStatusStrip.isWarn {
+  background: rgba(229, 193, 122, 0.075);
+  border-color: rgba(229, 193, 122, 0.28);
+}
+
+.clpStatusLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.clpStatusBadge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd3e0;
+}
+
+.clpStatusStrip.isLocked .clpStatusBadge {
+  background: rgba(52, 211, 153, 0.16);
+  color: #34d399;
+}
+
+.clpStatusStrip.isWarn .clpStatusBadge {
+  background: rgba(229, 193, 122, 0.16);
+  color: #eed194;
+}
+
+.clpStatusHeadline {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #eef1f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clpStatusRight {
+  font-size: 11.5px;
+  color: #8f98a8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clpSyncBar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.clpSyncMsg {
+  font-size: 11px;
+  color: #34d399;
+}
+
+.calmClapWorkstation .clpMiniActionBtn {
+  appearance: none;
+  min-height: 0 !important;
+  height: 24px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(229, 193, 122, 0.35) !important;
+  background: rgba(229, 193, 122, 0.1) !important;
+  color: #eed194 !important;
+  font-size: 11px !important;
+  cursor: pointer;
+}
+
+/* Footer Controls Row */
+.clpFooterRow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.clpFooterLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.clpStepNavGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(9, 11, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.calmClapWorkstation .clpNudgeBtn {
+  appearance: none;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  color: #cbd3e0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calmClapWorkstation .clpNudgeBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.calmClapWorkstation .clpNudgeBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #eef1f6 !important;
+}
+
+.calmClapWorkstation .clpNudgeBtn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.calmClapWorkstation .clpNudgeBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.clpPosReadout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 8px;
+  line-height: 1.2;
+}
+
+.clpPosReadout small {
+  font-size: 9.5px;
+  color: #6e7787;
+}
+
+.clpPosReadout strong {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #eef1f6;
+  white-space: nowrap;
+}
+
+.calmClapWorkstation .clpQuietBtn,
+.calmClapWorkstation .clpSubmitBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 0 !important;
+  height: 34px !important;
+  padding: 0 13px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  color: #dbe1ec !important;
+  font-size: 12.5px !important;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calmClapWorkstation .clpSubmitBtn {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.065) !important;
+  color: #eef1f6 !important;
+  font-weight: 600;
+  padding: 0 16px !important;
+}
+
+.calmClapWorkstation .clpQuietBtn:hover:not(:disabled),
+.calmClapWorkstation .clpSubmitBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.calmClapWorkstation .clpQuietBtn:active:not(:disabled),
+.calmClapWorkstation .clpSubmitBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.calmClapWorkstation .clpQuietBtn:disabled,
+.calmClapWorkstation .clpSubmitBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   4. Right Column (360px) — Result Dock + FL Studio Guide
+   -------------------------------------------------------------------------- */
+.clpRightDock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.clpResultCard {
+  flex: 0 0 auto;
+  padding: 16px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.clpResultHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.clpResultTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.clpResultTitleWrap h2 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 600;
+  color: #eef1f6;
+  line-height: 1.3;
+}
+
+.clpPassIcon {
+  width: 18px;
+  height: 18px;
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.clpWarnIcon {
+  width: 18px;
+  height: 18px;
+  color: #e5c17a;
+  flex-shrink: 0;
+}
+
+.clpResultPill {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  color: #34d399;
+}
+
+.clpResultPill.isWarn {
+  background: rgba(229, 193, 122, 0.14);
+  border-color: rgba(229, 193, 122, 0.3);
+  color: #eed194;
+}
+
+.clpResultMsg {
+  margin: 0 !important;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #cbd3e0;
+}
+
+.clpMetricPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.clpMetricTile {
+  padding: 9px 11px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clpMetricLbl {
+  font-size: 10.5px;
+  color: #6e7787;
+}
+
+.clpMetricVal {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #eef1f6;
+}
+
+.clpMetricVal.isPass {
+  color: #34d399;
+}
+
+.clpMetricVal.isWarn {
+  color: #eed194;
+}
+
+.clpResultFootNote {
+  margin: 0 !important;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #8f98a8;
+}
+
+/* Primary Gradient Champagne CTA (Học bài tiếp theo →) */
+.calmClapWorkstation .clpNextLessonBtn {
+  appearance: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(244, 220, 168, 0.45) !important;
+  background: linear-gradient(180deg, #eed194 0%, #dbb265 100%) !important;
+  color: #14110a !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 8px 18px -10px rgba(229, 193, 122, 0.52);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calmClapWorkstation .clpNextLessonBtn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calmClapWorkstation .clpNextLessonBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.calmClapWorkstation .clpNextLessonBtn:hover svg {
+  transform: translateX(3px);
+}
+
+.calmClapWorkstation .clpNextLessonBtn:active {
+  transform: scale(0.98);
+  transition-duration: 45ms;
+}
+
+/* Bottom Right Card — FL Studio 3-Step Guide */
+.clpGuideCard {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 15px 16px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.clpGuideHead {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.clpGuideHead h3 {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 600;
+  color: #eef1f6;
+}
+
+.clpGuideTag {
+  font-size: 11px;
+  color: #e5c17a;
+}
+
+.clpGuideList {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clpGuideStep {
+  padding: 10px 11px !important;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.clpGuideNum {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(229, 193, 122, 0.12);
+  border: 1px solid rgba(229, 193, 122, 0.28);
+  color: #eed194;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.clpGuideCopy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.clpGuideCopy strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #eef1f6;
+  line-height: 1.3;
+}
+
+.clpGuideCopy p {
+  margin: 0 !important;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #8f98a8;
+}
+
+/* Focus & Reduced Motion */
+.calmClapWorkstation button:focus-visible,
+.calmClapWorkstation a:focus-visible {
+  outline: 2px solid rgba(229, 193, 122, 0.65);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clpPad,
+  .clpSwitchThumb,
+  .clpMiniEq i,
+  .clpStatusStrip,
+  .silky-card-pass,
+  .silky-card-warn,
+  .clpNextLessonBtn,
+  .clpNextLessonBtn svg {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Responsive Fallback for Smaller Screens */
+@media (max-width: 1120px) {
+  main.studioMain.lockedStage > .studioScrollViewport:has(> .calmClapWorkstation) {
+    overflow-y: auto !important;
+  }
+  .calmClapWorkstation {
+    height: auto;
+    overflow: visible;
+  }
+  .clpHeaderBar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 14px !important;
+  }
+  .clpMainGrid {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    padding: 12px 14px 32px;
+  }
+  .clpStageCard,
+  .clpRightDock,
+  .clpGuideCard {
+    height: auto;
+    overflow: visible;
+  }
+  .clpBeatClusters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+  }
+  .clpTrackCol {
+    display: none;
+  }
+  .clpGridShell {
+    grid-template-columns: 1fr;
+  }
+}

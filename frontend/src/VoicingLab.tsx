@@ -9,9 +9,11 @@ import { usePlayer } from "./audio";
 export function SendClip({
   book,
   layer,
+  origin,
   notes,
 }: {
   book: Notebook;
+  origin?: Partial<PracticeClip>;
   layer: PracticeClip["layer"];
   notes: Note[];
 }) {
@@ -23,7 +25,7 @@ export function SendClip({
       to="/learn/foundation/piece"
       state={{
         foundationBook: book,
-        transfer: { book, clip: { notes, layer, version: 1 } },
+        transfer: { book, clip: { ...origin, notes, layer, version: 1 } },
       }}
     >
       Chọn ô nhận trong bản 16 ô
@@ -231,7 +233,7 @@ export function VoicingLab({ book, open }: BookSession) {
           A W S E D F T G Y H U J K · Đô 60 đến 72. Tên trên phím cố định, có
           thể có tên đồng âm.
         </small>
-        <SendClip book={book} layer="voicing" notes={keys(notes, true).notes} />
+        <SendClip book={book} layer="voicing" origin={{source_tonic:v.tonic,source_minor:v.mode!==0,source_degree:v.degree}} notes={keys(notes, true).notes} />
         <Link to={"/learn/self/" + unit} state={{ book, resumeStudy: true }}>
           Về bài · {unit}
         </Link>

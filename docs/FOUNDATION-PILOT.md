@@ -42,3 +42,40 @@ Dùng bản cài PC, không mở sẵn bài giải. Không để người hướ
 | P5 | | | | | | |
 
 Đồng hồ giả chỉ kiểm quy tắc hẹn. Playwright chỉ xác minh hành vi phần mềm. Ghi riêng kết quả loa hoặc tai nghe, FL Studio thật và quan sát của từng người. Không điền bảng từ nhật ký tự động.
+
+## Theo dõi v21 · năm người mới
+
+Dùng mã ẩn danh và đồng hồ thật. Không ghi tên, đường dẫn hoặc tệp cá nhân. Mời từng người tự tìm từ Hôm nay, nghe một thay đổi rồi chỉ lại vị trí của nó. Người hướng dẫn chỉ ghi số lần phải can thiệp và thao tác lúc bị kẹt. Rời bài rồi mở lại bằng sổ đã lưu. Để trống nếu chưa quan sát.
+
+| Lần đầu | Giây đến thay đổi nghe thấy | Số lần nhờ chỉ | Đang ở đâu khi kẹt | Tìm lại đúng clip, ô, lớp | Chọn A/B vì điều gì |
+|---|---|---|---|---|---|
+| P1 | | | | | |
+| P2 | | | | | |
+| P3 | | | | | |
+| P4 | | | | | |
+| P5 | | | | | |
+
+| Sau 48 giờ | Giọng mới tự dựng, phím đen | Số lần nhờ chỉ | Chỗ kẹt | Nghe lại chỗ đổi tại hai mốc | Tự sửa thế nào |
+|---|---|---|---|---|---|
+| P1 | | | | | |
+| P2 | | | | | |
+| P3 | | | | | |
+| P4 | | | | | |
+| P5 | | | | | |
+
+| Sau 7 ngày | Dựng lại ở giọng khác | Số lần nhờ chỉ | Chỗ kẹt | Mở lại đúng bản giao trong thư mục mới | Việc tự làm được với chất liệu mới |
+|---|---|---|---|---|---|
+| P1 | | | | | |
+| P2 | | | | | |
+| P3 | | | | | |
+| P4 | | | | | |
+| P5 | | | | | |
+
+### Phiếu người nghe độc lập
+
+Phát bản được phép chia sẻ, kiểm âm lượng dễ chịu, nghe toàn đoạn trước khi gợi ý. Ghi lời của người nghe tách khỏi ý định người làm và phép đo tệp. Có thể trả lời chưa phân biệt được. Dùng một phiếu cho từng sản phẩm.
+
+| Bản, thiết bị, thời điểm | Vị trí thực trong bài | Điều nghe rõ | Điều chưa rõ hoặc tác dụng phụ | Thử lại thế nào |
+|---|---|---|---|---|
+| Mốc 1 | | | | |
+| Mốc 2 | | | | |

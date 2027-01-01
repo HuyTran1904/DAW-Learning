@@ -269,6 +269,7 @@ function Editor({ kind }: { kind: Kind }) {
         <Link to="/today">← Hôm nay</Link>
         <span>Phòng thực hành · Lưu trên PC</span>
         <Link to="/studio/portfolio">Portfolio</Link>
+        <Link to="/learn/foundation/production" state={{foundationBook:form}}>Sản xuất từ 16 ô</Link>
       </div>
       <h1>{jobs[kind].name}</h1>
       {blocker.state === "blocked" && (

@@ -1,5 +1,7 @@
 # DAW Learning · Windows PC
 
+[Sản xuất v20.6–21.9 · Từ bản 16 ô đến hồ sơ bàn giao](docs/PRODUCTION-V21.md) · Chạy `.\start-v2.cmd`, mở [Sản xuất](http://127.0.0.1:8765/learn/foundation/production) hoặc đi từ Hôm nay qua Nhạc lý từ đầu. Lưu mỗi phương án vào sổ. Giữ riêng WAV gốc và stem khi chuyển máy vì bản sao sổ chỉ mang theo thông số và bằng chứng đo.
+
 [Nền tảng v19.5–20.5 · Từ một ô tiết tấu đến bản 16 ô](docs/FOUNDATION-V20.md) · Chạy `.\start-v2.cmd`, vào **Học tập → Bổ trợ → Nền tảng → Sáu chặng**. Có thể tự luyện, chuyển ý từ phòng phím sang bài của mình và xuất WAV khi tắt AI.
 
 [Nền tảng v18.1–19.4 · Học từ buổi đầu đến bản 16 ô](docs/FOUNDATION-PC.md) · Chạy `.\start-v2.cmd`, mở Học tập → Bổ trợ → Nền tảng. Có thể dùng trình duyệt, không cần phím MIDI hoặc AI.

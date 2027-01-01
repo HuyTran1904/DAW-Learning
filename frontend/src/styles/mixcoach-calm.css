@@ -1,0 +1,1704 @@
+/* ==========================================================================
+   MIX STUDIO · AI MIXCOACH — SILKY CALM STUDIO (/studio/analyze)
+   Locked 100vh 2-column Pro-Audio Workstation synced 100% with /progress.
+   Strict 3-part vertical flex Dock (ZERO fixed/absolute composer overlap).
+   ========================================================================== */
+
+/* Lock outer App Shell viewport strictly to 100vh without nested page scroll */
+main.studioMain.lockedStage > .studioScrollViewport:has(> .calmMixWorkstation) {
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  background:
+    radial-gradient(620px 260px at 18% 0%, rgba(229, 193, 122, 0.042), transparent 72%),
+    radial-gradient(580px 260px at 84% 0%, rgba(148, 163, 184, 0.036), transparent 72%),
+    #090b10 !important;
+}
+
+.calmMixWorkstation {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: #eef1f6;
+}
+
+/* Neutralize legacy aurora.css element padding/margins inside this route only */
+.calmMixWorkstation section,
+.calmMixWorkstation article,
+.calmMixWorkstation aside,
+.calmMixWorkstation header,
+.calmMixWorkstation fieldset,
+.calmMixWorkstation form {
+  margin: 0;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.calmMixWorkstation .srOnlyFile {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.calmMixWorkstation .srOnlyStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  margin: 0;
+  padding: 0;
+}
+
+.calmMixWorkstation .srOnlyFieldLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* Shared Silky Layered Surfaces (identical DNA to /progress) */
+.calmMixWorkstation .calm-card {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 30, 42, 0.52) 0%,
+    rgba(15, 19, 27, 0.94) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.055) !important;
+  border-radius: 15px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 10px 30px -16px rgba(0, 0, 0, 0.72) !important;
+}
+
+.calmMixWorkstation .calm-subpanel {
+  background: rgba(9, 11, 16, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.045) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. Top Frosted Transport & File Bar (50px)
+   -------------------------------------------------------------------------- */
+.mxTransportBar {
+  flex: 0 0 50px;
+  height: 50px;
+  padding: 0 18px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(9, 11, 16, 0.68) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055) !important;
+  z-index: 20;
+}
+
+.mxTransLeft,
+.mxTransCenter,
+.mxTransRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mxTransCenter {
+  flex: 0 1 auto;
+  justify-content: center;
+}
+
+/* Quiet hardware button */
+.calmMixWorkstation .mxBtnQuiet,
+.mxCoachDock .mxBtnQuiet {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 0 !important;
+  height: 31px !important;
+  padding: 0 11px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #dbe1ec !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calmMixWorkstation .mxBtnQuiet svg,
+.mxCoachDock .mxBtnQuiet svg {
+  width: 13.5px;
+  height: 13.5px;
+  flex-shrink: 0;
+}
+
+.calmMixWorkstation .mxBtnQuiet:hover:not(:disabled),
+.mxCoachDock .mxBtnQuiet:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f3f5f8 !important;
+}
+
+.calmMixWorkstation .mxBtnQuiet:active:not(:disabled),
+.mxCoachDock .mxBtnQuiet:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.calmMixWorkstation .mxBtnQuiet:disabled,
+.mxCoachDock .mxBtnQuiet:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.calmMixWorkstation .mxPlayBtn.isPlaying,
+.calmMixWorkstation .mxMonoBtn.isActive,
+.mxCoachDock .mxBtnQuiet.isActive {
+  background: rgba(229, 193, 122, 0.12) !important;
+  border-color: rgba(229, 193, 122, 0.38) !important;
+  color: #eed194 !important;
+}
+
+/* Primary Gradient Champagne CTA */
+.calmMixWorkstation .mxBtnChampagne,
+.mxCoachDock .mxBtnChampagne {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 0 !important;
+  height: 31px !important;
+  padding: 0 14px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(244, 220, 168, 0.45) !important;
+  background: linear-gradient(180deg, #eed194 0%, #dbb265 100%) !important;
+  color: #14110a !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 6px 16px -8px rgba(229, 193, 122, 0.45);
+  transition:
+    filter 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calmMixWorkstation .mxBtnChampagne:hover:not(:disabled),
+.mxCoachDock .mxBtnChampagne:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.calmMixWorkstation .mxBtnChampagne:active:not(:disabled),
+.mxCoachDock .mxBtnChampagne:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.calmMixWorkstation .mxBtnChampagne:disabled,
+.mxCoachDock .mxBtnChampagne:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mxSpinner {
+  width: 13px;
+  height: 13px;
+  animation: mxSpin 900ms linear infinite;
+}
+
+@keyframes mxSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mxRecentSelect {
+  height: 31px;
+  max-width: 175px;
+  padding: 0 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  background: rgba(15, 19, 27, 0.9) !important;
+  color: #cbd3e0 !important;
+  font-size: 12px;
+}
+
+/* Sliding-pill Segmented Control (Transport: Bản của tôi | Tham chiếu) */
+.mxSegControl {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 31px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(9, 11, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.mxSegSlider {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.085);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.mxSegControl button,
+.mxSegControl button[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  height: 25px !important;
+  padding: 0 11px !important;
+  border-radius: 7px !important;
+  color: #8f98a8 !important;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxSegControl button.isActive,
+.mxSegControl button[aria-pressed="true"].isActive {
+  color: #eef1f6 !important;
+}
+
+.mxClockPill {
+  display: inline-flex;
+  align-items: center;
+  height: 31px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: rgba(9, 11, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  color: #9ca6b8;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   2. Main 2-Column Split Grid (100vh locked, smooth Focus transition)
+   -------------------------------------------------------------------------- */
+.mxMainGrid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  gap: 14px;
+  padding: 14px 18px 14px 18px;
+  overflow: hidden;
+  transition: grid-template-columns 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxMainGrid.isFocus {
+  grid-template-columns: minmax(0, 1fr) 500px;
+}
+
+.mxMeasureStage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mxCoachCol {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mxCoachCol[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Left Column Tier 1 — Spectrum EQ (flex: 1.28; min-height: 0)
+   -------------------------------------------------------------------------- */
+.mxSpectrumCard {
+  flex: 1.28 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px !important;
+  gap: 10px;
+  overflow: hidden;
+  transition:
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxSpectrumCard.isDragOver {
+  border-color: rgba(229, 193, 122, 0.55) !important;
+  box-shadow:
+    inset 0 0 24px rgba(229, 193, 122, 0.12),
+    0 10px 30px -16px rgba(0, 0, 0, 0.72) !important;
+}
+
+.mxPanelHead {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mxPanelHeadLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.mxPanelHead h2 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: #eef1f6;
+  white-space: nowrap;
+}
+
+.mxSpecCaption {
+  flex: 0 0 auto;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #6e7787;
+  white-space: nowrap;
+}
+
+.mxBandPills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mxBandPill {
+  appearance: none;
+  min-height: 0 !important;
+  height: 23px !important;
+  padding: 0 9px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.065) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  color: #8f98a8 !important;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxBandPill:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #eef1f6 !important;
+}
+
+.mxBandPill.isActive {
+  background: rgba(255, 255, 255, 0.075) !important;
+}
+
+.mxBandPill:active {
+  transform: scale(0.97);
+}
+
+.mxCanvasStage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  background: #080a0f;
+}
+
+.mxCanvasStage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Unified drag-and-drop overlay ONLY when !file */
+.mxDropOverlay {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  border: 1px dashed rgba(229, 193, 122, 0.24);
+  background: rgba(9, 11, 16, 0.62);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  text-align: center;
+  padding: 12px;
+  transition:
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxDropOverlay:hover {
+  border-color: rgba(229, 193, 122, 0.48);
+  background: rgba(15, 19, 27, 0.72);
+}
+
+.mxDropIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(229, 193, 122, 0.1);
+  border: 1px solid rgba(229, 193, 122, 0.22);
+  color: #e5c17a;
+}
+
+.mxDropIcon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.mxDropOverlay strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #eef1f6;
+}
+
+.mxDropOverlay small {
+  font-size: 11.5px;
+  color: #8f98a8;
+}
+
+.mxBusyOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 11, 16, 0.72);
+  backdrop-filter: blur(3px);
+  color: #eed194;
+  font-size: 12px;
+}
+
+/* Compact inline range + save footer shown ONLY when a file is loaded */
+.mxFileFooterStack {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.mxRangeInlineBar,
+.mxSaveInlineBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  background: rgba(9, 11, 16, 0.54) !important;
+}
+
+.mxFileMetaTag {
+  font-size: 11px;
+  color: #9ca6b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.mxRangeControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mxInlineField {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 !important;
+  font-size: 11px;
+  color: #8f98a8;
+  white-space: nowrap;
+}
+
+.mxInlineField input {
+  width: 66px;
+  height: 26px;
+  padding: 0 7px !important;
+  border-radius: 7px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(15, 19, 27, 0.9) !important;
+  color: #eef1f6 !important;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.mxInlineField.isText {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.mxInlineField.isText input {
+  width: 100%;
+  min-width: 80px;
+  font-family: var(--font-ui);
+}
+
+.mxHistInlineLink {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #e5c17a;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mxHistInlineLink:hover {
+  text-decoration: underline;
+}
+
+.mxStatusInline {
+  margin: 0;
+  font-size: 11.5px;
+  color: #34d399;
+  line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   4. Left Column Tier 2 — Waveform (flex: 0.68; min-height: 116px)
+   -------------------------------------------------------------------------- */
+.mxWaveformCard {
+  flex: 0.68 1 0;
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px !important;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.mxWaveRangePill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(229, 193, 122, 0.1);
+  border: 1px solid rgba(229, 193, 122, 0.24);
+  color: #eed194;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.mxWaveCanvasWrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 62px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  background: #090b10;
+}
+
+.mxWaveCanvasWrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mxWaveCanvasWrap canvas.isClickable {
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   5. Left Column Tier 3 — 4 Horizontal Broadcast Meters (flex-shrink: 0)
+   -------------------------------------------------------------------------- */
+.calmMixWorkstation section.mxMetersRow {
+  flex: 0 0 auto;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.mxMeterTile {
+  padding: 10px 12px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mxMeterHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mxMeterLbl {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #6e7787;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mxMeterUnit {
+  font-size: 10px;
+  color: #636c7c;
+  white-space: nowrap;
+}
+
+.mxMeterUnit.isMonoTag {
+  color: #e5c17a;
+}
+
+.mxMeterVal {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #eef1f6;
+}
+
+.mxMeterVal.isGood {
+  color: #34d399;
+}
+
+.mxMeterVal.isWarn {
+  color: #f59e0b;
+}
+
+.mxMeterVal.isClip {
+  color: #ef4444;
+}
+
+.mxMeterBar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.mxMeterFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxMeterFill.isGood {
+  background: #34d399;
+}
+
+.mxMeterFill.isWarm {
+  background: #e5c17a;
+}
+
+.mxMeterFill.isWarn {
+  background: #f59e0b;
+}
+
+.mxMeterFill.isClip {
+  background: #ef4444;
+}
+
+.mxPhaseTrack {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(239, 68, 68, 0.35) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(52, 211, 153, 0.38) 100%
+  );
+}
+
+.mxPhaseZero {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.mxPhaseThumb {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #eef1f6;
+  border: 1.5px solid #090b10;
+  transform: translate(-50%, -50%);
+  transition: left 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   6. Right Column — AI MixCoach Dock (Strict 3-Part Vertical Flex)
+   -------------------------------------------------------------------------- */
+.mxCoachDock:not(.isEarCoach) {
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  position: relative;
+}
+
+/* Part 1: Header + Sliding Segmented Control (flex-shrink: 0) */
+.mxCoachDock:not(.isEarCoach) .mxDockHeader {
+  flex: 0 0 auto;
+  padding: 13px 14px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  overflow: visible;
+}
+
+.mxDockTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mxDockTitleBlock {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.mxDockTitleBlock h2 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #eef1f6;
+  white-space: nowrap;
+}
+
+.mxDockSubtitle {
+  margin: -4px 0 0 0 !important;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #8f98a8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mxDockActions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.mxSmallBtn,
+.mxCoachDock .mxSmallBtn[aria-pressed="true"] {
+  appearance: none;
+  min-height: 0 !important;
+  height: 26px !important;
+  padding: 0 8px !important;
+  border-radius: 7px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #9ca6b8 !important;
+  font-size: 11.5px !important;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxSmallBtn:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #eef1f6 !important;
+}
+
+.mxSmallBtn.isActive,
+.mxCoachDock .mxSmallBtn[aria-pressed="true"].isActive {
+  background: rgba(229, 193, 122, 0.12) !important;
+  border-color: rgba(229, 193, 122, 0.36) !important;
+  color: #eed194 !important;
+}
+
+.mxSmallBtn:active {
+  transform: scale(0.97);
+}
+
+/* Keep StudyShelf trigger button compact without forcing closed <dialog> visible */
+.mxDockActions dialog.studyShelf:not([open]) {
+  display: none !important;
+}
+
+.mxDockActions > button:not(.mxSmallBtn):not(.mxIconBtn):not(.mxPopCloseBtn) {
+  min-height: 0 !important;
+  height: 26px !important;
+  padding: 0 8px !important;
+  border-radius: 7px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #9ca6b8 !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+
+.mxDockActions > button:not(.mxSmallBtn):not(.mxIconBtn):not(.mxPopCloseBtn):hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #eef1f6 !important;
+}
+
+/* Settings Gear Button & Popover (mounted with height: 0 when closed for E2E) */
+.mxSettingsWrap {
+  position: relative;
+}
+
+.mxIconBtn {
+  appearance: none;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #9ca6b8 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxIconBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mxIconBtn:hover,
+.mxIconBtn.isOpen {
+  background: rgba(229, 193, 122, 0.12) !important;
+  border-color: rgba(229, 193, 122, 0.35) !important;
+  color: #eed194 !important;
+}
+
+.mxSettingsPopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-height: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.mxSettingsPopover.isOpen {
+  height: auto;
+  max-height: 460px;
+  overflow-y: auto;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    180deg,
+    rgba(22, 27, 38, 0.98) 0%,
+    rgba(13, 17, 24, 0.99) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -12px rgba(0, 0, 0, 0.85);
+  animation: mxPopIn 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mxPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mxSettingsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mxSettingsHead strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #eef1f6;
+}
+
+.mxPopCloseBtn {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #8f98a8 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mxPopCloseBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mxPopCloseBtn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #eef1f6 !important;
+}
+
+.mxSettingsBody {
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mxSettingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.mxSettingsEyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #6e7787;
+  text-transform: uppercase;
+}
+
+.mxCloudMeta {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #9ca6b8;
+}
+
+.mxCloudMeta a {
+  color: #e5c17a;
+  text-decoration: none;
+}
+
+.mxSettingsGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mxField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 !important;
+}
+
+.mxField span {
+  font-size: 11px;
+  color: #8f98a8;
+}
+
+.mxField select,
+.mxField input {
+  height: 29px;
+  padding: 0 8px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(9, 11, 16, 0.85) !important;
+  color: #eef1f6 !important;
+  font-size: 12px;
+}
+
+.mxFullBtn {
+  width: 100%;
+}
+
+/* Segmented Control inside AI MixCoach Dock */
+.mxDockSegControl {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(9, 11, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.mxDockSegSlider {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.mxDockSegControl button,
+.mxDockSegControl button[aria-selected="true"] {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  min-height: 0 !important;
+  height: 27px !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #8f98a8 !important;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 7px !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxDockSegControl button.isActive,
+.mxDockSegControl button[aria-selected="true"].isActive {
+  color: #eef1f6 !important;
+}
+
+/* Part 2: Independent Scrollable Body (flex: 1; min-height: 0; overflow-y: auto) */
+.mxCoachDock:not(.isEarCoach) .mxDockScrollBody {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  animation: mxTabFade 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* CRITICAL: Never let flex-shrink collapse children inside the vertical scroll body */
+.mxCoachDock:not(.isEarCoach) .mxDockScrollBody > * {
+  flex-shrink: 0;
+}
+
+@keyframes mxTabFade {
+  from {
+    opacity: 0.4;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calmCoachNotice {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #eed194;
+}
+
+.calmCoachNotice:empty {
+  display: none;
+}
+
+.calmWarnNote {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  font-size: 12px;
+  color: #f59e0b;
+}
+
+.calmWarnNote a {
+  color: #eef1f6;
+}
+
+/* FL Studio Suggestion Cards (2-way linked with Spectrum EQ) */
+.mxTipsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mxTipsSectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mxTipsSectionHead small {
+  font-size: 11px;
+  color: #636c7c;
+}
+
+.mxTipCards {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mxTipCard {
+  appearance: none;
+  width: 100% !important;
+  min-height: 0 !important;
+  text-align: left !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 4px;
+  cursor: pointer;
+  transition:
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxTipCard:hover {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(24, 30, 42, 0.72) !important;
+}
+
+.mxTipCard.isLit {
+  border-color: rgba(229, 193, 122, 0.44) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(229, 193, 122, 0.095) 0%,
+    rgba(15, 19, 27, 0.92) 100%
+  ) !important;
+}
+
+.mxTipCard:active {
+  transform: scale(0.985);
+}
+
+.mxTipTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mxTipTop strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #eef1f6;
+}
+
+.mxTipArrow {
+  color: #6e7787;
+  font-size: 12px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms;
+}
+
+.mxTipCard:hover .mxTipArrow,
+.mxTipCard.isLit .mxTipArrow {
+  color: #e5c17a;
+  transform: translateX(2px);
+}
+
+.mxTipParam {
+  font-size: 11px;
+  color: #e5c17a;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.mxQuickChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.mxQuickChip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 0 !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.065) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  color: #9ca6b8 !important;
+  font-size: 11.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxQuickChip:hover {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #eef1f6 !important;
+}
+
+.mxQuickChip.isWarm {
+  border-color: rgba(229, 193, 122, 0.28) !important;
+  color: #e5c17a !important;
+}
+
+.mxBandLinkChip {
+  appearance: none;
+  align-self: flex-start;
+  height: 26px;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(229, 193, 122, 0.32) !important;
+  background: rgba(229, 193, 122, 0.09) !important;
+  color: #eed194 !important;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* History Tab */
+.mxHistoryTab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mxHistHeadRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mxCoachDock .mxHistAllLink {
+  font-size: 11.5px;
+  color: #e5c17a !important;
+  text-decoration: none;
+}
+
+.mxHistEmpty {
+  padding: 16px 14px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.mxHistEmpty svg {
+  width: 16px;
+  height: 16px;
+  color: #8f98a8;
+}
+
+.mxHistEmpty strong {
+  font-size: 12.5px;
+  color: #eef1f6;
+}
+
+.mxHistEmpty p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #8f98a8;
+}
+
+.mxHistList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mxHistItem {
+  padding: 10px 11px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mxHistItemTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mxHistTitleCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mxHistTitleCol strong {
+  font-size: 12.5px;
+  color: #eef1f6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mxHistTitleCol small {
+  font-size: 11px;
+  color: #6e7787;
+}
+
+.mxHistOpenBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: #e5c17a;
+  font-size: 11px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.mxHistOpenBtn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.mxHistMetrics {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: #9ca6b8;
+}
+
+.mxHistSubWrap {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+/* Style MixCoachResponse & Drawers neatly inside scroll body */
+.mxCoachDock:not(.isEarCoach) .mxDockScrollBody details {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  background: rgba(9, 11, 16, 0.45);
+  padding: 7px 10px;
+}
+
+.mxCoachDock:not(.isEarCoach) .mxDockScrollBody summary {
+  font-size: 12px;
+  font-weight: 500;
+  color: #cbd3e0;
+  cursor: pointer;
+}
+
+.mxCoachDock:not(.isEarCoach) .mxDockScrollBody article {
+  padding: 11px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background: rgba(9, 11, 16, 0.56) !important;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Part 3: Natural Bottom Flex Composer — NEVER position: fixed or position: absolute */
+.mxCoachDock:not(.isEarCoach) .mxDockComposer {
+  position: static !important;
+  inset: auto !important;
+  flex: 0 0 auto;
+  padding: 10px 14px 12px 14px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.055) !important;
+  background: rgba(9, 11, 16, 0.62) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mxComposerModeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mxModePair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mxModePair button,
+.mxModePair button[aria-pressed="true"] {
+  appearance: none;
+  min-height: 0 !important;
+  height: 24px !important;
+  padding: 0 9px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.065) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #8f98a8 !important;
+  font-size: 11px !important;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mxModePair button.isActive,
+.mxModePair button[aria-pressed="true"].isActive {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #eef1f6 !important;
+}
+
+.mxComposerDawTag {
+  font-size: 10.5px;
+  color: #636c7c;
+  white-space: nowrap;
+}
+
+.mxPromptCapsule {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 6px 6px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 19, 27, 0.92);
+  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxPromptCapsule:focus-within {
+  border-color: rgba(229, 193, 122, 0.45);
+}
+
+.mxQuestionLabel {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0 !important;
+  display: flex;
+}
+
+.mxQuestionLabel textarea {
+  width: 100%;
+  resize: none;
+  min-height: 36px;
+  max-height: 76px;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  color: #eef1f6 !important;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.mxQuestionLabel textarea::placeholder {
+  color: #636c7c;
+}
+
+.mxSendBtn {
+  flex-shrink: 0;
+  height: 34px !important;
+  padding: 0 13px !important;
+}
+
+.mxCancelBtn {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 12px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #fca5a5 !important;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Keep ear=true variant inside /practice clean & compact */
+.mxCoachDock.isEarCoach {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mxCoachDock.isEarCoach .mxDockHeader {
+  padding: 0;
+}
+
+/* Accessible focus ring */
+.calmMixWorkstation button:focus-visible,
+.calmMixWorkstation a:focus-visible,
+.calmMixWorkstation select:focus-visible,
+.calmMixWorkstation input:focus-visible,
+.mxDropOverlay:focus-visible {
+  outline: 2px solid rgba(229, 193, 122, 0.65);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mxMainGrid,
+  .mxSegSlider,
+  .mxDockSegSlider,
+  .mxMeterFill,
+  .mxPhaseThumb,
+  .mxSettingsPopover.isOpen,
+  .mxDockScrollBody {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Responsive fallback for narrow compact viewports (390px E2E) */
+@media (max-width: 1024px) {
+  main.studioMain.lockedStage > .studioScrollViewport:has(> .calmMixWorkstation) {
+    overflow-y: auto !important;
+  }
+  .calmMixWorkstation {
+    height: auto;
+    overflow: visible;
+  }
+  .mxTransportBar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 12px !important;
+  }
+  .mxMainGrid,
+  .mxMainGrid.isFocus {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    padding: 12px;
+  }
+  .mxSpectrumCard {
+    min-height: 260px;
+  }
+  .mxWaveformCard {
+    min-height: 120px;
+  }
+  .mxMetersRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mxCoachDock:not(.isEarCoach) {
+    min-height: 460px;
+  }
+}

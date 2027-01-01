@@ -41,6 +41,7 @@ export function arrangePiece(
   const notes: Playback["notes"] = [];
   for (const [i, b] of d.bars.slice(start, start + size).entries()) {
     const at = i * 1920;
+    const clipStart=notes.length;
     for (const n of b.clip?.notes ?? []) {
       if (
         part === "all" ||
@@ -51,8 +52,9 @@ export function arrangePiece(
           !b.clip.notes.some((m) => m.tick === n.tick && m.pitch < n.pitch)) ||
         ((part === "kick" || part === "pair") && n.track === "Kick")
       )
-        notes.push({ ...n, tick: at + n.tick });
+        if(!notes.slice(clipStart).some(c=>c.track===n.track && c.pitch===n.pitch && c.tick===at+n.tick)) notes.push({ ...n, tick: at + n.tick });
     }
+    const gridStart=notes.length;
     if (b.harmony && ["all", "chords", "bottom"].includes(part))
       for (const gap of [0, 2, 4]
         .map((n, j) => n + (j < (b.inversion ?? 0) ? 7 : 0))
@@ -99,6 +101,15 @@ export function arrangePiece(
           length: 405,
           velocity: 76,
         });
+    }
+    // One attack for the same layer, pitch and onset. Never merge melody with harmony.
+    if (b.clip) {
+      const clipNotes=notes.slice(clipStart,gridStart);
+      for(let j=notes.length-1;j>=gridStart;j--){
+        const n=notes[j];
+        const layer=n.track==="Piano"?(n.length===1800?"voicing":"line"):n.track==="Bass"?"bass":"rhythm";
+        if(layer===b.clip.layer && clipNotes.some(c=>c.pitch===n.pitch && c.track===n.track && c.tick===n.tick)) notes.splice(j,1)
+      }
     }
   }
   return { notes, unit: 4, bpm: d.bpm, beats: size * 4, ppq: 480 };

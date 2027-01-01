@@ -5,8 +5,6 @@ import { CoachMemory, type Prefs } from "./CoachMemory";
 import { PracticeComparison } from "./RecallPanel";
 import { ReviewBook } from "./ReviewBook";
 import { CoachNotebook } from "./CoachNotebook";
-import { StudioReview } from "./StudioReview";
-import { CoachEngineBar, type InferenceDevice, type OllamaModel } from "./CoachEngineBar";
 import type { Analysis, Lesson } from "./models";
 import type { reviewSchedule } from "./reviewSchedule";
 
@@ -29,10 +27,6 @@ type Props = {
   knowledge: boolean;
   genre: string;
   teacher: boolean;
-  local: boolean;
-  rerank: boolean;
-  model: OllamaModel;
-  device: InferenceDevice;
   prefs: Prefs;
   openHistory: boolean;
   lessons: Lesson[];
@@ -45,10 +39,6 @@ type Props = {
   bInput: RefObject<HTMLInputElement | null>;
   stop?: () => void;
   reset: (keepPlayer?: boolean, keepChat?: boolean) => void;
-  enable: (v: boolean) => void;
-  rank: (v: boolean) => void;
-  chooseModel: (m: OllamaModel) => void;
-  place: (d: InferenceDevice) => void;
   setPrefs: (next: Prefs | ((p: Prefs) => Prefs)) => void;
   forget: () => void;
   clearTurn: () => void;
@@ -74,10 +64,6 @@ export function MixCoachDrawers({
   knowledge,
   genre,
   teacher,
-  local,
-  rerank,
-  model,
-  device,
   prefs,
   openHistory,
   lessons,
@@ -90,10 +76,6 @@ export function MixCoachDrawers({
   bInput,
   stop,
   reset,
-  enable,
-  rank,
-  chooseModel,
-  place,
   setPrefs,
   forget,
   resumeLoop,
@@ -107,38 +89,6 @@ export function MixCoachDrawers({
 }: Props) {
   return (
     <div className="calmCoachUtilityStack">
-      {!ear && !blind && !focus && (
-        <CoachEngineBar
-          teacher={teacher}
-          local={local}
-          rerank={rerank}
-          model={model}
-          device={device}
-          onToggleLocal={(checked) => {
-            reset();
-            enable(checked);
-          }}
-          onToggleRerank={(checked) => {
-            reset();
-            rank(checked);
-          }}
-          onChangeModel={(m) => {
-            reset();
-            chooseModel(m);
-          }}
-          onChangeDevice={(d) => {
-            reset();
-            place(d);
-          }}
-          onApplyPreset40={() => {
-            reset();
-            chooseModel("qwen2.5:0.5b");
-            place("cpu");
-            rank(false);
-          }}
-        />
-      )}
-
       {file && !knowledge && (
         <details
           className="calmDockDrawer"
@@ -232,17 +182,6 @@ export function MixCoachDrawers({
               forget={forget}
             />
           </div>
-        )}
-        {!ear && (
-          <StudioReview
-            key={"review-" + scope}
-            genre={genre || prefs.genre}
-            stop={stop}
-            history={prefs.submissions}
-            add={(row) =>
-              setPrefs((p) => ({ ...p, submissions: [row, ...p.submissions] }))
-            }
-          />
         )}
         {file && !knowledge && (
           <details className="calmDockDrawer" key={"meter" + scope}>

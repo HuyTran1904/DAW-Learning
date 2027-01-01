@@ -140,6 +140,7 @@ export function usePlayer(
     region?: [number, number],
     click = false,
     complete?: () => void,
+    recorded?: {channels:Float32Array[];rate:number},
   ) {
     if (playing === name) {
       stop();
@@ -161,14 +162,15 @@ export function usePlayer(
       blocked();
       return;
     }
-    const pcm = render(score, ctx.sampleRate),
-      buffer = ctx.createBuffer(1, pcm.length, ctx.sampleRate);
+    const pcm = recorded?.channels[0] ?? render(score, ctx.sampleRate),
+      buffer = ctx.createBuffer(recorded?.channels.length ?? 1, pcm.length, recorded?.rate ?? ctx.sampleRate);
     if(score.targetRms){
       const {peak,rms}=inspectPcm(pcm)
       const factor=Math.min(1,score.targetRms/(rms||1),0.85/(peak||1))
       for(let i=0;i<pcm.length;i++)pcm[i]*=factor
     }
-    buffer.copyToChannel(pcm, 0);
+    buffer.getChannelData(0).set(pcm);
+    if(recorded?.channels[1]) buffer.copyToChannel(new Float32Array(recorded.channels[1]),1);
     if (click) {
       for (let beat = 0; beat < score.beats; beat++) {
         const start = Math.round(((beat * 60) / score.bpm) * ctx.sampleRate);
@@ -230,5 +232,8 @@ export function usePlayer(
     }
     update();
   }
-  return { playing, play, stop, position, level, deviceError };
+  function playPcm(channels:Float32Array[],rate:number,name:string,loop=false,complete?:()=>void){
+    play({notes:[],bpm:100,ppq:480,unit:4,beats:1},name,loop,undefined,false,complete,{channels,rate})
+  }
+  return { playing, play, playPcm, stop, position, level, deviceError };
 }

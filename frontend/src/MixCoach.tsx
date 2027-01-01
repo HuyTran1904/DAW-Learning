@@ -14,8 +14,64 @@ import { StudyShelf } from "./StudyShelf";
 import { practiceGuide, reviewTitle } from "./practiceGuide";
 import { MixCoachResponse } from "./MixCoachResponse";
 import { MixCoachDrawers } from "./MixCoachDrawers";
+import { MixSettingsPopover } from "./MixSettingsPopover";
+import { MixHistoryTab } from "./MixHistoryTab";
+import type { SpectrumBandId } from "./MixSpectrumPanel";
+import type { Version } from "./models";
 import "./mix.css";
-import "./styles/mix-calm.css";
+import "./styles/mixcoach-calm.css";
+
+const MIX_QUICK_TIPS: readonly {
+  id: string;
+  band: SpectrumBandId;
+  title: string;
+  param: string;
+  callout: string;
+  prompt: string;
+}[] = [
+  {
+    id: "lowmid",
+    band: "lowmid",
+    title: "Giảm dày vùng Low-Mid",
+    param: "Cut -2.5 dB @ 280 Hz · Q 1.6",
+    callout: "Low-Mid · Cut -2.5 dB @ 280 Hz",
+    prompt: "Bản mix nghe hơi đục ở vùng Low-Mid 250–350 Hz, nên cắt EQ như thế nào trong FL Studio?",
+  },
+  {
+    id: "sub",
+    band: "sub",
+    title: "Tách Sub & Kick vùng trầm",
+    param: "HPF 30 Hz · Sidechain 60 Hz",
+    callout: "Sub · Tách Kick & 808 @ 60 Hz",
+    prompt: "Bass có che kick không? Cách kiểm tra và tách kick với 808 ở vùng trầm?",
+  },
+  {
+    id: "vocal",
+    band: "midvocal",
+    title: "Mở độ rõ Vocal & Presence",
+    param: "Bell +1.8 dB @ 3.2 kHz · Q 1.4",
+    callout: "Mid-Vocal · +1.8 dB @ 3.2 kHz",
+    prompt: "Làm sao cho vocal rõ mặt trong bản mix mà không bị chói ở 2–4 kHz?",
+  },
+  {
+    id: "peak",
+    band: "high",
+    title: "Kiểm soát True Peak & Air",
+    param: "Ceiling -1.0 dBTP · Shelf 10 kHz",
+    callout: "High · Ceiling -1.0 dBTP",
+    prompt: "Sao gộp mono lại mất tiếng và làm sao giữ True Peak dưới -1.0 dBTP?",
+  },
+];
+
+function inferBandFromText(text: string): SpectrumBandId | null {
+  const low = text.toLowerCase();
+  if (/\b(?:sub|30\s*hz|40\s*hz|50\s*hz|60\s*hz)\b/.test(low)) return "sub";
+  if (/\b(?:low-?mid|250|280|300|350|400|đục|dày)\b/.test(low)) return "lowmid";
+  if (/\b(?:bass|kick|808|100\s*hz|120\s*hz)\b/.test(low)) return "bass";
+  if (/\b(?:vocal|mid|presence|2\.?5\s*k|3\s*k|3\.?2\s*k|lời hát)\b/.test(low)) return "midvocal";
+  if (/\b(?:high|air|peak|sáng|chói|10\s*k|12\s*k|ceiling)\b/.test(low)) return "high";
+  return null;
+}
 
 type ReviewCard = StudyCard & { chapter?: string; symbol?: string };
 
@@ -69,6 +125,13 @@ export function MixCoach({
   ear = false,
   lessons = [],
   openHistory = false,
+  dockTab: controlledDockTab,
+  onChangeDockTab,
+  focus: controlledFocus,
+  onToggleFocus,
+  activeBand = "all",
+  onHighlightBand,
+  recentVersions = [],
 }: {
   file?: File;
   data?: Analysis;
@@ -78,6 +141,13 @@ export function MixCoach({
   ear?: boolean;
   lessons?: Lesson[];
   openHistory?: boolean;
+  dockTab?: "coach" | "history";
+  onChangeDockTab?: (tab: "coach" | "history") => void;
+  focus?: boolean;
+  onToggleFocus?: (next: boolean) => void;
+  activeBand?: SpectrumBandId;
+  onHighlightBand?: (band: SpectrumBandId, callout?: string) => void;
+  recentVersions?: Version[];
 }) {
   const initialQuestion = ear
     ? "Cách nghe EQ trong bài này?"
@@ -86,7 +156,37 @@ export function MixCoach({
   const [turns, setTurns] = useState<{ question: string; summary: string }[]>(
     [],
   );
-  const [focus, setFocus] = useState(false);
+  const [localFocus, setLocalFocus] = useState(false);
+  const focus = controlledFocus ?? localFocus;
+  const setFocus = (next: boolean) => {
+    setLocalFocus(next);
+    onToggleFocus?.(next);
+  };
+  const [localTab, setLocalTab] = useState<"coach" | "history">(
+    openHistory ? "history" : "coach",
+  );
+  const dockTab = controlledDockTab ?? localTab;
+  const setDockTab = (tab: "coach" | "history") => {
+    setLocalTab(tab);
+    onChangeDockTab?.(tab);
+  };
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const segWrapRef = useRef<HTMLDivElement>(null);
+  const [segSlider, setSegSlider] = useState({ left: 3, width: 140 });
+
+  useLayoutEffect(() => {
+    const syncSlider = () => {
+      const wrap = segWrapRef.current;
+      if (!wrap) return;
+      const btn = wrap.querySelector<HTMLButtonElement>(
+        `button[data-tab="${dockTab}"]`,
+      );
+      if (btn) setSegSlider({ left: btn.offsetLeft, width: btn.offsetWidth });
+    };
+    syncSlider();
+    window.addEventListener("resize", syncSlider);
+    return () => window.removeEventListener("resize", syncSlider);
+  }, [dockTab, focus, recentVersions.length]);
   const [genre, style] = useState("");
   const [blind, setBlind] = useState(false);
   const [answer, show] = useState<Advice>();
@@ -153,7 +253,6 @@ export function MixCoach({
     beat_unit: "",
     first_beat: "",
   });
-  const [showOptions, setShowOptions] = useState(false);
 
   function clearTurn() {
     setSelection(undefined);
@@ -556,24 +655,20 @@ export function MixCoach({
 
   const composerForm = (
     <form
-      className={"askDesk" + (ear ? "" : " calmDockComposer")}
+      className={"askDesk" + (ear ? "" : " mxDockComposer")}
       onSubmit={(e) => {
         e.preventDefault();
+        if (dockTab !== "coach") setDockTab("coach");
         void submit();
       }}
     >
-      {cloud && (
-        <small className="calmCloudNote">
-          Gửi câu hỏi đã lọc tới {settings.model} · ~{settings.estimate}{" "}
-          USD/lượt. <Link to="/profile">Cài đặt</Link>
-        </small>
-      )}
       {!ear && (
-        <div className="calmModePillsRow">
-          <div className="calmSegPair" role="group" aria-label="Chế độ hỏi">
+        <div className="mxComposerModeRow">
+          <div className="mxModePair" role="group" aria-label="Chế độ hỏi">
             <button
               type="button"
               aria-pressed={!knowledge}
+              className={!knowledge ? "isActive" : ""}
               onClick={() => {
                 reset();
                 setSelection(undefined);
@@ -585,6 +680,7 @@ export function MixCoach({
             <button
               type="button"
               aria-pressed={knowledge}
+              className={knowledge ? "isActive" : ""}
               onClick={() => {
                 removeB();
                 readOnly(true);
@@ -593,117 +689,15 @@ export function MixCoach({
               Hỏi kiến thức
             </button>
           </div>
-          <button
-            type="button"
-            className="calmOptionsToggle"
-            aria-expanded={showOptions}
-            onClick={() => setShowOptions((v) => !v)}
-          >
-            {daw === "other" ? "DAW khác" : daw} · Tùy chọn ▾
-          </button>
+          <span className="mxComposerDawTag studioMono">
+            {daw === "other" ? "DAW" : daw}
+            {local ? " · Ollama" : cloud ? " · Cloud" : " · Offline"}
+          </span>
         </div>
       )}
 
-      {!ear && showOptions && (
-        <div className="proMicroConsole calmOptionsTray">
-          <div className="tools microRow">
-            <label className="microField">
-              DAW chính
-              <select
-                value={daw}
-                onChange={(e) => {
-                  reset();
-                  setSelection(undefined);
-                  setTurns([]);
-                  session.current = { previous: "", marker: [] };
-                  setPrefs({ ...prefs, daw: e.target.value });
-                }}
-              >
-                <option>FL Studio</option>
-                <option>Ableton Live</option>
-                <option>Audacity</option>
-                <option value="other">Phần mềm khác</option>
-              </select>
-            </label>
-            {daw === "other" && (
-              <label className="microField">
-                Tên DAW
-                <input
-                  maxLength={120}
-                  value={prefs.daw === "other" ? "" : prefs.daw}
-                  placeholder="Tên trên hồ sơ"
-                  onFocus={() => setEditingDaw(true)}
-                  onBlur={() => setEditingDaw(false)}
-                  onChange={(e) =>
-                    setPrefs({ ...prefs, daw: e.target.value || "other" })
-                  }
-                />
-              </label>
-            )}
-            <label className="microField">
-              Cách giải thích{" "}
-              <select
-                value={prefs.level}
-                onChange={(e) => {
-                  reset();
-                  setPrefs({
-                    ...prefs,
-                    level: e.target.value as Prefs["level"],
-                  });
-                }}
-              >
-                <option value="new">Mới học</option>
-                <option value="basic">Đã biết cơ bản</option>
-                <option value="deep">Đi sâu</option>
-              </select>
-            </label>
-            {!blind && !inCheck() && (
-              <button
-                type="button"
-                aria-pressed={teacher}
-                onClick={() => {
-                  reset();
-                  enable(false);
-                  selectManual(true);
-                  setTeacher(!teacher);
-                }}
-              >
-                Gemini · gia sư
-              </button>
-            )}
-          </div>
-          <div className="tools microRow">
-            <label className="microField growField">
-              Mục tiêu buổi học
-              <input
-                maxLength={120}
-                value={prefs.goal}
-                placeholder="Ví dụ · Giữ bass rõ ở loa mono"
-                onChange={(e) => {
-                  reset();
-                  setPrefs({ ...prefs, goal: e.target.value });
-                }}
-              />
-            </label>
-            <label className="microField">
-              Thể loại (tùy chọn)
-              <input
-                maxLength={60}
-                value={genre}
-                onChange={(e) => {
-                  reset();
-                  session.current.conversation = undefined;
-                  style(e.target.value);
-                }}
-                placeholder={prefs.genre || "Trap / R&B"}
-              />
-            </label>
-          </div>
-        </div>
-      )}
-
-      <div className="proPromptCapsule">
-        <label className="questionBox">
+      <div className="mxPromptCapsule">
+        <label className="mxQuestionLabel">
           <span className="srOnlyFieldLabel">Câu hỏi cho Coach</span>
           <textarea
             rows={2}
@@ -734,7 +728,7 @@ export function MixCoach({
         {busy ? (
           <button
             type="button"
-            className="pillCancelBtn"
+            className="mxCancelBtn"
             onClick={() => {
               reset();
               if (cloud) say("Đã hủy. Lượt đã gửi vẫn có thể tính phí.");
@@ -743,7 +737,7 @@ export function MixCoach({
             Hủy
           </button>
         ) : (
-          <button className="proSubmitBtn" type="submit">
+          <button className="mxBtnChampagne mxSendBtn" type="submit">
             Hỏi Coach
           </button>
         )}
@@ -751,46 +745,168 @@ export function MixCoach({
     </form>
   );
 
+  const detectedBand = answer
+    ? inferBandFromText(`${answer.summary} ${answer.next_action}`)
+    : null;
+
   return (
     <section
       className={
-        "mixCoach calmCoachDock" +
-        (ear ? " isEarCoach" : " teacherDesk") +
-        (focus ? " focusMode" : "")
+        "mixCoach mxCoachDock" +
+        (ear ? " isEarCoach" : " calm-card") +
+        (focus ? " isFocus" : "")
       }
       aria-label="Trợ lý học nhạc"
     >
-      <div className="coachTopHeader">
-        <div className="coachTitleGroup">
-          <span className="calmDockEyebrow" aria-hidden="true">
-            {ear ? "EQ COACH" : "AI MIXCOACH"}
-          </span>
-          <h2>{ear ? "Hỏi về bài này" : "AI MixCoach"}</h2>
+      {/* Part 1 (flex-shrink: 0): Clean Header + Sliding Segmented Control */}
+      <div className="mxDockHeader">
+        <div className="mxDockTopRow">
+          <div className="mxDockTitleBlock">
+            <h2>{ear ? "Hỏi về bài này" : "AI MixCoach"}</h2>
+          </div>
+
+          {!ear && (
+            <div className="mxDockActions">
+              <StudyShelf
+                workshops={() => openLab("")}
+                key={"shelf-" + scope}
+                daw={daw === "other" ? "" : daw}
+                disabled={busy}
+                choose={chooseCard}
+              />
+              <button
+                type="button"
+                className="mxSmallBtn"
+                onClick={() => {
+                  clearTurn();
+                  ask("");
+                }}
+              >
+                Mới
+              </button>
+              <button
+                type="button"
+                className={`mxSmallBtn${focus ? " isActive" : ""}`}
+                aria-pressed={focus}
+                title="Mở rộng cột AI MixCoach"
+                onClick={() => setFocus(!focus)}
+              >
+                Tập trung
+              </button>
+              <MixSettingsPopover
+                open={settingsOpen}
+                onToggle={() => setSettingsOpen((v) => !v)}
+                onClose={() => setSettingsOpen(false)}
+                cloud={cloud}
+                cloudModel={settings?.model}
+                cloudEstimate={settings?.estimate}
+                teacher={teacher}
+                blind={blind}
+                local={local}
+                rerank={rerank}
+                model={model}
+                device={device}
+                daw={daw}
+                prefs={prefs}
+                genre={genre}
+                onToggleLocal={(checked) => {
+                  reset();
+                  enable(checked);
+                }}
+                onToggleRerank={(checked) => {
+                  reset();
+                  rank(checked);
+                }}
+                onChangeModel={(m) => {
+                  reset();
+                  chooseModel(m);
+                }}
+                onChangeDevice={(d) => {
+                  reset();
+                  place(d);
+                }}
+                onApplyPreset40={() => {
+                  reset();
+                  chooseModel("qwen2.5:0.5b");
+                  place("cpu");
+                  rank(false);
+                }}
+                onChangeDaw={(val) => {
+                  reset();
+                  setSelection(undefined);
+                  setTurns([]);
+                  session.current = { previous: "", marker: [] };
+                  setEditingDaw(val === "other");
+                  setPrefs({
+                    ...prefs,
+                    daw: val === "other" ? "" : val,
+                  });
+                }}
+                onEditCustomDaw={setEditingDaw}
+                onChangePrefs={(next) => {
+                  reset();
+                  setPrefs(next);
+                }}
+                onChangeGenre={(g) => {
+                  reset();
+                  session.current.conversation = undefined;
+                  style(g);
+                }}
+                onToggleTeacher={() => {
+                  reset();
+                  enable(false);
+                  selectManual(true);
+                  setTeacher(!teacher);
+                }}
+              />
+            </div>
+          )}
         </div>
+
         {!ear && (
-          <div className="sessionActions tools">
-            <StudyShelf
-              workshops={() => openLab("")}
-              key={"shelf-" + scope}
-              daw={daw === "other" ? "" : daw}
-              disabled={busy}
-              choose={chooseCard}
+          <p className="mxDockSubtitle">
+            {file
+              ? data
+                ? `Đã đo ${data.start.toFixed(1)}–${(data.start + data.duration).toFixed(1)} s · ${file.name.slice(0, 26)}`
+                : `Đã nạp ${file.name.slice(0, 28)} · Sẵn sàng hỏi`
+              : "Chưa nạp tệp · Kéo WAV lên phổ tần hoặc hỏi ngay"}
+          </p>
+        )}
+
+        {!ear && (
+          <div
+            className="mxDockSegControl"
+            role="tablist"
+            aria-label="Chuyển đổi AI MixCoach và Lịch sử nộp"
+            ref={segWrapRef}
+          >
+            <span
+              className="mxDockSegSlider"
+              style={{
+                transform: `translateX(${segSlider.left}px)`,
+                width: `${segSlider.width}px`,
+              }}
+              aria-hidden="true"
             />
             <button
               type="button"
-              onClick={() => {
-                clearTurn();
-                ask("");
-              }}
+              role="tab"
+              data-tab="coach"
+              aria-selected={dockTab === "coach"}
+              className={dockTab === "coach" ? "isActive" : ""}
+              onClick={() => setDockTab("coach")}
             >
-              Mới
+              AI MixCoach
             </button>
             <button
               type="button"
-              aria-pressed={focus}
-              onClick={() => setFocus(!focus)}
+              role="tab"
+              data-tab="history"
+              aria-selected={dockTab === "history"}
+              className={dockTab === "history" ? "isActive" : ""}
+              onClick={() => setDockTab("history")}
             >
-              Tập trung
+              Lịch sử nộp ({recentVersions.length + prefs.submissions.length})
             </button>
           </div>
         )}
@@ -798,221 +914,267 @@ export function MixCoach({
 
       {ear && composerForm}
 
-      <div className="calmCoachScrollBody">
-        {!ear && (
-          <p className="calmDockContextLine studioMono">
-            {file
-              ? data
-                ? `Đang phân tích ${data.start.toFixed(2)}–${(data.start + data.duration).toFixed(2)} s · ${file.name.slice(0, 26)}`
-                : `Tệp: ${file.name.slice(0, 30)} · Sẵn sàng hỏi`
-              : "Chưa nạp tệp · Hỏi kiến thức hoặc kéo WAV vào bên trái"}
-          </p>
-        )}
-
-        {teacher && !blind && (
-          <TeacherControls
-            stop={() => {
-              reset();
-              setTeacher(false);
-              void stopDaily()
-                .then(() => say("Đã thu hồi quyền hằng ngày."))
-                .catch(() =>
-                  say("Đã dừng tại đây. Chưa xác nhận thu hồi ở máy chủ."),
-                );
-            }}
-          />
-        )}
-
-        {inCheck() && (
-          <p className="calmWarnNote">
-            Đang tự kiểm tiếng vỗ tay.{" "}
-            <Link to="/practice/clap?mode=listen">
-              Quay lại bài nghe hoặc mở hướng dẫn
-            </Link>
-          </p>
-        )}
-
-        <span
-          ref={notice}
-          className="calmCoachNotice"
-          role={status ? "status" : undefined}
-          aria-live="polite"
-          style={{ scrollMarginTop: 76 }}
-        >
-          {status ||
-            (answer && (
-              <span className="coachAnnounce">
-                Coach đã trả lời. Xem hướng dẫn bên dưới.
-              </span>
-            ))}
-        </span>
-
-        {!ear && openKey !== undefined && (
-          <Workshops
-            key={"workshops-" + scope}
-            initial={openKey}
+      {/* Part 2 (flex: 1; min-height: 0; overflow-y: auto): Independent Scroll Body */}
+      <div className="calmCoachScrollBody mxDockScrollBody" key={dockTab}>
+        {!ear && dockTab === "history" ? (
+          <MixHistoryTab
+            scope={scope}
+            genre={genre}
             stop={stop}
-            close={() => {
-              openLab(undefined);
-              review(undefined);
-            }}
-            rate={(lesson, repeat) =>
-              setPrefs((p) => ({
-                ...p,
-                attempts: [
-                  {
-                    skill: "ref-lab-" + lesson.id,
-                    title: lesson.title,
-                    date: Date.now(),
-                    repeat,
-                  },
-                  ...p.attempts,
-                ].slice(0, 32),
-              }))
-            }
-          />
-        )}
-
-        {!ear && openKey === undefined && currentReview && (
-          <RecallPanel
-            key={currentReview.name}
-            item={currentReview}
-            close={() => review(undefined)}
-            choose={(card) => {
-              const example = currentReview.example;
-              const prompt = examplePrompt(card.topic, example);
-              const symbol = savedNinth(card.topic, example);
-              chooseCard(
-                example && prompt
-                  ? {
-                      ...card,
-                      chapter: card.topic,
-                      topic: symbol ? card.topic : example,
-                      symbol,
-                      prompt,
-                    }
-                  : card,
-              );
-            }}
-          />
-        )}
-
-        {answer ? (
-          <MixCoachResponse
-            responsePanel={responsePanel}
-            answer={answer}
-            blind={blind}
-            busy={busy}
-            cloud={cloud}
-            teacher={teacher}
-            ear={ear}
-            daw={daw}
+            versions={recentVersions}
             prefs={prefs}
-            question={question}
-            rated={rated}
-            skill={skill}
-            version={version}
-            comparison={comparison}
-            reflection={reflection}
-            guide={guide}
-            chatTicket={chatTicket}
-            submit={submit}
-            setBlind={setBlind}
-            setPrefs={setPrefs}
-            setSelection={setSelection}
-            reset={reset}
-            ask={ask}
-            say={say}
-            record={record}
-            stop={stop}
+            onUpdatePrefs={setPrefs}
+            onGoToCoach={() => setDockTab("coach")}
           />
         ) : (
-          !ear &&
-          !focus &&
-          !busy && (
-            <div className="calmEmptyCoachGuide">
-              <p className="calmGuideLead">
-                {file
-                  ? "Bấm Hỏi Coach bên dưới để kiểm tra pha mono, độ đục Low-Mid hoặc cân bằng kick/bass trên tệp vừa nạp."
-                  : "Đặt câu hỏi trực tiếp về mix, EQ hoặc chọn một tình huống FL Studio nhanh:"}
-              </p>
-              {!file && daw === "FL Studio" && !turns.length && (
-                <div
-                  className="flStarters"
-                  role="group"
-                  aria-label="Bắt đầu với FL Studio"
-                >
-                  {flStarters.map(([label, prompt]) => (
-                    <button
-                      type="button"
-                      key={label}
-                      onClick={() => {
-                        readOnly(true);
-                        void submit(undefined, prompt);
-                      }}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                  <Link className="calmStarterLink" to="/learn/song">
-                    Làm bài nhạc đầu tiên →
-                  </Link>
-                </div>
-              )}
-            </div>
-          )
-        )}
+          <>
+            {teacher && !blind && (
+              <TeacherControls
+                stop={() => {
+                  reset();
+                  setTeacher(false);
+                  void stopDaily()
+                    .then(() => say("Đã thu hồi quyền hằng ngày."))
+                    .catch(() =>
+                      say("Đã dừng tại đây. Chưa xác nhận thu hồi ở máy chủ."),
+                    );
+                }}
+              />
+            )}
 
-        <MixCoachDrawers
-          ear={ear}
-          blind={blind}
-          focus={focus}
-          scope={scope}
-          epoch={epoch}
-          busy={busy}
-          file={file}
-          data={data}
-          knowledge={knowledge}
-          genre={genre}
-          teacher={teacher}
-          local={local}
-          rerank={rerank}
-          model={model}
-          device={device}
-          prefs={prefs}
-          openHistory={openHistory}
-          lessons={lessons}
-          turns={turns}
-          stats={stats}
-          meter={meter}
-          expanded={expanded}
-          version={version}
-          aligned={aligned}
-          bInput={bInput}
-          stop={stop}
-          reset={reset}
-          enable={enable}
-          rank={rank}
-          chooseModel={chooseModel}
-          place={place}
-          setPrefs={setPrefs}
-          forget={forget}
-          clearTurn={clearTurn}
-          resumeLoop={(composition) => {
-            clearTurn();
-            session.current.conversation = { subject: "compose", composition };
-            void submit(undefined, "Quay lại hợp âm");
-          }}
-          setMeter={setMeter}
-          review={review}
-          expand={expand}
-          removeB={removeB}
-          chooseB={choose}
-          confirmAligned={confirm}
-          submitB={submit}
-        />
+            {inCheck() && (
+              <p className="calmWarnNote">
+                Đang tự kiểm tiếng vỗ tay.{" "}
+                <Link to="/practice/clap?mode=listen">
+                  Quay lại bài nghe hoặc mở hướng dẫn
+                </Link>
+              </p>
+            )}
+
+            <span
+              ref={notice}
+              className="calmCoachNotice"
+              role={status ? "status" : undefined}
+              aria-live="polite"
+              style={{ scrollMarginTop: 76 }}
+            >
+              {status ||
+                (answer && (
+                  <span className="coachAnnounce">
+                    Coach đã trả lời. Xem hướng dẫn bên dưới.
+                  </span>
+                ))}
+            </span>
+
+            {!ear && openKey !== undefined && (
+              <Workshops
+                key={"workshops-" + scope}
+                initial={openKey}
+                stop={stop}
+                close={() => {
+                  openLab(undefined);
+                  review(undefined);
+                }}
+                rate={(lesson, repeat) =>
+                  setPrefs((p) => ({
+                    ...p,
+                    attempts: [
+                      {
+                        skill: "ref-lab-" + lesson.id,
+                        title: lesson.title,
+                        date: Date.now(),
+                        repeat,
+                      },
+                      ...p.attempts,
+                    ].slice(0, 32),
+                  }))
+                }
+              />
+            )}
+
+            {!ear && openKey === undefined && currentReview && (
+              <RecallPanel
+                key={currentReview.name}
+                item={currentReview}
+                close={() => review(undefined)}
+                choose={(card) => {
+                  const example = currentReview.example;
+                  const prompt = examplePrompt(card.topic, example);
+                  const symbol = savedNinth(card.topic, example);
+                  chooseCard(
+                    example && prompt
+                      ? {
+                          ...card,
+                          chapter: card.topic,
+                          topic: symbol ? card.topic : example,
+                          symbol,
+                          prompt,
+                        }
+                      : card,
+                  );
+                }}
+              />
+            )}
+
+            {answer ? (
+              <>
+                {!ear && detectedBand && onHighlightBand && (
+                  <button
+                    type="button"
+                    className={`mxBandLinkChip${activeBand === detectedBand ? " isActive" : ""}`}
+                    onClick={() =>
+                      onHighlightBand(
+                        detectedBand,
+                        `${answer.summary.slice(0, 34)}`,
+                      )
+                    }
+                  >
+                    <span>Soi dải tần liên quan trên phổ Spectrum →</span>
+                  </button>
+                )}
+                <MixCoachResponse
+                  responsePanel={responsePanel}
+                  answer={answer}
+                  blind={blind}
+                  busy={busy}
+                  cloud={cloud}
+                  teacher={teacher}
+                  ear={ear}
+                  daw={daw}
+                  prefs={prefs}
+                  question={question}
+                  rated={rated}
+                  skill={skill}
+                  version={version}
+                  comparison={comparison}
+                  reflection={reflection}
+                  guide={guide}
+                  chatTicket={chatTicket}
+                  submit={submit}
+                  setBlind={setBlind}
+                  setPrefs={setPrefs}
+                  setSelection={setSelection}
+                  reset={reset}
+                  ask={ask}
+                  say={say}
+                  record={record}
+                  stop={stop}
+                />
+              </>
+            ) : (
+              !ear &&
+              !busy && (
+                <div className="mxTipsStack">
+                  <div className="mxTipsSectionHead">
+                    <span className="mxSettingsEyebrow studioMono">
+                      GỢI Ý CHỈNH FL STUDIO
+                    </span>
+                    <small>Bấm thẻ để soi phổ</small>
+                  </div>
+
+                  <div className="mxTipCards">
+                    {MIX_QUICK_TIPS.map((tip) => {
+                      const isLit = activeBand === tip.band;
+                      return (
+                        <button
+                          key={tip.id}
+                          type="button"
+                          className={`calm-subpanel mxTipCard${isLit ? " isLit" : ""}`}
+                          onClick={() => {
+                            onHighlightBand?.(tip.band, tip.callout);
+                            ask(tip.prompt);
+                          }}
+                        >
+                          <div className="mxTipTop">
+                            <strong>{tip.title}</strong>
+                            <span className="mxTipArrow" aria-hidden="true">
+                              →
+                            </span>
+                          </div>
+                          <code className="mxTipParam studioMono">
+                            {tip.param}
+                          </code>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {!file && daw === "FL Studio" && !turns.length && (
+                    <div
+                      className="mxQuickChips"
+                      role="group"
+                      aria-label="Bắt đầu với FL Studio"
+                    >
+                      {flStarters.map(([label, prompt]) => (
+                        <button
+                          type="button"
+                          key={label}
+                          className="mxQuickChip"
+                          onClick={() => {
+                            readOnly(true);
+                            void submit(undefined, prompt);
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                      <Link className="mxQuickChip isWarm" to="/learn/song">
+                        Làm bài nhạc đầu tiên →
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              )
+            )}
+
+            <MixCoachDrawers
+              ear={ear}
+              blind={blind}
+              focus={focus}
+              scope={scope}
+              epoch={epoch}
+              busy={busy}
+              file={file}
+              data={data}
+              knowledge={knowledge}
+              genre={genre}
+              teacher={teacher}
+              prefs={prefs}
+              openHistory={openHistory}
+              lessons={lessons}
+              turns={turns}
+              stats={stats}
+              meter={meter}
+              expanded={expanded}
+              version={version}
+              aligned={aligned}
+              bInput={bInput}
+              stop={stop}
+              reset={reset}
+              setPrefs={setPrefs}
+              forget={forget}
+              clearTurn={clearTurn}
+              resumeLoop={(composition) => {
+                clearTurn();
+                session.current.conversation = {
+                  subject: "compose",
+                  composition,
+                };
+                void submit(undefined, "Quay lại hợp âm");
+              }}
+              setMeter={setMeter}
+              review={review}
+              expand={expand}
+              removeB={removeB}
+              chooseB={choose}
+              confirmAligned={confirm}
+              submitB={submit}
+            />
+          </>
+        )}
       </div>
 
+      {/* Part 3 (flex-shrink: 0): Natural Bottom Flex Composer — NEVER fixed/absolute */}
       {!ear && composerForm}
     </section>
   );

@@ -20,6 +20,7 @@ class Policy:
     distinct: int = 2
     first: int = 48*3600
     later: int = 7*86400
+    retry: int = 86400
 
 
 class JournalWrite(Notebook):
@@ -32,13 +33,17 @@ class JournalWrite(Notebook):
 class JournalEvent(Model):
     request: JournalWrite
     lesson: str
-    version: Literal[1, 2]
+    version: Literal[1, 2, 3]
     attempt: int
     at: int
     feedback: DrillFeedback
 
 
 class ReviewPlan(Model):
+    formulas: int
+    recognized: int
+    legacy_scale: bool
+    retry: bool
     viewed: bool
     independent: int
     helped: bool
@@ -74,6 +79,8 @@ def identity(skill: Skill, seed: int) -> tuple[int, ...]:
         if skill=="repair":
             ns,i=repair(seed)
             return (*ns,i)
+    if skill=="scale":
+        return (-3,seed%2)
     # Two entries in the interval rotation teach the same ascending major third.
     if skill == "ear":
         return (*target(seed), *rests(seed))
@@ -97,8 +104,10 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy(), *,
     success: set[tuple[int, ...]] = set()
     seen: set[tuple[int, ...]] = set()
     previewed: set[tuple[int, ...]] = set()
-    assisted = {identity(skill, 0)}
+    assisted = set() if skill=='scale' else {identity(skill, 0)}
     used_keys: set[int] = set()
+    formulas: set[int] = set()
+    legacy_scale = retry = False
     recent: list[JournalEvent] = []
     state = "Chưa kiểm"
     last = None
@@ -115,11 +124,16 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy(), *,
             if due and e.at>=due:
                 due = e.at+86400
             continue
-        if a.seed == selected and e.request.project == project and (e.version==2 or a.seed<2000):
+        if a.seed == selected and e.request.project == project and (e.version>=2 or a.seed<2000):
             current = e
         last = e
         recent.append(e)
         key = identity(skill, a.seed%PERIOD[skill] if e.version==1 and a.seed>=2000 else a.seed)
+        if skill=="scale" and key[0]==-3 and e.version<3:
+            # Replay the old clock without crediting those answers as keyboard work.
+            legacy_scale=True
+            if a.seed%14:
+                key=(-4,a.seed%14)
         seed = max(seed, a.seed+1)
         if a.hint or a.seed==0 or e.request.mode=="example" or e.request.action=="hint":
             assisted.add(key)
@@ -128,6 +142,14 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy(), *,
                 state = "Đã xem gợi ý"
             continue
         if e.feedback.code=="unheard":
+            continue
+        if skill=="scale" and key[0]==-3:
+            if e.feedback.code=="ok" and key not in assisted and a.seed:
+                formulas.add(a.seed%2)
+                if not level:
+                    state="Nhớ công thức · cần dựng trên phím"
+            elif e.feedback.code!="ok":
+                assisted.add(key)
             continue
         if 3000<=a.seed<4140 and e.version!=1:
             if not level and not success:
@@ -142,10 +164,17 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy(), *,
             continue
         if e.feedback.code!="ok":
             state = "Cần sửa · "+e.feedback.detail
+            official = (due and e.at>=due and e.request.mode=="exam"
+                        and key not in assisted and key not in seen and not a.hint)
             assisted.add(key)
-            success.clear()
-            used_keys.clear()
-            due = level = 0
+            if e.version<3:
+                success.clear()
+                used_keys.clear()
+                due = level = 0
+            elif official:
+                retry=True
+                due=e.at+policy.retry
+                state="Cần củng cố · "+e.feedback.detail
             continue
         if key in assisted:
             if not level:
@@ -163,6 +192,7 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy(), *,
         seen.add(key)
         success.add(key)
         if due and e.at>=due:
+            retry=False
             level+=1
             verified=max(verified,level)
             due = e.at+policy.later if level==2 else 0
@@ -183,7 +213,9 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy(), *,
         if all(identity(skill, n) in assisted | seen for n in candidates):
             state += " · Đã hết đề mới trong bộ cũ, chuyển sang mẫu có khoảng nghỉ"
         candidates.extend(range(1000, 1192 if skill=="ear" else 1128))
-    if not ready and skill=="ear" and 4000<=selected<4140:
+    if skill=="scale" and (ready or selected<3000 or selected>=4000):
+        candidates=list(range(2000,2000+COUNTS[skill]))
+    elif not ready and skill=="ear" and 4000<=selected<4140:
         start=4000+(selected-4000)//14*14
         candidates=list(range(selected+1,start+14))+list(range(start,selected))
     elif not ready and 3000<=selected<4000:
@@ -207,10 +239,11 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy(), *,
     if exhausted:
         state += " · " + ("Đang giữ đề mới cho lần ôn" if available else "Hết đề độc lập, hãy thử vận dụng")
     seed = available[0] if not exhausted else 1
-    return ReviewPlan(skill=skill,stage=state,due=due,round=level,seed=seed,last=last,recent=recent[-10:],
+    return ReviewPlan(formulas=len(formulas), recognized=sum(k[0]==-1 for k in seen),
+                      legacy_scale=legacy_scale, retry=retry,skill=skill,stage=state,due=due,round=level,seed=seed,last=last,recent=recent[-10:],
                       ready=ready, confirmation=confirm, assisted=identity(skill, selected) in assisted,viewed=viewed,
                       current=current, exhausted=exhausted,
-                      independent=sum(key[0]>=0 for key in seen),helped=bool(len(assisted)>1 or any(e.request.answer.hint for e in recent)),verified=verified)
+                      independent=sum(key[0]>=0 for key in seen),helped=bool(len(assisted)>(0 if skill=="scale" else 1) or any(e.request.answer.hint for e in recent)),verified=verified)
 
 
 def inspect_journal(db: sqlite3.Connection) -> int:
@@ -218,7 +251,7 @@ def inspect_journal(db: sqlite3.Connection) -> int:
     for profile,operation,body in db.execute("SELECT profile,operation,body FROM foundation_log"):
         event=JournalEvent.model_validate_json(body)
         item=event.request
-        expected=task(item.answer).lesson if event.version==2 else LESSON[item.answer.skill]
+        expected=task(item.answer).lesson if event.version>=2 else LESSON[item.answer.skill]
         if (item.profile,item.operation,expected)!=(profile,operation,event.lesson):
             raise ValueError("Inconsistent practice journal")
         total+=1
@@ -268,7 +301,7 @@ def journal(path: Path, item: Notebook, now: int | None=None, selected: int = 1)
                             result=DrillFeedback(code="application",detail="Đúng phần dựng. Hãy tự thử nối hai hợp âm trên bản đệm và ghi ô đã dùng.")
                     count=sum(e.request.action=="check" for e in prior)
                     event=JournalEvent(request=item,at=at,attempt=count+int(item.action=="check"),
-                                       lesson=task(a).lesson,version=2,feedback=result)
+                                       lesson=task(a).lesson,version=3,feedback=result)
                     db.execute("INSERT INTO foundation_log VALUES(?,?,?)",
                                (item.profile,item.operation,event.model_dump_json()))
                     events.append(event)

@@ -4,12 +4,14 @@ import type { PathLesson, Notebook } from "./models";
 import { request } from "./http";
 import { usePlayer } from "./audio";
 import { Keyboard, keys, names } from "./FoundationSound";
+import {DeepListening} from "./DeepListening";
 export function FoundationPath({ book }: { book: Notebook }) {
   const [list, fill] = useState<PathLesson[]>([]),
     [error, warn] = useState(false);
   const [params, set] = useSearchParams();
   const index = Number(params.get("step")) || 0;
   const lesson = list[index] ?? list[0];
+  const deep=params.get("deep")==="1"
   const [answer, respond] = useState(-1),
     [tones, mark] = useState<number[]>([]);
   const p = usePlayer(() => {});
@@ -52,6 +54,8 @@ export function FoundationPath({ book }: { book: Notebook }) {
           ))}
         </div>
         <h2>{lesson.title}</h2>
+        {(index<6||index===9)&& <button aria-pressed={deep} onClick={()=>{p.stop();set({step:String(index),deep:deep?"0":"1"})}}>{deep?"Về phần ngắn":"Học sâu hơn"}</button>}
+        {deep && (index<6||index===9) ? <DeepListening key={JSON.stringify([book,index])} book={book} topic={index===9?2:index}/> : <>
         <div className="fd-row">
           {lesson.examples.map((x) => (
             <button
@@ -154,6 +158,7 @@ export function FoundationPath({ book }: { book: Notebook }) {
             {lesson.reason}
           </p>
         )}
+        </>}
       </section>
       <aside>
         <h2>Dùng trong bài của tôi</h2>

@@ -165,7 +165,7 @@ export function StudioHubView({
             </div>
             <strong>Công cụ bổ trợ &amp; Đối chiếu</strong>
             <div className="stHubMiniLinks">
-              <Link to="/studio/compare">Đối chiếu A/B &amp; ABX</Link>
+              <Link to="/studio/compare">So sánh A/B · Đối chiếu ABX</Link>
               <Link to="/studio/fl">Sơ đồ FL Studio &amp; bài nghe</Link>
               <Link to="/studio/sound">Phòng nghe nhạc cụ</Link>
               <Link to="/studio/stems">Phân tích stem</Link>

@@ -77,6 +77,11 @@ function Editor({
       { revision: number; cursor: number; stage: number } | undefined,
   );
   const [done, finish] = useState(false);
+  // Consume the transfer only once it is durable. Before saving, undo still
+  // needs the clip and a failed save must leave the incoming material intact.
+  useEffect(() => {
+    if (incoming && done && !dirty && !busy) open(book);
+  }, [incoming, done, dirty, busy, open, book]);
   const [undo, remember] = useState<PieceData[]>([]);
   function accept(all: PieceTake[]) {
     setRows(all);
@@ -361,7 +366,7 @@ function Editor({
                 </button>
                 <button
                   onClick={() => {
-                    update({ clip: incoming.clip });
+                    update({ clip: incoming.clip, interpretation:"" });
                     finish(true);
                   }}
                 >
@@ -469,7 +474,11 @@ function Editor({
                       .join(" / ")}{" "}
                     · Tính từ đầu ô, 480 xung mỗi phách
                   </small>
-                  <button onClick={() => update({ clip: null })}>
+                  {bar.clip.layer==="voicing" && <label>Cách hiểu hợp âm · tự khai
+                    <input maxLength={200} value={bar.interpretation??""} onChange={e=>update({interpretation:e.target.value})}/>
+                  </label>}
+                  {!dirty && latest?.reports[d.cursor] && <p>{latest.reports[d.cursor]}</p>}
+                  <button onClick={() => update({ clip: null, interpretation:"" })}>
                     Bỏ đoạn nhập
                   </button>
                 </div>
@@ -798,6 +807,7 @@ function Editor({
           </button>
         </div>
         <p role="status">{message}</p>
+        {latest&&<Link to="/learn/foundation/production" state={{foundationBook:book}}>Dùng bản đã lưu để sản xuất</Link>}
         {block.state === "blocked" && (
           <div role="alert">
             Đang sửa bài. <button onClick={block.reset}>Ở lại</button>

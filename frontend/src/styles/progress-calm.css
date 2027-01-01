@@ -1,0 +1,1659 @@
+/* ==========================================================================
+   Calm Studio (Silky Layered Surface) — Progress & Practice Logs (/progress)
+   Locked 100vh Split Workspace · Zero aurora.css appends
+   ========================================================================== */
+
+main.studioMain.lockedStage > .studioScrollViewport:has(> .calmProgressStage) {
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.calmProgressStage {
+  --pr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pr-bg: #090b10;
+  --pr-text: #eef1f6;
+  --pr-text-2: #8f98a8;
+  --pr-muted: #636c7c;
+  --pr-champagne: var(--accent-champagne, #e5c17a);
+  --pr-emerald: var(--accent-emerald, #34d399);
+
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  color: var(--pr-text) !important;
+  font-family: var(--font-ui, "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif) !important;
+  background-color: var(--pr-bg) !important;
+  background-image:
+    radial-gradient(620px 260px at 18% 0%, rgba(229, 193, 122, 0.042), transparent 70%),
+    radial-gradient(620px 260px at 84% 0%, rgba(148, 163, 184, 0.038), transparent 70%) !important;
+  box-sizing: border-box !important;
+}
+
+.calmProgressStage *,
+.calmProgressStage *::before,
+.calmProgressStage *::after {
+  box-sizing: border-box;
+}
+
+/* Neutralize legacy aurora.css element-level padding/border/min-height rules */
+.calmProgressStage section,
+.calmProgressStage article,
+.calmProgressStage aside,
+.calmProgressStage header {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.calmProgressStage button,
+.calmProgressStage a {
+  min-height: 0 !important;
+  min-width: 0 !important;
+}
+
+.calmProgressStage .studioMono {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.calmProgressStage button:focus-visible,
+.calmProgressStage a:focus-visible {
+  outline: 1.5px solid rgba(229, 193, 122, 0.72) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   1. Silky Layered Surface Primitives
+   ========================================================================== */
+.calmProgressStage .calm-card {
+  border-radius: 15px !important;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 30, 42, 0.52) 0%,
+    rgba(15, 19, 27, 0.94) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.055) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 10px 30px -16px rgba(0, 0, 0, 0.72) !important;
+  transition:
+    border-color 180ms var(--pr-ease),
+    box-shadow 180ms var(--pr-ease),
+    transform 45ms var(--pr-ease);
+}
+
+.calmProgressStage .calm-card-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.115) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 14px 32px -16px rgba(0, 0, 0, 0.8) !important;
+}
+
+.calmProgressStage .calm-card-warm {
+  background:
+    radial-gradient(280px 140px at 8% 0%, rgba(229, 193, 122, 0.095), transparent 72%),
+    linear-gradient(180deg, rgba(24, 30, 42, 0.56) 0%, rgba(15, 19, 27, 0.95) 100%) !important;
+  border: 1px solid rgba(229, 193, 122, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(229, 193, 122, 0.12),
+    0 10px 30px -16px rgba(0, 0, 0, 0.74) !important;
+}
+
+.calmProgressStage .calm-subpanel {
+  border-radius: 12px !important;
+  background: rgba(9, 11, 16, 0.52) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+  transition:
+    border-color 180ms var(--pr-ease),
+    background 180ms var(--pr-ease),
+    transform 45ms var(--pr-ease);
+}
+
+/* Tactile Arrow Slide & Buttons */
+.calmProgressStage .prArrowLink {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  text-decoration: none !important;
+}
+
+.calmProgressStage .prArrowLink .prArrow {
+  display: inline-block;
+  transition: transform 160ms var(--pr-ease);
+}
+
+.calmProgressStage .prArrowLink:hover .prArrow {
+  transform: translateX(3px);
+}
+
+.calmProgressStage .prBtnQuiet {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 34px !important;
+  padding: 0 13px !important;
+  border-radius: 9px !important;
+  background: rgba(21, 25, 34, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  color: var(--pr-text) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--pr-ease),
+    background 180ms var(--pr-ease),
+    box-shadow 180ms var(--pr-ease),
+    transform 45ms var(--pr-ease);
+}
+
+.calmProgressStage .prBtnQuiet svg {
+  width: 14px;
+  height: 14px;
+  color: var(--pr-text-2);
+}
+
+.calmProgressStage .prBtnQuiet:hover {
+  background: rgba(28, 34, 46, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+}
+
+.calmProgressStage .prBtnQuiet:active {
+  transform: scale(0.98) !important;
+}
+
+.calmProgressStage .prBtnChampagne {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 34px !important;
+  padding: 0 15px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(180deg, #eed194 0%, #dbb265 100%) !important;
+  border: 1px solid rgba(255, 244, 214, 0.45) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 18px -8px rgba(229, 193, 122, 0.4) !important;
+  color: #111317 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    filter 160ms var(--pr-ease),
+    transform 160ms var(--pr-ease),
+    box-shadow 160ms var(--pr-ease);
+}
+
+.calmProgressStage .prBtnChampagne svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.5;
+}
+
+.calmProgressStage .prBtnChampagne:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 10px 22px -8px rgba(229, 193, 122, 0.48) !important;
+}
+
+.calmProgressStage .prBtnChampagne:active:not(:disabled) {
+  transform: scale(0.98) !important;
+  transition-duration: 45ms;
+}
+
+.calmProgressStage .prBtnChampagne:disabled {
+  opacity: 0.6 !important;
+  cursor: wait;
+}
+
+/* ==========================================================================
+   2. Frosted Sub-Header (54px — Zero Descender Clipping)
+   ========================================================================== */
+.calmProgressStage .prSubHeader {
+  flex: 0 0 54px !important;
+  min-height: 54px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 0 24px !important;
+  background: rgba(9, 11, 16, 0.65) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055) !important;
+  overflow: visible !important;
+  position: relative;
+  z-index: 20;
+}
+
+.calmProgressStage .prSubHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.calmProgressStage .prPageTitle {
+  margin: 0 !important;
+  padding: 2px 0 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--pr-text) !important;
+  overflow: visible !important;
+  white-space: nowrap;
+}
+
+.calmProgressStage .prSummaryPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 19, 25, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11.5px;
+  color: var(--pr-text-2);
+  white-space: nowrap;
+}
+
+.calmProgressStage .prPillDot {
+  font-style: normal;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prSummaryPill em {
+  font-style: normal;
+  color: var(--pr-text-2);
+}
+
+.calmProgressStage .prSummaryPill em.isDue {
+  color: var(--pr-champagne);
+  font-weight: 600;
+}
+
+.calmProgressStage .prSubHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. Split 2-Column Locked Workspace (1fr 382px)
+   ========================================================================== */
+.calmProgressStage .prSplitWorkspace {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 382px !important;
+  gap: 16px !important;
+  padding: 16px 24px !important;
+  overflow: hidden !important;
+}
+
+.calmProgressStage .prLeftColumn {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ==========================================================================
+   4. Row 1 — 3 Compact KPI Cards
+   ========================================================================== */
+.calmProgressStage .prKpiRow {
+  flex: 0 0 auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+.calmProgressStage .prKpiCard {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 15px 17px 14px !important;
+}
+
+.calmProgressStage .prKpiHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.calmProgressStage .prKpiHeadText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.calmProgressStage .prKpiEyebrow {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--pr-text-2);
+}
+
+.calmProgressStage .prKpiValue {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--pr-text);
+  line-height: 1.25;
+}
+
+.calmProgressStage .prKpiValue em,
+.calmProgressStage .prKpiValue .isWarm {
+  font-style: normal;
+  color: var(--pr-champagne);
+}
+
+.calmProgressStage .prKpiValue .isEmerald {
+  color: var(--pr-emerald);
+}
+
+/* SVG Compact Progress Ring */
+.calmProgressStage .prKpiRing {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.calmProgressStage .prKpiRing svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.calmProgressStage .prRingTrack {
+  fill: rgba(9, 11, 16, 0.55);
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 2;
+}
+
+.calmProgressStage .prRingFill {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 280ms var(--pr-ease);
+}
+
+.calmProgressStage .prKpiRing.tone-champagne .prRingFill {
+  stroke: var(--pr-champagne);
+}
+
+.calmProgressStage .prKpiRing.tone-emerald .prRingFill {
+  stroke: var(--pr-emerald);
+  filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.42));
+}
+
+.calmProgressStage .prKpiRing span {
+  position: relative;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--pr-text-2);
+}
+
+.calmProgressStage .prKpiRing.tone-emerald span {
+  color: var(--pr-emerald);
+}
+
+.calmProgressStage .prKpiRing.tone-champagne span {
+  color: var(--pr-champagne);
+}
+
+.calmProgressStage .prKpiDesc {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.48 !important;
+  color: var(--pr-muted) !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.calmProgressStage .prActionLink {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--pr-text) !important;
+  width: fit-content;
+  transition: color 150ms var(--pr-ease);
+}
+
+.calmProgressStage .prActionLink.isWarm {
+  color: var(--pr-champagne) !important;
+}
+
+.calmProgressStage .prActionLink:hover {
+  color: var(--pr-champagne) !important;
+}
+
+/* ==========================================================================
+   5. Row 2 — 65-Skill Mastery Card (Combined with Next Due Review)
+   ========================================================================== */
+.calmProgressStage .prMasteryCard {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 15px 18px 13px !important;
+}
+
+.calmProgressStage .prMasteryHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calmProgressStage .prMasteryTitleGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmProgressStage .prMasteryTitleGroup h2 {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+  color: var(--pr-text) !important;
+}
+
+.calmProgressStage .prInfoBtn {
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: var(--pr-muted) !important;
+  cursor: pointer;
+  transition:
+    color 150ms var(--pr-ease),
+    border-color 150ms var(--pr-ease),
+    background 150ms var(--pr-ease),
+    transform 45ms var(--pr-ease);
+}
+
+.calmProgressStage .prInfoBtn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.calmProgressStage .prInfoBtn:hover,
+.calmProgressStage .prInfoBtn.isOpen {
+  color: var(--pr-champagne) !important;
+  border-color: rgba(229, 193, 122, 0.4) !important;
+  background: rgba(229, 193, 122, 0.1) !important;
+}
+
+.calmProgressStage .prInfoBtn:active {
+  transform: scale(0.96) !important;
+}
+
+.calmProgressStage .prInfoPopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 310px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: rgba(18, 22, 31, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.8);
+  z-index: 45;
+  animation: prPopIn 140ms var(--pr-ease) both;
+}
+
+.calmProgressStage .prInfoPopover.isAlignRight {
+  left: auto;
+  right: -40px;
+}
+
+.calmProgressStage .prInfoPopover strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--pr-champagne);
+  margin-bottom: 6px;
+}
+
+.calmProgressStage .prInfoPopover p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: var(--pr-text-2) !important;
+}
+
+.calmProgressStage .prInfoPopover p + p {
+  margin-top: 6px !important;
+}
+
+@keyframes prPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.calmProgressStage .prMasteryLegend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prMasteryLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calmProgressStage .prLegDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.calmProgressStage .prLegDot.isSteps {
+  background: var(--pr-text);
+}
+
+.calmProgressStage .prLegDot.isConfirmed {
+  background: var(--pr-champagne);
+}
+
+.calmProgressStage .prTierGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.calmProgressStage .prTierPanel {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+  text-decoration: none !important;
+}
+
+.calmProgressStage .prTierPanel:hover {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(15, 19, 27, 0.78) !important;
+}
+
+.calmProgressStage .prTierPanel:active {
+  transform: scale(0.985) !important;
+}
+
+.calmProgressStage .prTierTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmProgressStage .prTierTop strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pr-text);
+}
+
+.calmProgressStage .prTierPill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--pr-text-2);
+  white-space: nowrap;
+}
+
+.calmProgressStage .prTierPill.isDue {
+  background: rgba(229, 193, 122, 0.11);
+  border-color: rgba(229, 193, 122, 0.24);
+  color: var(--pr-champagne);
+}
+
+.calmProgressStage .prTierPill.isEmerald {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.26);
+  color: var(--pr-emerald);
+}
+
+.calmProgressStage .prTierBarTrack {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.calmProgressStage .prTierBarSteps {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eed194 0%, #d4a855 100%);
+  transition: width 260ms var(--pr-ease);
+}
+
+.calmProgressStage .prTierBarConf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--pr-emerald);
+  transition: width 260ms var(--pr-ease);
+}
+
+.calmProgressStage .prTierFoot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prMasteryFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.calmProgressStage .prDueSummary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--pr-text-2);
+  min-width: 0;
+}
+
+.calmProgressStage .prDueSummary strong {
+  color: var(--pr-text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calmProgressStage .prDueDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pr-champagne);
+  flex-shrink: 0;
+}
+
+.calmProgressStage .prDueDot.isClear {
+  background: var(--pr-emerald);
+}
+
+/* ==========================================================================
+   6. Row 3 — Weekly Rhythm & Achievements Split (grid-cols-2, flex: 1)
+   ========================================================================== */
+.calmProgressStage .prBottomSplit {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+.calmProgressStage .prWeeklyCard,
+.calmProgressStage .prBadgesCard {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 16px 18px 14px !important;
+  min-height: 0 !important;
+}
+
+.calmProgressStage .prCardHeadRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.calmProgressStage .prCardEyebrow {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--pr-text-2);
+  margin-bottom: 3px;
+}
+
+.calmProgressStage .prWeeklyTotal,
+.calmProgressStage .prBadgesTotal {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--pr-text);
+}
+
+.calmProgressStage .prGhostAction {
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--pr-text-2) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  transition: color 150ms var(--pr-ease);
+}
+
+.calmProgressStage .prGhostAction:hover {
+  color: var(--pr-champagne) !important;
+}
+
+.calmProgressStage .prPctPill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(229, 193, 122, 0.12);
+  border: 1px solid rgba(229, 193, 122, 0.22);
+  color: var(--pr-champagne);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Weekly Heat Columns */
+.calmProgressStage .prWeekChart {
+  flex: 1 1 0;
+  min-height: 92px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  padding: 4px 2px 0;
+}
+
+.calmProgressStage .prWeekCol {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.calmProgressStage .prWeekMin {
+  font-size: 10px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prWeekCol.hasMinutes .prWeekMin {
+  color: var(--pr-champagne);
+  font-weight: 600;
+}
+
+.calmProgressStage .prWeekBarTrack {
+  position: relative;
+  width: 24px;
+  flex: 1 1 0;
+  min-height: 58px;
+  max-height: 104px;
+  border-radius: 8px;
+  background: rgba(9, 11, 16, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  transition:
+    border-color 200ms var(--pr-ease),
+    box-shadow 200ms var(--pr-ease);
+}
+
+.calmProgressStage .prWeekCol.isToday .prWeekBarTrack {
+  border-color: rgba(229, 193, 122, 0.55);
+  box-shadow: 0 0 14px -4px rgba(229, 193, 122, 0.35);
+}
+
+.calmProgressStage .prWeekBarFill {
+  width: 100%;
+  height: 0%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #eed194 0%, #c89b49 100%);
+  transition: height 300ms var(--pr-ease);
+}
+
+.calmProgressStage .prWeekLbl {
+  font-size: 10.5px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prWeekCol.isToday .prWeekLbl {
+  color: var(--pr-champagne);
+  font-weight: 700;
+}
+
+.calmProgressStage .prWeeklyFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 11px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prWeeklyFooter strong {
+  color: var(--pr-text-2);
+  font-weight: 600;
+}
+
+/* Achievements 2x2 Grid */
+.calmProgressStage .prAchGrid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.calmProgressStage .prAchTile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-radius: 12px;
+  min-height: 0;
+}
+
+.calmProgressStage .prAchTile.ach-unlocked {
+  background:
+    radial-gradient(160px 90px at 14% 0%, rgba(229, 193, 122, 0.1), transparent 72%),
+    rgba(20, 24, 34, 0.65);
+  border: 1px solid rgba(229, 193, 122, 0.24);
+  box-shadow: inset 0 1px 0 rgba(229, 193, 122, 0.12);
+}
+
+.calmProgressStage .prAchTile.ach-locked {
+  background: rgba(9, 11, 16, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.calmProgressStage .prAchTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.calmProgressStage .prAchIcon {
+  width: 15px;
+  height: 15px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prAchIcon.isDone {
+  color: var(--pr-emerald);
+}
+
+.calmProgressStage .prAchStatus {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prAchTile.ach-unlocked .prAchStatus {
+  color: var(--pr-champagne);
+}
+
+.calmProgressStage .prAchTitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pr-muted);
+  line-height: 1.3;
+}
+
+.calmProgressStage .prAchTile.ach-unlocked .prAchTitle {
+  color: var(--pr-text);
+}
+
+/* ==========================================================================
+   7. Fixed Right Column (382px) — Warm XP Card & Independent Scrollable Log Dock
+   ========================================================================== */
+.calmProgressStage .prRightDock {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.calmProgressStage .prXpCard {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 15px 17px !important;
+}
+
+.calmProgressStage .prXpTopRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmProgressStage .prXpEyebrowGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calmProgressStage .prXpEyebrowGroup .prCardEyebrow {
+  margin-bottom: 0;
+}
+
+.calmProgressStage .prXpDayStats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--pr-text-2);
+}
+
+.calmProgressStage .prXpDayStats small {
+  font-size: 10.5px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prXpHeroLine {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.calmProgressStage .prXpTotal {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--pr-champagne);
+  letter-spacing: -0.02em;
+}
+
+.calmProgressStage .prXpStreak {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pr-text);
+}
+
+.calmProgressStage .prReviewBar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 9px 12px !important;
+}
+
+.calmProgressStage .prReviewInfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--pr-text-2);
+}
+
+.calmProgressStage .prReviewInfo strong {
+  color: var(--pr-text);
+  font-weight: 600;
+}
+
+/* Scrollable Log Dock Card */
+.calmProgressStage .prLogCard {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.calmProgressStage .prLogTabHead {
+  flex: 0 0 auto;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.calmProgressStage .prSegControl {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(9, 11, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.calmProgressStage .prSegSlider {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(31, 38, 52, 0.92) 0%, rgba(21, 26, 36, 0.96) 100%);
+  border: 1px solid rgba(229, 193, 122, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 4px 12px -4px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 200ms var(--pr-ease),
+    width 200ms var(--pr-ease);
+  pointer-events: none;
+}
+
+.calmProgressStage .prSegControl button {
+  position: relative;
+  z-index: 1;
+  padding: 7px 8px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--pr-text-2) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms var(--pr-ease);
+}
+
+.calmProgressStage .prSegControl button.isActive {
+  color: var(--pr-champagne) !important;
+}
+
+/* Thin 4px Internal Scrollbar & 160ms Tab Crossfade */
+.calmProgressStage .prLogScrollBody {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  animation: prTabFade 160ms var(--pr-ease) both;
+}
+
+.calmProgressStage .prLogScrollBody::-webkit-scrollbar {
+  width: 4px;
+}
+
+.calmProgressStage .prLogScrollBody::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 99px;
+}
+
+@keyframes prTabFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calmProgressStage .prLogEmpty {
+  padding: 24px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmProgressStage .prLogEmpty p {
+  margin: 0 !important;
+  font-size: 12.5px !important;
+  color: var(--pr-text-2) !important;
+}
+
+.calmProgressStage .prLogEmpty small {
+  font-size: 11.5px;
+  color: var(--pr-muted);
+  line-height: 1.5;
+}
+
+/* Clap Submission Accordions */
+.calmProgressStage .prClapList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calmProgressStage .prClapAcc {
+  overflow: hidden;
+}
+
+.calmProgressStage .prClapAcc.isOpen {
+  border-color: rgba(255, 255, 255, 0.085) !important;
+}
+
+.calmProgressStage .prClapAccHead {
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 11px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calmProgressStage .prAccChevron {
+  width: 14px;
+  height: 14px;
+  color: var(--pr-muted);
+  flex-shrink: 0;
+  transition:
+    transform 170ms var(--pr-ease),
+    color 170ms var(--pr-ease);
+}
+
+.calmProgressStage .prClapAcc.isOpen .prAccChevron {
+  transform: rotate(90deg);
+  color: var(--pr-champagne);
+}
+
+.calmProgressStage .prClapAccMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calmProgressStage .prClapAccMeta strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pr-text);
+}
+
+.calmProgressStage .prClapStatus {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.calmProgressStage .prClapStatus.isPass {
+  color: var(--pr-emerald);
+}
+
+.calmProgressStage .prClapStatus.isRetry {
+  color: var(--pr-champagne);
+}
+
+.calmProgressStage .prXpChip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--pr-text-2);
+  white-space: nowrap;
+}
+
+.calmProgressStage .prXpChip.isEarned {
+  background: rgba(229, 193, 122, 0.12);
+  border-color: rgba(229, 193, 122, 0.3);
+  color: var(--pr-champagne);
+}
+
+/* Smooth 0fr -> 1fr Accordion Body */
+.calmProgressStage .prAccCollapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 190ms var(--pr-ease);
+}
+
+.calmProgressStage .prClapAcc.isOpen .prAccCollapse {
+  grid-template-rows: 1fr;
+}
+
+.calmProgressStage .prAccInner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 12px;
+}
+
+.calmProgressStage .prClapAcc.isOpen .prAccInner {
+  padding: 0 12px 12px;
+}
+
+.calmProgressStage .prClapOffsetRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 11.5px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prClapOffsetRow strong.isEmerald {
+  color: var(--pr-emerald);
+}
+
+.calmProgressStage .prClapOffsetRow strong.isWarm {
+  color: var(--pr-champagne);
+}
+
+/* 16-Step Mini Strip */
+.calmProgressStage .prMiniSteps16 {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calmProgressStage .prStepCell {
+  height: 15px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.calmProgressStage .prStepCell.isGood {
+  background: var(--pr-emerald);
+  border-color: rgba(167, 243, 208, 0.55);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
+}
+
+.calmProgressStage .prStepCell.isOff {
+  background: var(--pr-champagne);
+  border-color: rgba(253, 230, 138, 0.5);
+  box-shadow: 0 0 8px rgba(229, 193, 122, 0.35);
+}
+
+.calmProgressStage .prClapFeedback {
+  margin: 0 !important;
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+  color: var(--pr-muted) !important;
+}
+
+.calmProgressStage .prClapActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.calmProgressStage .prMiniBtn {
+  height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 11.5px !important;
+  border-radius: 8px !important;
+}
+
+.calmProgressStage .prMiniBtn svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+.calmProgressStage .prMiniBtn.isPlaying {
+  border-color: rgba(229, 193, 122, 0.45) !important;
+  color: var(--pr-champagne) !important;
+}
+
+/* XP Awards Log List */
+.calmProgressStage .prXpLogList {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.calmProgressStage .prXpLogItem {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.calmProgressStage .prXpLogItem:first-child {
+  padding-top: 4px;
+}
+
+.calmProgressStage .prXpLogItem:last-child {
+  border-bottom: none;
+}
+
+.calmProgressStage .prXpLogInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.calmProgressStage .prXpLogInfo strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pr-text);
+}
+
+.calmProgressStage .prXpLogInfo small {
+  font-size: 11.5px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prXpLogDate {
+  font-size: 10.5px;
+  color: var(--pr-muted);
+  margin-top: 2px;
+}
+
+/* Pinned Dock Footer */
+.calmProgressStage .prLogFooter {
+  flex: 0 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  padding: 11px 14px;
+  background: rgba(9, 11, 16, 0.35);
+}
+
+.calmProgressStage .prDockFooterLink {
+  width: 100%;
+  justify-content: space-between !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--pr-text) !important;
+}
+
+.calmProgressStage .prDockFooterLink:hover {
+  color: var(--pr-champagne) !important;
+}
+
+.calmProgressStage .prDockFooterLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmProgressStage .prDockFooterLeft svg {
+  width: 15px;
+  height: 15px;
+  color: var(--pr-champagne);
+}
+
+/* ==========================================================================
+   8. Calendar Modal & Soft Toast
+   ========================================================================== */
+.calmProgressStage .prModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 7, 11, 0.68);
+  backdrop-filter: blur(4px);
+  animation: prFadeBg 140ms var(--pr-ease) both;
+}
+
+@keyframes prFadeBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.calmProgressStage .prModalCard {
+  width: min(468px, 100%);
+  padding: 20px 22px 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #161b26 0%, #10141d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 60px -16px rgba(0, 0, 0, 0.85);
+  animation: prPopIn 140ms var(--pr-ease) both;
+}
+
+.calmProgressStage .prModalHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.calmProgressStage .prModalHead h2 {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+  color: var(--pr-text) !important;
+}
+
+.calmProgressStage .prModalHead p {
+  margin: 3px 0 0 !important;
+  font-size: 12px !important;
+  color: var(--pr-muted) !important;
+}
+
+.calmProgressStage .prModalCloseBtn {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--pr-muted) !important;
+  cursor: pointer;
+}
+
+.calmProgressStage .prModalCloseBtn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.calmProgressStage .prModalCloseBtn:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--pr-text) !important;
+}
+
+.calmProgressStage .prCalGridHead {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--pr-muted);
+}
+
+.calmProgressStage .prCalGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.calmProgressStage .prCalDay {
+  height: 40px;
+  border-radius: 9px;
+  background: rgba(9, 11, 16, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: 12px;
+  color: var(--pr-text-2);
+}
+
+.calmProgressStage .prCalDay.hasLog {
+  background: rgba(229, 193, 122, 0.12);
+  border-color: rgba(229, 193, 122, 0.3);
+  color: var(--pr-text);
+}
+
+.calmProgressStage .prCalDay.hasLog small {
+  font-size: 9px;
+  color: var(--pr-champagne);
+}
+
+.calmProgressStage .prCalDay.isToday {
+  border-color: rgba(229, 193, 122, 0.78);
+  background: rgba(229, 193, 122, 0.14);
+  color: var(--pr-champagne);
+  font-weight: 700;
+}
+
+.calmProgressStage .prModalFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.calmProgressStage .prModalTotal {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--pr-text-2);
+}
+
+.calmProgressStage .prModalTotal strong {
+  color: var(--pr-text);
+  font-weight: 700;
+}
+
+.calmProgressStage .prModalFootActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calmProgressStage .prModalDoneBtn {
+  height: 32px !important;
+  padding: 0 18px !important;
+}
+
+/* Soft Bottom-Right Toast */
+.calmProgressStage .prToast {
+  position: fixed;
+  right: 24px;
+  bottom: 48px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(18, 23, 33, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.75);
+  color: var(--pr-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  animation: prToastIn 200ms var(--pr-ease) both;
+}
+
+.calmProgressStage .prToast svg {
+  width: 15px;
+  height: 15px;
+  color: var(--pr-emerald);
+}
+
+@keyframes prToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   9. Compact Responsive & Reduced Motion
+   ========================================================================== */
+@media (max-width: 1160px) {
+  .calmProgressStage .prSplitWorkspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow-y: auto !important;
+  }
+  .calmProgressStage .prLeftColumn {
+    overflow: visible !important;
+  }
+  .calmProgressStage .prRightDock {
+    overflow: visible !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calmProgressStage *,
+  .calmProgressStage *::before,
+  .calmProgressStage *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
