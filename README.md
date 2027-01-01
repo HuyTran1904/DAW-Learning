@@ -1,5 +1,7 @@
 # DAW Learning · Windows PC
 
+[Nền tảng v19.5–20.5 · Từ một ô tiết tấu đến bản 16 ô](docs/FOUNDATION-V20.md) · Chạy `.\start-v2.cmd`, vào **Học tập → Bổ trợ → Nền tảng → Sáu chặng**. Có thể tự luyện, chuyển ý từ phòng phím sang bài của mình và xuất WAV khi tắt AI.
+
 [Nền tảng v18.1–19.4 · Học từ buổi đầu đến bản 16 ô](docs/FOUNDATION-PC.md) · Chạy `.\start-v2.cmd`, mở Học tập → Bổ trợ → Nền tảng. Có thể dùng trình duyệt, không cần phím MIDI hoặc AI.
 
 [Tự sửa bản phối cùng Coach · v17.1 và v18](docs/COACH-PRACTICE-PC.md) — Vào **Hôm nay** để tiếp tục nháp hoặc mở **Học tập → Bốn ô nhịp, Demo hoặc Phối cho ca sĩ**. Mở sổ rồi chọn **Coach dự án**. Dùng ngoại tuyến, nghe ẩn tên và tự kiểm bản giao A, B hoặc C.

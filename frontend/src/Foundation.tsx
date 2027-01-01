@@ -6,6 +6,8 @@ import { Degree, Topics } from "./FoundationSound";
 import { Practice } from "./FoundationPractice";
 import { Piece } from "./FoundationPiece";
 import { useFoundationBook } from "./FoundationBook";
+import { FoundationPath } from "./FoundationPath";
+import { VoicingLab } from "./VoicingLab";
 
 const route = "/learn/foundation";
 const steps = [
@@ -153,6 +155,8 @@ export default function Foundation() {
           Buổi đầu
         </NavLink>
         <NavLink to={route + "/sound"}>Nghe thử</NavLink>
+        <NavLink to={route + "/path"}>Sáu chặng</NavLink>
+        <NavLink to={route + "/keys"}>Phòng phím</NavLink>
         <NavLink to={route + "/degree"}>Hợp âm theo bậc</NavLink>
         <NavLink to={route + "/practice"}>Tự luyện</NavLink>
         <NavLink to={route + "/piece"}>Bản 16 ô</NavLink>
@@ -167,7 +171,7 @@ export default function Foundation() {
         </Link>
       </nav>
       <div className="fd-stage" key={tab}>
-        {tab === "piece" ? (
+        {tab === "keys" ? <VoicingLab key={JSON.stringify(session.book)} {...session}/> : tab === "path" ? <FoundationPath book={session.book}/> : tab === "piece" ? (
           <Piece {...session} />
         ) : tab === "practice" ? (
           <Practice {...session} />

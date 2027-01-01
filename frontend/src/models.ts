@@ -420,6 +420,11 @@ export type DrillFeedback = {
   detail: string;
 };
 export type DrillPrompt = {
+  after?: Array<ListeningExample>;
+  key_names?: Array<string>;
+  version?: number;
+  choices?: Array<string>;
+  keyboard_scale?: boolean;
   spellings: Array<string>;
   lesson: string;
   task: string;
@@ -490,6 +495,16 @@ export type Foundation = {
   kind: "C\u1ea7n thao t\u00e1c" | "N\u00ean bi\u1ebft" | "\u0110\u1ecdc th\u00eam";
   why: string;
 };
+export type FoundationGoal = {
+  title: string;
+  aim: string;
+  facts: string;
+  remedy: string;
+  unit: string;
+  focus: number;
+  length: number;
+  observed: boolean;
+};
 export type FoundationTopic = {
   unit_id: string;
   title: string;
@@ -546,7 +561,7 @@ export type Journal = {
 export type JournalEvent = {
   request: JournalWrite;
   lesson: string;
-  version: 1;
+  version: 1 | 2;
   attempt: number;
   at: number;
   feedback: DrillFeedback;
@@ -556,7 +571,8 @@ export type JournalWrite = {
   project: string;
   operation: string;
   answer: DrillAnswer;
-  action: "check" | "hint" | "postpone";
+  mode?: "practice" | "exam" | "example";
+  action: "check" | "hint" | "postpone" | "view";
 };
 export type KeyReport = {
   digest: string;
@@ -575,6 +591,13 @@ export type KeyRow = {
   bpm: number;
   default_tempo: boolean;
   issue: string;
+};
+export type LabChord = {
+  root: number;
+  pitches: Array<number>;
+  scale: Array<number>;
+  qualities: Array<string>;
+  modes: Array<string>;
 };
 export type Lesson = {
   id: string;
@@ -733,14 +756,32 @@ export type Past = {
   selected: string;
   correct: string;
 };
+export type PathLesson = {
+  title: string;
+  unit: string;
+  skill: string;
+  listen: string;
+  examples: Array<ListeningExample>;
+  question: string;
+  choices: Array<string>;
+  correct: number;
+  reason: string;
+  project: string;
+};
 export type PieceBar = {
+  inversion?: number;
+  accent?: number;
   kick: number;
   clap: number;
   bass: Array<number>;
   harmony: number;
   melody: Array<number>;
+  clip?: PracticeClip | null;
 };
 export type PieceData = {
+  milestone?: number;
+  reflection?: string;
+  self_listened?: boolean;
   bars: Array<PieceBar>;
   tonic: 0 | 2 | 5 | 7 | 9;
   minor: boolean;
@@ -755,12 +796,14 @@ export type PieceData = {
   checked: boolean;
   wave: WaveProof | null;
   matches: boolean;
+  transition?: number;
 };
 export type PieceEvidence = {
   title: string;
   detail: string;
   lesson: string;
   observed: boolean;
+  focus?: number;
 };
 export type PieceTake = {
   revision: number;
@@ -768,6 +811,7 @@ export type PieceTake = {
   submitted: boolean;
   data: PieceData;
   evidence: Array<PieceEvidence>;
+  milestones: Array<FoundationGoal>;
 };
 export type PieceWrite = {
   profile: string;
@@ -816,6 +860,11 @@ export type PracticeBook13 = {
   saving?: boolean;
   personalize?: boolean;
   skip_until?: number;
+};
+export type PracticeClip = {
+  version?: 1;
+  layer: "rhythm" | "voicing" | "line";
+  notes: Array<Note>;
 };
 export type PracticeEvidence = {
   source: string;
@@ -982,6 +1031,10 @@ export type ReviewMetric = {
   extra?: number;
 };
 export type ReviewPlan = {
+  viewed: boolean;
+  independent: number;
+  helped: boolean;
+  verified: number;
   skill: "ear" | "grid" | "interval" | "scale" | "chord" | "repair";
   stage: string;
   due: number;
@@ -989,6 +1042,11 @@ export type ReviewPlan = {
   seed: number;
   last: JournalEvent | null;
   recent: Array<JournalEvent>;
+  ready: boolean;
+  confirmation: boolean;
+  assisted: boolean;
+  exhausted: boolean;
+  current: JournalEvent | null;
 };
 export type ReviewResult = {
   cloud?: Audit | null;

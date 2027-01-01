@@ -2,11 +2,11 @@ import { useMemo, useState } from "react";
 import type { Analysis, Metric } from "./models";
 
 const ACOUSTIC_BANDS = [
-  { name: "Sub", from: 20, to: 60, color: "rgba(56, 189, 248, 0.055)", tip: "Lực rung siêu trầm (808 sub, đáy kick)" },
-  { name: "Bass", from: 60, to: 250, color: "rgba(255, 255, 255, 0.015)", tip: "Thân trầm & độ ấm nền của bản phối" },
-  { name: "Low-Mid", from: 250, to: 500, color: "rgba(168, 85, 247, 0.055)", tip: "Độ dày hộp âm · Dư dễ gây đục (mud)" },
-  { name: "Mid / Vocal", from: 500, to: 4000, color: "rgba(255, 255, 255, 0.015)", tip: "Độ rõ lời hát, nhạc cụ chính & transient" },
-  { name: "Air", from: 4000, to: 20000, color: "rgba(236, 72, 153, 0.05)", tip: "Độ sáng, chi tiết hi-hat & không khí (air)" },
+  { name: "Sub", from: 20, to: 60, color: "rgba(56, 189, 248, 0.035)", tip: "Lực rung siêu trầm (808 sub, đáy kick)" },
+  { name: "Bass", from: 60, to: 250, color: "rgba(255, 255, 255, 0.012)", tip: "Thân trầm & độ ấm nền của bản phối" },
+  { name: "Low-Mid", from: 250, to: 500, color: "rgba(167, 139, 250, 0.035)", tip: "Độ dày hộp âm · Dư dễ gây đục (mud)" },
+  { name: "Mid / Vocal", from: 500, to: 4000, color: "rgba(255, 255, 255, 0.012)", tip: "Độ rõ lời hát, nhạc cụ chính & transient" },
+  { name: "High", from: 4000, to: 20000, color: "rgba(229, 193, 122, 0.03)", tip: "Độ sáng, chi tiết hi-hat & không khí (air)" },
 ] as const;
 
 const FREQ_TICKS = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000];
@@ -15,27 +15,34 @@ const DB_TICKS = [0, -12, -24, -36, -48, -60];
 function meterRatio(
   name: string,
   value: number | null,
-): { pct: number; tone: "cyan" | "neutral" | "gold" | "coral" } {
-  if (value == null || !Number.isFinite(value)) return { pct: 0, tone: "cyan" };
+): { pct: number; tone: "safe" | "warn" | "clip" | "neutral" } {
+  if (value == null || !Number.isFinite(value)) return { pct: 0, tone: "neutral" };
   const lower = name.toLowerCase();
   if (lower.includes("peak")) {
     const pct = Math.max(8, Math.min(100, ((value + 48) / 48) * 100));
-    const tone = value >= -0.2 ? "coral" : "cyan";
+    const tone = value >= -0.3 ? "clip" : value >= -2.5 ? "warn" : "safe";
     return { pct, tone };
   }
   if (lower.includes("lufs")) {
     const pct = Math.max(8, Math.min(100, ((value + 44) / 44) * 100));
-    return { pct, tone: value > -7 ? "coral" : "cyan" };
+    const tone = value > -7 ? "clip" : value > -10 ? "warn" : "safe";
+    return { pct, tone };
   }
   if (lower.includes("rms")) {
     const pct = Math.max(8, Math.min(100, ((value + 48) / 48) * 100));
-    return { pct, tone: "neutral" };
+    return { pct, tone: "safe" };
   }
   if (lower.includes("crest")) {
     const pct = Math.max(10, Math.min(100, (value / 22) * 100));
-    return { pct, tone: "gold" };
+    const tone = value < 5 ? "warn" : "safe";
+    return { pct, tone };
   }
-  return { pct: Math.max(10, Math.min(100, Math.abs(value) * 10)), tone: "cyan" };
+  if (lower.includes("correl") || lower.includes("phase")) {
+    const pct = Math.max(4, Math.min(100, ((value + 1) / 2) * 100));
+    const tone = value < 0 ? "clip" : value < 0.25 ? "warn" : "safe";
+    return { pct, tone };
+  }
+  return { pct: Math.max(10, Math.min(100, Math.abs(value) * 10)), tone: "safe" };
 }
 
 function formatStudioTile(name: string, value: number | null): { title: string; formatted: string } {
@@ -122,34 +129,27 @@ export function MeterBridge({
   );
 }
 
-export function StandbyInspectorShell({ status }: { status: string }) {
+export function StandbyInspectorShell({
+  status,
+  showReference = false,
+}: {
+  status: string;
+  showReference?: boolean;
+}) {
   const standbyMeters = [
-    { label: "SAMPLE PEAK", val: "— dBFS", pct: 18, tone: "cyan" },
-    { label: "INTEGRATED", val: "— LUFS", pct: 26, tone: "cyan" },
-    { label: "RMS", val: "— dBFS", pct: 22, tone: "neutral" },
-    { label: "CREST FACTOR", val: "— dB", pct: 32, tone: "gold" },
+    { label: "INTEGRATED", val: "— LUFS", pct: 0, tone: "neutral" },
+    { label: "SAMPLE PEAK", val: "— dBFS", pct: 0, tone: "neutral" },
+    { label: "DYNAMIC RANGE", val: "— dB", pct: 0, tone: "neutral" },
+    { label: "PHASE CORRELATION", val: "—", pct: 0, tone: "neutral" },
   ];
   return (
-    <>
-      <dl className="metrics standbyMetersGrid" aria-hidden="true">
-        {standbyMeters.map((m) => (
-          <div key={m.label} className={"meterTile " + m.tone}>
-            <dt>{m.label}</dt>
-            <dd>{m.val}</dd>
-            <span className="meterBarTrack">
-              <span
-                className={"meterBarFill " + m.tone}
-                style={{ width: `${m.pct}%`, opacity: 0.35 }}
-              />
-            </span>
-          </div>
-        ))}
-      </dl>
-
+    <div className="proInspector calmStandbyInspector">
       <div className="spectrumFrame">
         <div className="spectrumCardHead">
-          <strong>Phân tích phổ tần · Logarithmic Spectrum</strong>
-          <span className="standbyReadyChip">20 Hz – 20 kHz · Sẵn sàng</span>
+          <strong>Phổ tần logarit · Spectrum EQ</strong>
+          <span className="standbyReadyChip studioMono">
+            {showReference ? "Đường tham chiếu −4.5 dB/oct" : "20 Hz – 20 kHz · Chờ tín hiệu"}
+          </span>
         </div>
         <div className="zoneTabsBar" aria-hidden="true">
           {ACOUSTIC_BANDS.map((b) => (
@@ -158,29 +158,23 @@ export function StandbyInspectorShell({ status }: { status: string }) {
         </div>
         <svg
           className="standbySpectrumSvg"
-          viewBox="0 0 680 190"
+          viewBox="0 0 680 210"
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="standbyProGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#a855f7" stopOpacity="0.28" />
-              <stop offset="60%" stopColor="#06b6d4" stopOpacity="0.09" />
-              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="standbyStroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.55" />
-              <stop offset="50%" stopColor="#c084fc" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#ec4899" stopOpacity="0.55" />
+            <linearGradient id="standbyCalmGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
             </linearGradient>
           </defs>
-          {[22, 54, 86, 118, 150].map((y, idx) => (
+          {[26, 62, 98, 134, 170].map((y, idx) => (
             <g key={y}>
               <line
                 x1="16"
                 x2="638"
                 y1={y}
                 y2={y}
-                stroke="rgba(255,255,255,0.06)"
+                stroke="rgba(255,255,255,0.05)"
               />
               <text x="672" y={y + 3} textAnchor="end" className="axisSvgTick">
                 {[-6, -18, -30, -42, -54][idx]}
@@ -192,42 +186,81 @@ export function StandbyInspectorShell({ status }: { status: string }) {
               <line
                 x1={x}
                 x2={x}
-                y1="16"
-                y2="164"
-                stroke="rgba(255,255,255,0.045)"
+                y1="18"
+                y2="182"
+                stroke="rgba(255,255,255,0.04)"
               />
-              <text x={x} y="180" textAnchor="middle" className="axisSvgTick">
+              <text x={x} y="198" textAnchor="middle" className="axisSvgTick">
                 {["20", "60", "200", "500", "2k", "8k", "20kHz"][idx]}
               </text>
             </g>
           ))}
-          <path
-            d="M16 142 C90 120, 145 106, 220 116 C305 126, 375 96, 455 104 C535 112, 595 126, 638 148 L638 164 L16 164 Z"
-            fill="url(#standbyProGrad)"
-          />
-          <path
-            d="M16 142 C90 120, 145 106, 220 116 C305 126, 375 96, 455 104 C535 112, 595 126, 638 148"
-            fill="none"
-            stroke="url(#standbyStroke)"
-            strokeWidth="1.6"
-            strokeDasharray="4 3"
-          />
+          {showReference ? (
+            <path
+              d="M16 74 L638 148"
+              fill="none"
+              stroke="rgba(229, 193, 122, 0.7)"
+              strokeWidth="1.6"
+              strokeDasharray="5 4"
+            />
+          ) : (
+            <>
+              <path
+                d="M16 154 C90 134, 145 122, 220 130 C305 138, 375 112, 455 120 C535 128, 595 142, 638 164 L638 182 L16 182 Z"
+                fill="url(#standbyCalmGrad)"
+              />
+              <path
+                d="M16 154 C90 134, 145 122, 220 130 C305 138, 375 112, 455 120 C535 128, 595 142, 638 164"
+                fill="none"
+                stroke="rgba(56, 189, 248, 0.42)"
+                strokeWidth="1.4"
+                strokeDasharray="4 4"
+              />
+            </>
+          )}
         </svg>
         <p role="status" className="standbyStatusNote">
           <span>{status}</span>
           <span className="studioMono">Welch FFT · 100% cục bộ</span>
         </p>
       </div>
-    </>
+
+      <div className="waveformFrame compactEnvFrame standbyWaveFrame" aria-hidden="true">
+        <div className="inspectorMiniHead">
+          <span>Waveform · Biên độ theo thời gian</span>
+          <small className="studioMono">00:00.0 → 00:00.0</small>
+        </div>
+        <svg className="plot auroraWavePlot" viewBox="0 0 680 62">
+          <line x1={0} x2={680} y1={31} y2={31} stroke="rgba(255,255,255,0.08)" />
+        </svg>
+      </div>
+
+      <dl className="metrics atelierMeterBridge standbyMetersGrid" aria-hidden="true">
+        {standbyMeters.map((m) => (
+          <div key={m.label} className={"meterTile " + m.tone}>
+            <dt>{m.label}</dt>
+            <dd>{m.val}</dd>
+            <span className="meterBarTrack">
+              <span
+                className={"meterBarFill " + m.tone}
+                style={{ width: `${m.pct}%` }}
+              />
+            </span>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
 export function AudioCharts({
   data,
   playProgress = -1,
+  showReference = false,
 }: {
   data: Analysis;
   playProgress?: number;
+  showReference?: boolean;
 }) {
   const [showBands, setShowBands] = useState(true);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
@@ -339,14 +372,14 @@ export function AudioCharts({
         >
           <defs>
             <linearGradient id="atelierWelchGold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#a855f7" stopOpacity="0.46" />
-              <stop offset="55%" stopColor="#ec4899" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.28" />
+              <stop offset="65%" stopColor="#a78bfa" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="proWelchStroke" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#38bdf8" />
-              <stop offset="50%" stopColor="#c084fc" />
-              <stop offset="100%" stopColor="#ec4899" />
+              <stop offset="55%" stopColor="#a78bfa" />
+              <stop offset="100%" stopColor="#e5c17a" />
             </linearGradient>
           </defs>
 
@@ -419,7 +452,16 @@ export function AudioCharts({
               d={linePath}
               fill="none"
               stroke="url(#proWelchStroke)"
-              strokeWidth="2.1"
+              strokeWidth="1.9"
+            />
+          )}
+          {showReference && (
+            <path
+              d={`M${padL},${dbToY(-24)} L${W - padR},${dbToY(-52)}`}
+              fill="none"
+              stroke="rgba(229, 193, 122, 0.72)"
+              strokeWidth="1.5"
+              strokeDasharray="5 4"
             />
           )}
 
@@ -498,7 +540,7 @@ export function AudioCharts({
                 x2={x}
                 y1={38 - h}
                 y2={38 + h}
-                stroke={isPeak ? "#ec4899" : "#38bdf8"}
+                stroke={isPeak ? "#e5c17a" : "#38bdf8"}
                 strokeWidth={isPeak ? 2.1 : 1.4}
               />
             );

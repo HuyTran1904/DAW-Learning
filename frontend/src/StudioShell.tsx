@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 import {
   Activity,
@@ -58,23 +58,74 @@ export function StudioShell({
   const doneLessons = data.lessons.filter((l) => l.steps === 3).length;
   const isToday = pathname === "/today" || pathname === "/";
   const isLearn = pathname === "/learn";
+  const isLessonDetail =
+    pathname.startsWith("/learn/") &&
+    !pathname.startsWith("/learn/self") &&
+    !pathname.startsWith("/learn/foundation") &&
+    pathname !== "/learn/song" &&
+    pathname !== "/learn/try" &&
+    pathname !== "/learn/demo" &&
+    pathname !== "/learn/brief" &&
+    pathname !== "/learn/start" &&
+    pathname !== "/learn/check" &&
+    pathname !== "/learn/course";
   const localExercise = pathname.startsWith("/learn/foundation") || pathname === "/learn/try";
   const isPractice = pathname === "/practice";
+  const [practiceTab, setPracticeTab] = useState<
+    "abx" | "drum" | "ear" | "chord" | "bass"
+  >("abx");
+  useEffect(() => {
+    function onPracticeTab(e: Event) {
+      const next = (e as CustomEvent<{ tab?: string }>).detail?.tab;
+      if (
+        next === "abx" ||
+        next === "drum" ||
+        next === "ear" ||
+        next === "chord" ||
+        next === "bass"
+      ) {
+        setPracticeTab(next);
+      }
+    }
+    window.addEventListener("daw-practice-tab", onPracticeTab);
+    return () => window.removeEventListener("daw-practice-tab", onPracticeTab);
+  }, []);
+  const isSelfCatalog = pathname === "/learn/self";
+  const isStudioWorkstation = pathname === "/studio";
   const isLockedStage =
     isLearn ||
+    isSelfCatalog ||
+    isLessonDetail ||
     isPractice ||
+    isStudioWorkstation ||
     pathname === "/studio/analyze" ||
     pathname === "/practice/triad" ||
     pathname === "/practice/bass";
 
-  const activeBpm = data.draft.score.bpm || 100;
-  const domainHint = pathname.startsWith("/studio/analyze")
-    ? "MIX / EQ"
-    : pathname.startsWith("/practice")
-      ? "RHYTHM / ABX"
-      : pathname.startsWith("/learn")
-        ? "SKILL MAP"
-        : "STUDIO";
+  const activeBpm = isToday ? 108 : data.draft.score.bpm || 100;
+  const domainHint = isToday
+    ? "HÔM NAY"
+    : pathname === "/learn"
+      ? "65 KỸ NĂNG"
+      : pathname.startsWith("/learn/self")
+        ? "SELF STUDY · 350"
+        : pathname.startsWith("/learn/foundation")
+          ? "NỀN TẢNG FL"
+          : pathname === "/learn/song"
+            ? "BÀI ĐẦU TIÊN"
+            : pathname.startsWith("/learn")
+              ? "BÀI KỸ NĂNG"
+              : pathname.startsWith("/practice")
+                ? "PHÒNG TẬP"
+                : pathname.startsWith("/studio/analyze")
+                  ? "MIX COACH"
+                  : pathname.startsWith("/studio")
+                    ? "MIX STUDIO"
+                    : pathname.startsWith("/progress")
+                      ? "TIẾN ĐỘ"
+                      : pathname.startsWith("/profile")
+                        ? "HỒ SƠ"
+                        : "STUDIO";
 
   return (
     <>
@@ -137,7 +188,7 @@ export function StudioShell({
                   <Routes>
                     <Route
                       path="/practice"
-                      element="Phòng tập hằng ngày · ABX EQ & Drum Lab"
+                      element="Phòng tập · ABX Lab"
                     />
                     <Route
                       path="/learn/self/*"
@@ -156,14 +207,40 @@ export function StudioShell({
                       element="Portfolio · Việc trả phí"
                     />
                     <Route path="/learn" element="Lộ trình · Bản đồ 65 kỹ năng" />
+                    <Route
+                      path="/learn/foundation/*"
+                      element="Nền tảng · Phòng học FL Studio"
+                    />
+                    <Route
+                      path="/learn/song"
+                      element="Dự án · Làm bài nhạc đầu tiên"
+                    />
+                    <Route
+                      path="/learn/start"
+                      element="Khởi đầu · Buổi học đầu tiên"
+                    />
+                    <Route
+                      path="/learn/check"
+                      element="Đánh giá · Khảo sát kiến thức"
+                    />
+                    <Route path="/profile" element="Hồ sơ · Cài đặt phòng học" />
+                    <Route path="/progress/*" element="Tiến độ & Nhật ký luyện tập" />
                     <Route path="/progress" element="Dự án & Nhật ký luyện tập" />
                     <Route
                       path="/practice/clap"
                       element={<>Nhịp cơ bản · Bước {data.draft.step + 1}/5</>}
                     />
                     <Route
+                      path="/practice/triad"
+                      element="Piano Roll · Hòa âm"
+                    />
+                    <Route
+                      path="/practice/bass"
+                      element="Piano Roll · Bassline"
+                    />
+                    <Route
                       path="/studio"
-                      element="Mix Studio · Phòng thực hành DAW"
+                      element="Studio Hub · DAW"
                     />
                     <Route
                       path="/studio/arrange"
@@ -179,7 +256,7 @@ export function StudioShell({
                     />
                     <Route
                       path="/studio/analyze"
-                      element="Mix Studio · AI MixCoach & Analyzer"
+                      element="Mix Studio · AI MixCoach"
                     />
                     <Route
                       path="/studio/compare"
@@ -211,7 +288,7 @@ export function StudioShell({
                 </span>
                 {pathname.startsWith("/learn/self") ? (
                   <small className="topProgressPill">
-                    Tự học chuyên sâu · 350 bài
+                    350 bài tự học
                   </small>
                 ) : (
                   <small className="topProgressPill">
@@ -239,7 +316,7 @@ export function StudioShell({
               {liveAudio}
             </span>
           ) : (
-            !isToday && !localExercise && (
+            !localExercise && (
               <span className="studioTelemetryBar" aria-hidden="true">
                 <i className="teleDot" />
                 <strong>{activeBpm.toFixed(1)} BPM</strong>
@@ -330,24 +407,161 @@ export function StudioShell({
                   <kbd>Ctrl+K</kbd> Tìm nhanh
                 </span>
               </>
+            ) : isSelfCatalog ? (
+              <>
+                <span className="shortcutItem">
+                  <kbd>/</kbd> Tìm bài
+                </span>
+                <span className="shortcutItem">
+                  <kbd>↑↓</kbd> Đổi chương
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Enter</kbd> Mở bài
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Esc</kbd> Đóng ngăn xem nhanh
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Ctrl+K</kbd> Tìm nhanh
+                </span>
+              </>
             ) : isPractice ? (
+              practiceTab === "drum" ? (
+                <>
+                  <span className="shortcutItem">
+                    <kbd>Space</kbd> Phát nhịp
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>A–N</kbd> 12-Pad Trống
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>D</kbd> Gõ Clap
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>T</kbd> Tap Tempo
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>Ctrl+K</kbd> Tìm nhanh
+                  </span>
+                </>
+              ) : practiceTab === "ear" ? (
+                <>
+                  <span className="shortcutItem">
+                    <kbd>Space</kbd> Nghe câu hỏi
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>R</kbd> Nghe từng nốt
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>G</kbd> Nốt gốc C4
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>1–8</kbd> Chọn đáp án
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>Ctrl+K</kbd> Tìm nhanh
+                  </span>
+                </>
+              ) : practiceTab === "chord" ? (
+                <>
+                  <span className="shortcutItem">
+                    <kbd>Space</kbd> Nghe mẫu
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>Enter</kbd> Kiểm tra
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>Ctrl+K</kbd> Tìm nhanh
+                  </span>
+                </>
+              ) : practiceTab === "bass" ? (
+                <>
+                  <span className="shortcutItem">
+                    <kbd>Space</kbd> Nghe cùng Kick
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>S</kbd> Solo 808
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>Enter</kbd> Kiểm tra Sub
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>Ctrl+K</kbd> Tìm nhanh
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="shortcutItem">
+                    <kbd>Space</kbd> Phát/Dừng
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>1</kbd>
+                    <kbd>2</kbd>
+                    <kbd>3</kbd> Nguồn A/B/X
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>L</kbd> Lặp đoạn
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>A</kbd>
+                    <kbd>B</kbd> Chọn đáp án
+                  </span>
+                  <span className="shortcutItem">
+                    <kbd>Ctrl+K</kbd> Tìm nhanh
+                  </span>
+                </>
+              )
+            ) : isStudioWorkstation ? (
               <>
                 <span className="shortcutItem">
                   <kbd>Space</kbd> Phát/Dừng
                 </span>
                 <span className="shortcutItem">
-                  <kbd>1</kbd>
-                  <kbd>2</kbd>
-                  <kbd>3</kbd> Nguồn A/B/X
+                  <kbd>1–4</kbd> Đổi Dock
                 </span>
                 <span className="shortcutItem">
-                  <kbd>L</kbd> Lặp đoạn
+                  <kbd>P</kbd>
+                  <kbd>D</kbd>
+                  <kbd>T</kbd> Vẽ · Xóa · Tắt clip
                 </span>
                 <span className="shortcutItem">
-                  <kbd>A–C</kbd> 12-Pad Trống
+                  <kbd>M</kbd> Nghe mẫu A/B
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Click phải</kbd> Xóa clip nhanh
+                </span>
+              </>
+            ) : pathname === "/studio/analyze" ? (
+              <>
+                <span className="shortcutItem">
+                  <kbd>Enter</kbd> Gửi câu hỏi Coach
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Shift+Enter</kbd> Xuống dòng
                 </span>
                 <span className="shortcutItem">
                   <kbd>Ctrl+K</kbd> Tìm nhanh
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Esc</kbd> Đóng bảng
+                </span>
+              </>
+            ) : pathname === "/practice/triad" || pathname === "/practice/bass" ? (
+              <>
+                <span className="shortcutItem">
+                  <kbd>↑↓←→</kbd> Dịch nốt
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Del</kbd> Xóa nốt
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Ctrl+Z</kbd> Hoàn tác
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Ctrl+D</kbd> Nhân bản nốt
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Esc</kbd> Dừng / Bỏ chọn
                 </span>
               </>
             ) : (

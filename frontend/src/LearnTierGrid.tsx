@@ -5,6 +5,7 @@ import type { Lesson } from "./models";
 import {
   buildPatchBayGraph,
   classifySkillDomain,
+  DOMAIN_META,
   GENRE_FILTERS,
   lessonMatchesGenre,
   TIER_NAMES,
@@ -242,13 +243,18 @@ export function LearnTierGrid({
                           }}
                         >
                           <div className="skillCardTop">
-                            <span className="skillCodeBadge studioMono">
-                              {code}
+                            <span className="skillCodeGroup">
+                              <span className="skillCodeBadge studioMono">
+                                {code}
+                              </span>
+                              <span className="skillDomainMicro">
+                                {DOMAIN_META[domain].shortLabel}
+                              </span>
                             </span>
                             <div className="skillCardMetaRight">
                               {lesson.due ? (
                                 <i
-                                  className="skillStatusDot due learnPulseLed"
+                                  className="skillStatusDot due"
                                   title="Đến hạn ôn"
                                 />
                               ) : lesson.confirmed || lesson.steps >= 3 ? (

@@ -41,6 +41,15 @@ def main() -> None:
                 for file in ("state.json",version+".json",version+".sqlite3"):
                     shutil.copyfile(source/file,kb.DEFAULT/file)
             kb.verify(kb.DEFAULT,kb.active(kb.DEFAULT))
+        # Keep long PC runs on one build, even if the developer rebuilds dist.
+        if os.getenv("DAW_PC_ISOLATED_BUILD") == "1":
+            from . import main as application
+            run = Path(os.environ["DAW_RUN"]).resolve()
+            build = (run / "pc-dist").resolve()
+            if (build.parent != run or build.name != "pc-dist"
+                    or not (build / "index.html").is_file() or not (build / "assets").is_dir()):
+                raise RuntimeError("missing private PC build")
+            application.BUILD = build
         prepared=time.monotonic()
         app=create_app(root/"test.sqlite3")
         if sys.argv[3:4]==["--mock-teacher"]:

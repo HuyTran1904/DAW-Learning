@@ -3,10 +3,20 @@ import { Link } from "react-router-dom";
 import { usePlayer } from "./audio";
 import { request } from "./http";
 import type { Exercise, Note, Score, Result } from "./models";
+import "./styles/roll-calm.css";
 
 type Kind = "bass" | "triad";
+type ScaleMode = "none" | "cmaj" | "amin";
+type AuditionTrack = "Piano" | "Bass";
+
 const BLACK_SEMITONES = new Set([1, 3, 6, 8, 10]);
+const SCALE_NOTES: Record<ScaleMode, Set<number>> = {
+  none: new Set(),
+  cmaj: new Set([0, 2, 4, 5, 7, 9, 11]),
+  amin: new Set([9, 11, 0, 2, 4, 5, 7]),
+};
 const isBlackKey = (p: number) => BLACK_SEMITONES.has(p % 12);
+
 const NOTE_NAMES_VN: Record<number, string> = {
   0: "Đô",
   1: "Đô thăng",
@@ -21,6 +31,7 @@ const NOTE_NAMES_VN: Record<number, string> = {
   10: "La thăng",
   11: "Si",
 };
+
 const INTERVAL_TAGS: Record<number, string> = {
   0: "Gốc",
   3: "3m",
@@ -33,6 +44,7 @@ const INTERVAL_TAGS: Record<number, string> = {
   11: "7M",
   12: "8P",
 };
+
 const INTERVAL_VERBOSE: Record<string, string> = {
   Gốc: "Gốc (Root)",
   "3M": "Quãng 3 trưởng",
@@ -62,13 +74,17 @@ function analyzeHarmony(notes: Note[], focusTick = 0) {
   const active = notes
     .filter((n) => n.tick <= focusTick && focusTick < n.tick + n.length)
     .sort((a, b) => a.pitch - b.pitch);
-  const rawGroup = active.length ? active : [...notes].sort((a, b) => a.pitch - b.pitch);
-  const group = [...new Map(rawGroup.map((n) => [n.pitch, n])).values()].slice(0, 6);
+  const rawGroup = active.length
+    ? active
+    : [...notes].sort((a, b) => a.pitch - b.pitch);
+  const group = [
+    ...new Map(rawGroup.map((n) => [n.pitch, n])).values(),
+  ].slice(0, 6);
   if (!group.length) {
     return {
       headline: "Chưa có nốt trên lưới",
-      subline: "Nhấp vào làn cao độ bên phải phím đàn để đặt nốt MIDI đầu tiên",
-      chordShort: "Chưa đặt nốt",
+      subline: "Nhấp vào lưới bên phải phím đàn để đặt nốt MIDI",
+      chordShort: "Trống",
       roles: new Map<number, string>(),
     };
   }
@@ -85,44 +101,51 @@ function analyzeHarmony(notes: Note[], focusTick = 0) {
         : INTERVAL_TAGS[n.pitch - root] || INTERVAL_TAGS[diff] || `+${diff}`,
     );
   }
-  const rootEn = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"][root % 12];
+  const rootEn = [
+    "C",
+    "C♯",
+    "D",
+    "D♯",
+    "E",
+    "F",
+    "F♯",
+    "G",
+    "G♯",
+    "A",
+    "A♯",
+    "B",
+  ][root % 12];
   const rootVn = NOTE_NAMES_VN[root % 12] || rootEn;
   const noteList = group.map((n) => name(n.pitch)).join(" – ");
-  const roleMapping = group
-    .map((n) => `${roles.get(n.pitch)}: ${name(n.pitch)}`)
-    .join(" | ");
 
   if (semitones.has(4) && semitones.has(7)) {
     return {
-      headline: `${rootVn} trưởng · ${noteList} · Gốc + Quãng 3 trưởng + Quãng 5 đúng`,
-      subline: `${rootEn} Major (I) · ${roleMapping} · Trạng thái: Đúng cao độ (Perfect)`,
-      chordShort: `${rootVn} trưởng (${rootEn} Major)`,
+      headline: `${rootVn} trưởng · ${noteList}`,
+      subline: `${rootEn} Major · Gốc + 3M + 5P`,
+      chordShort: `${rootEn} Maj`,
       roles,
     };
   }
   if (semitones.has(3) && semitones.has(7)) {
     return {
-      headline: `${rootVn} thứ · ${noteList} · Gốc + Quãng 3 thứ + Quãng 5 đúng`,
-      subline: `${rootEn} Minor (i) · ${roleMapping} · Trạng thái: Hòa âm thứ cân bằng`,
-      chordShort: `${rootVn} thứ (${rootEn} Minor)`,
+      headline: `${rootVn} thứ · ${noteList}`,
+      subline: `${rootEn} Minor · Gốc + 3m + 5P`,
+      chordShort: `${rootEn} Min`,
       roles,
     };
   }
   if (group.length >= 2) {
-    const intervalsText = group
-      .map((n) => INTERVAL_VERBOSE[roles.get(n.pitch) || ""] || roles.get(n.pitch))
-      .join(" + ");
     return {
-      headline: `Tổ hợp ${noteList} · ${intervalsText}`,
-      subline: `${roleMapping} · Đối chiếu quãng từ nốt gốc ${name(root)}`,
-      chordShort: `Tổ hợp từ ${name(root)}`,
+      headline: `Tổ hợp ${noteList}`,
+      subline: `Gốc ${name(root)} · ${group.length} nốt`,
+      chordShort: `${name(root)} (${group.length})`,
       roles,
     };
   }
   return {
-    headline: `Nốt đơn ${name(root)} (${rootVn}) · Bậc gốc`,
-    subline: `Root: ${name(root)} (MIDI ${root}) · Thêm quãng 3 & quãng 5 để dựng hợp âm`,
-    chordShort: `Nốt đơn ${name(root)}`,
+    headline: `Nốt đơn ${name(root)} (${rootVn})`,
+    subline: `MIDI ${root} · Thêm quãng 3 & 5 để dựng hợp âm`,
+    chordShort: name(root),
     roles,
   };
 }
@@ -161,7 +184,7 @@ export function Roll({ kind, refresh }: { kind: Kind; refresh: () => void }) {
     return status ? (
       <button onClick={load}>Thử lại</button>
     ) : (
-      <p>Đang mở bài…</p>
+      <p className="calmRollLoading">Đang mở Piano Roll…</p>
     );
   const { draft, target, initial, results } = data;
   async function save(score: Score) {
@@ -216,28 +239,54 @@ export function Roll({ kind, refresh }: { kind: Kind; refresh: () => void }) {
   }
   const result = draft.step === 4 ? results[0] : null;
   return (
-    <div className="atelierRollPage">
-      <div className="atelierRollPageHead">
-        <div className="rollBreadcrumbTitle">
-          <Link className="backPillLink" to="/practice">← Luyện tập</Link>
-          <div>
-            <h1>{bass ? "Rút ngắn nốt bass" : "Dựng hợp âm Đô trưởng"}</h1>
+    <div className="calmRollWorkspace">
+      <div className="calmRollTaskBanner">
+        <div className="calmRollTaskLeft">
+          <Link className="calmRollBackBtn" to="/practice">
+            ← Luyện tập
+          </Link>
+          <h1 className="calmRollTaskTitle">
+            {bass ? "Rút ngắn nốt bass" : "Dựng hợp âm Đô trưởng"}
+          </h1>
+          <span className="calmRollTaskDesc">
+            {bass
+              ? "Cắt đuôi nốt La để không chồng lên Đô ở phách 2."
+              : "Thêm Mi và Sol vào Đô cùng phách 1, dài 2 phách."}
+          </span>
+        </div>
+
+        <div className="calmRollTaskRight">
+          {status ? (
+            <span className="calmRollSavePill" role="status">
+              {status}
+            </span>
+          ) : (
+            <span className="srOnlyStatus" role="status">
+              {status}
+            </span>
+          )}
+          {status === "Chưa lưu" && (
+            <button
+              type="button"
+              className="calmRollGhostBtn"
+              onClick={() => save(draft.score)}
+            >
+              Thử lưu lại
+            </button>
+          )}
+          <details className="calmRollHintPop">
+            <summary>Gợi ý FL</summary>
             <p>
               {bass
-                ? "Cắt đuôi nốt La để không chồng lên Đô ở phách 2. Giữ nguyên điểm đầu và cao độ."
-                : "Thêm Mi và Sol vào nốt Đô. Ba nốt cùng bắt đầu ở phách 1 và dài hai phách."}
+                ? "Trong Piano Roll, kéo mép phải nốt MIDI 33 về đúng phách 2."
+                : "Trong Piano Roll, vẽ 60, 64 và 67 ở tick 0, dài 2 × PPQ."}{" "}
+              Đối chiếu số MIDI vì tên quãng tám có thể khác. Dung sai ±10 ms.
             </p>
-          </div>
-        </div>
-        <div className="rollHeadSubmitCluster">
-          {status && <p className="rollSaveBadge" role="status">{status}</p>}
-          {!status && <p className="srOnlyStatus" role="status">{status}</p>}
-          {status === "Chưa lưu" && (
-            <button onClick={() => save(draft.score)}>Thử lưu lại</button>
-          )}
+          </details>
           {!result && (
             <button
-              className="cta"
+              type="button"
+              className="calmRollPrimaryCta"
               disabled={
                 busy || status === "Chưa lưu" || status.startsWith("Tab khác")
               }
@@ -249,6 +298,28 @@ export function Roll({ kind, refresh }: { kind: Kind; refresh: () => void }) {
         </div>
       </div>
 
+      {result && (
+        <section
+          className={
+            "calmRollResultBanner" + (result.passed ? " isPass" : " isRetry")
+          }
+        >
+          <div>
+            <strong>
+              {result.passed ? "Đạt mục tiêu bài này" : "Cần thử lại"}
+            </strong>{" "}
+            <span>{result.message}</span>
+            <small>
+              Chỉ xét mẫu này. Nghe lại hai bản ở cùng tempo.{" "}
+              {result.xp ? "+" + result.xp + " XP" : ""}
+            </small>
+          </div>
+          <Link className="calmRollPrimaryCta" to="/practice">
+            Về Luyện tập
+          </Link>
+        </section>
+      )}
+
       <Piano
         score={draft.score}
         initial={initial}
@@ -257,32 +328,6 @@ export function Roll({ kind, refresh }: { kind: Kind; refresh: () => void }) {
         save={save}
         busy={busy}
       />
-
-      {result && (
-        <section className="atelierRollResultCard">
-          <div>
-            <h3>{result.passed ? "Đạt mục tiêu bài này" : "Cần thử lại"}</h3>
-            <p>{result.message}</p>
-            <small>
-              Chỉ xét mẫu này. Nghe lại hai bản ở cùng tempo.{" "}
-              {result.xp ? "+" + result.xp + " XP" : ""}
-            </small>
-          </div>
-          <Link className="cta" to="/practice">
-            Về Luyện tập
-          </Link>
-        </section>
-      )}
-
-      <details className="atelierFlHintAccordion">
-        <summary>Gợi ý · FL Studio</summary>
-        <p>
-          {bass
-            ? "Trong Piano Roll, kéo mép phải nốt MIDI 33 về đúng phách 2."
-            : "Trong Piano Roll, vẽ 60, 64 và 67 ở tick 0, dài 2 × PPQ."}{" "}
-          Đối chiếu số MIDI vì tên quãng tám có thể khác. Dung sai ±10 ms.
-        </p>
-      </details>
     </div>
   );
 }
@@ -309,9 +354,15 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
     [multi, toggle] = useState(false);
   const [from, start] = useState(1),
     [to, end] = useState(4),
+    [loopOn, setLoopOn] = useState(true),
+    [scaleMode, setScaleMode] = useState<ScaleMode>("cmaj"),
+    [showVelocity, setShowVelocity] = useState(true),
+    [auditionVoice, setAuditionVoice] = useState<AuditionTrack>(() =>
+      initial.notes.some((n) => n.track === "Bass") ? "Bass" : "Piano",
+    ),
     [error, warn] = useState("");
   const scrollBoxRef = useRef<HTMLDivElement>(null);
-  const [baseGridWidth, setBaseGridWidth] = useState(960);
+  const [baseGridWidth, setBaseGridWidth] = useState(1040);
 
   useEffect(() => {
     const el = scrollBoxRef.current;
@@ -319,7 +370,7 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
     const measureWidth = () => {
       const w = el.clientWidth;
       if (w > 220) {
-        setBaseGridWidth(Math.max(560, w - 90));
+        setBaseGridWidth(Math.max(560, w - 82));
       }
     };
     measureWidth();
@@ -361,6 +412,7 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
   );
   const harmony = analyzeHarmony((ghost || score).notes, chosen?.tick ?? 0);
   const notePitchSet = new Set((ghost || score).notes.map((n) => n.pitch));
+  const scaleSet = SCALE_NOTES[scaleMode];
 
   function commit(next: Score, remember = true) {
     if (busy || JSON.stringify(next) === JSON.stringify(score)) return;
@@ -450,29 +502,34 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
   function listen(label: string, s: Score, primary = false) {
     return (
       <button
-        className={primary ? "rollGoldPlayBtn" : "rollDarkTransportBtn"}
+        type="button"
+        className={primary ? "calmRollPlayPrimary" : "calmRollCtrlBtn"}
         aria-pressed={player.playing === label}
         onClick={() =>
           player.play(
             { ...s, bpm: score.bpm },
             label,
-            true,
+            loopOn,
             [(from - 1) / 4, to / 4],
             click,
           )
         }
       >
-        {player.playing === label ? "Dừng · " : "▶ "}
+        {player.playing === label ? "■ " : "▶ "}
         {label}
       </button>
     );
   }
   const zoomIdx = ZOOM_STEPS.indexOf(zoom as (typeof ZOOM_STEPS)[number]);
-  const chosenRole = chosen && !bass ? harmony.roles.get(chosen.pitch) : undefined;
+  const chosenRole =
+    chosen && !bass ? harmony.roles.get(chosen.pitch) : undefined;
+  const ROW_H = 26;
+  const RULER_H = 30;
+  const KEY_W = 80;
 
   return (
     <div
-      className="roll atelierPrecisionRoll"
+      className="roll calmRollModule"
       onKeyDown={(e) => {
         if ((e.target as HTMLElement).matches("input,textarea,select") || busy)
           return;
@@ -480,6 +537,7 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
           origin.current = null;
           drag(undefined);
           select([]);
+          player.stop();
         } else if (e.key === "Delete") remove();
         else if (e.ctrlKey && e.key === "z") {
           e.preventDefault();
@@ -498,161 +556,222 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
         }
       }}
     >
-      <fieldset disabled={busy} className="atelierRollFieldset">
-        {/* 2-Column Top Studio Deck matching Banani Image 4 */}
-        <div className="atelierRollTopDeck">
-          <div className="rollDeckLeft">
-            <div className="tools rollTransportBar">
-              {listen("Nghe mẫu", target, false)}
-              {listen("Bản của tôi", score, true)}
-              {previous && listen("Lần trước", previous, false)}
-              <button className="rollStopBtn" onClick={player.stop}>
-                Dừng
-              </button>
-              <span className="rollDividerV" aria-hidden="true" />
+      <fieldset disabled={busy} className="calmRollFieldset">
+        {/* Single-Row Top Control Strip (~48px) */}
+        <div className="calmRollTopStrip">
+          <div className="calmRollStripGroup">
+            {listen("Bản của tôi", score, true)}
+            {listen("Nghe mẫu", target, false)}
+            {previous && listen("Lần trước", previous, false)}
+            <button
+              type="button"
+              className="calmRollCtrlBtn"
+              onClick={player.stop}
+            >
+              Dừng
+            </button>
+            <button
+              type="button"
+              className={"calmRollCtrlBtn" + (loopOn ? " isActive" : "")}
+              aria-pressed={loopOn}
+              onClick={() => {
+                setLoopOn((v) => !v);
+                player.stop();
+              }}
+            >
+              Loop
+            </button>
+            <button
+              type="button"
+              className={"calmRollCtrlBtn" + (click ? " isActive" : "")}
+              aria-pressed={click}
+              onClick={() => {
+                metro(!click);
+                player.stop();
+              }}
+            >
+              Click
+            </button>
+          </div>
+
+          <div className="calmRollStripGroup">
+            <label className="calmInlineControl">
+              <span>BPM</span>
+              <input
+                key={score.bpm}
+                type="number"
+                defaultValue={score.bpm}
+                min="40"
+                max="240"
+                onBlur={(e) =>
+                  commit({ ...score, bpm: clamp(+e.target.value, 40, 240) })
+                }
+              />
+            </label>
+
+            <label className="calmInlineControl">
+              <span>Scale</span>
+              <select
+                aria-label="Scale Highlight"
+                value={scaleMode}
+                onChange={(e) => setScaleMode(e.target.value as ScaleMode)}
+              >
+                <option value="cmaj">C Major</option>
+                <option value="amin">A Minor</option>
+                <option value="none">Tắt</option>
+              </select>
+            </label>
+
+            <div className="calmSnapSeg" role="group" aria-label="Grid Snap">
+              {[
+                [4, "1/4"],
+                [8, "1/8"],
+                [16, "1/16"],
+                [0, "Off"],
+              ].map(([val, txt]) => (
+                <button
+                  type="button"
+                  key={String(val)}
+                  aria-pressed={snap === val}
+                  onClick={() => grid(Number(val))}
+                >
+                  {txt}
+                </button>
+              ))}
+            </div>
+
+            <label className="calmInlineControl">
+              <span>Tiếng</span>
+              <select
+                aria-label="Nhạc cụ nghe thử"
+                value={auditionVoice}
+                onChange={(e) =>
+                  setAuditionVoice(e.target.value as AuditionTrack)
+                }
+              >
+                <option value="Piano">Piano</option>
+                <option value="Bass">Bass</option>
+              </select>
+            </label>
+
+            <div className="calmZoomCompact" aria-hidden="true">
               <button
-                className={"rollMetronomeBtn" + (click ? " metroOn" : "")}
-                aria-pressed={click}
+                type="button"
                 onClick={() => {
-                  metro(!click);
-                  player.stop();
+                  if (zoomIdx > 0) scale(ZOOM_STEPS[zoomIdx - 1]);
                 }}
               >
-                Metronome {click ? "bật" : "tắt"}
-                <span className="metroLedDot" aria-hidden="true" />
+                −
+              </button>
+              <span className="studioMono">{Math.round(zoom * 100)}%</span>
+              <button
+                type="button"
+                onClick={() => {
+                  if (zoomIdx < ZOOM_STEPS.length - 1)
+                    scale(ZOOM_STEPS[zoomIdx + 1]);
+                }}
+              >
+                +
               </button>
             </div>
-
-            <div className="tools rollSnapZoomBar">
-              <div className="snapSegGroup" aria-hidden="true">
-                <span className="segCaption">Snap:</span>
-                <div className="segPills">
-                  {[
-                    [16, "1/16"],
-                    [8, "1/8"],
-                    [4, "1/4"],
-                    [0, "Off"],
-                  ].map(([val, txt]) => (
-                    <span
-                      key={String(val)}
-                      className={snap === val ? "activeSeg" : ""}
-                      onClick={() => grid(Number(val))}
-                    >
-                      {txt}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="zoomStepperPill" aria-hidden="true">
-                <span
-                  className="zoomStepAct"
-                  onClick={() => {
-                    if (zoomIdx > 0) scale(ZOOM_STEPS[zoomIdx - 1]);
-                  }}
-                >
-                  −
-                </span>
-                <strong>{Math.round(zoom * 100)}%</strong>
-                <span
-                  className="zoomStepAct"
-                  onClick={() => {
-                    if (zoomIdx < ZOOM_STEPS.length - 1)
-                      scale(ZOOM_STEPS[zoomIdx + 1]);
-                  }}
-                >
-                  +
-                </span>
-              </div>
-
-              <label className="rollCompactField">
-                BPM
-                <input
-                  key={score.bpm}
-                  type="number"
-                  defaultValue={score.bpm}
-                  min="40"
-                  max="240"
-                  onBlur={(e) =>
-                    commit({ ...score, bpm: clamp(+e.target.value, 40, 240) })
-                  }
-                />
-              </label>
-              <label className="rollCompactField srOnlyField">
-                Snap
-                <select value={snap} onChange={(e) => grid(+e.target.value)}>
-                  {[4, 8, 16, 32, 0].map((i) => (
-                    <option key={i} value={i}>
-                      {i ? "1/" + i : "Tự do"}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="rollCompactField srOnlyField">
-                Zoom
-                <select value={zoom} onChange={(e) => scale(+e.target.value)}>
-                  {[1, 1.5, 2, 3].map((n) => (
-                    <option key={n} value={n}>
-                      {n * 100}%
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="rollCompactField">
-                Lặp từ
-                <select
-                  value={from}
-                  onChange={(e) => {
-                    start(+e.target.value);
-                    player.stop();
-                  }}
-                >
-                  {[1, 2, 3, 4]
-                    .filter((i) => i <= to)
-                    .map((i) => (
-                      <option key={i}>{i}</option>
-                    ))}
-                </select>
-              </label>
-              <label className="rollCompactField">
-                Đến
-                <select
-                  value={to}
-                  onChange={(e) => {
-                    end(+e.target.value);
-                    player.stop();
-                  }}
-                >
-                  {[1, 2, 3, 4]
-                    .filter((i) => i >= from)
-                    .map((i) => (
-                      <option key={i}>{i}</option>
-                    ))}
-                </select>
-              </label>
-            </div>
           </div>
 
-          <div className="harmonyReadout" aria-hidden="true">
-            <div className="harmonyPrimaryLine">
-              <span className="harmonyGoldTag">HÒA ÂM:</span>{" "}
-              <strong>{harmony.headline}</strong>
-            </div>
-            <small>{harmony.subline}</small>
+          <div className="calmRollStripGroup">
+            <span className="calmHarmonyChip" title={harmony.subline}>
+              {harmony.chordShort}
+            </span>
+            <button
+              type="button"
+              className="calmRollCtrlBtn"
+              disabled={!chosen}
+              onClick={remove}
+            >
+              Xóa
+            </button>
+            <button
+              type="button"
+              className="calmRollCtrlBtn"
+              disabled={!undo.length}
+              onClick={() => travel(true)}
+            >
+              Hoàn tác
+            </button>
+            <button
+              type="button"
+              className="calmRollCtrlBtn"
+              disabled={!redo.length}
+              onClick={() => travel(false)}
+            >
+              Làm lại
+            </button>
           </div>
+
+          {/* Accessible hidden selects for Snap/Zoom/Loop range preservation */}
+          <label className="srOnlyField">
+            Snap
+            <select value={snap} onChange={(e) => grid(+e.target.value)}>
+              {[4, 8, 16, 32, 0].map((i) => (
+                <option key={i} value={i}>
+                  {i ? "1/" + i : "Tự do"}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="srOnlyField">
+            Zoom
+            <select value={zoom} onChange={(e) => scale(+e.target.value)}>
+              {[1, 1.5, 2, 3].map((n) => (
+                <option key={n} value={n}>
+                  {n * 100}%
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="srOnlyField">
+            Lặp từ
+            <select
+              value={from}
+              onChange={(e) => {
+                start(+e.target.value);
+                player.stop();
+              }}
+            >
+              {[1, 2, 3, 4]
+                .filter((i) => i <= to)
+                .map((i) => (
+                  <option key={i}>{i}</option>
+                ))}
+            </select>
+          </label>
+          <label className="srOnlyField">
+            Đến
+            <select
+              value={to}
+              onChange={(e) => {
+                end(+e.target.value);
+                player.stop();
+              }}
+            >
+              {[1, 2, 3, 4]
+                .filter((i) => i >= from)
+                .map((i) => (
+                  <option key={i}>{i}</option>
+                ))}
+            </select>
+          </label>
         </div>
 
-        {/* Full-Width Precision Piano Roll Grid + 3D Keybed + Lollipop Velocity Lane */}
-        <div className="scroll atelierRollCanvasCard" ref={scrollBoxRef}>
-          <div className="keys" style={{ width: width + 88 }}>
-            <div className="beats atelierRulerBeats">
+        {/* Maximized Piano Roll Note Grid */}
+        <div className="scroll calmRollGridWrap" ref={scrollBoxRef}>
+          <div className="keys calmRollKeys" style={{ width: width + KEY_W }}>
+            <div className="beats calmRollRuler">
               {[1, 2, 3, 4].map((beatNum) => (
                 <b key={beatNum} className="rulerBeatBlock">
-                  <span className="rulerBarTag">
-                    {beatNum === 1 ? "Bar 1" : `Phách ${beatNum}`}
+                  <span className="rulerBarTag studioMono">
+                    {beatNum === 1 ? "1.1" : `1.${beatNum}`}
                   </span>
-                  <span className="rulerSubRow">
-                    <span>1.{beatNum}</span>
+                  <span className="rulerSubRow studioMono">
+                    <span>.1</span>
                     <span>.2</span>
                     <span>.3</span>
                     <span>.4</span>
@@ -660,9 +779,11 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                 </b>
               ))}
             </div>
+
             {Array.from({ length: 15 }, (_, i) => high - i).map((pitch) => {
               const black = isBlackKey(pitch);
               const isRootC = pitch % 12 === 0;
+              const inScale = scaleMode !== "none" && scaleSet.has(pitch % 12);
               const sounding = soundingPitches.has(pitch);
               const hasPlacedNote = notePitchSet.has(pitch);
               return (
@@ -670,11 +791,13 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                   className={
                     "pitch" +
                     (black ? " blackRow" : " whiteRow") +
-                    (isRootC ? " octaveRow" : "")
+                    (isRootC ? " octaveRow" : "") +
+                    (inScale ? " inScaleRow" : "")
                   }
                   key={pitch}
                 >
                   <button
+                    type="button"
                     className={
                       "key" +
                       (black ? " blackKey" : " whiteKey") +
@@ -692,7 +815,7 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                               pitch,
                               tick: 0,
                               length: ppq,
-                              track: initial.notes[0].track,
+                              track: auditionVoice,
                               velocity: 100,
                             },
                           ],
@@ -702,10 +825,15 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                       )
                     }
                   >
-                    {black && <span className="ebonyKeyCap" aria-hidden="true" />}
-                    <span className="keyLabelText">{name(pitch)}</span>
+                    {black && (
+                      <span className="ebonyKeyCap" aria-hidden="true" />
+                    )}
+                    <span className="keyLabelText studioMono">
+                      {name(pitch)}
+                    </span>
                   </button>
                   <button
+                    type="button"
                     className="strip"
                     aria-label={"Thêm MIDI " + pitch}
                     onClick={(e) => {
@@ -725,15 +853,17 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                 </div>
               );
             })}
+
             {(ghost || score).notes.map((n, i) => {
               if (n.pitch < low || n.pitch > high) return null;
               const role = !bass ? harmony.roles.get(n.pitch) : undefined;
               const isRootRole = role === "Gốc";
               return (
                 <button
+                  type="button"
                   className={
-                    "note" +
-                    (isRootRole ? " rootNoteBar" : " intervalNoteBar") +
+                    "note calmMidiNote" +
+                    (isRootRole ? " rootNoteBar" : "") +
                     (soundingPitches.has(n.pitch) &&
                     playTick >= n.tick &&
                     playTick < n.tick + n.length
@@ -744,10 +874,11 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                   aria-label={"Nốt " + n.pitch + " tick " + n.tick}
                   aria-pressed={ids.includes(i)}
                   style={{
-                    left: 88 + (n.tick / total) * width,
-                    width: Math.max(7, (n.length / total) * width),
-                    top: 29 + (high - n.pitch) * 24,
-                    opacity: 0.82 + (n.velocity / 127) * 0.18,
+                    left: KEY_W + (n.tick / total) * width,
+                    width: Math.max(10, (n.length / total) * width),
+                    top: RULER_H + (high - n.pitch) * ROW_H + 2,
+                    height: ROW_H - 4,
+                    opacity: 0.8 + (n.velocity / 127) * 0.2,
                   }}
                   onPointerDown={(e) => {
                     if (e.shiftKey || multi) return;
@@ -771,7 +902,7 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                         Math.round(
                           ((e.clientX - o.x) * total) / width / unit,
                         ) * unit,
-                        Math.round((o.y - e.clientY) / 24),
+                        Math.round((o.y - e.clientY) / ROW_H),
                         o.resize,
                       ),
                     );
@@ -795,113 +926,147 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                     else if (!ids.includes(i)) select([i]);
                   }}
                 >
-                  <span>{name(n.pitch)}</span>
+                  <span className="studioMono">{name(n.pitch)}</span>
                   {role && <em className="noteRole">{role}</em>}
                 </button>
               );
             })}
+
             {player.playing && (
-              <i style={{ left: 88 + player.position * width }} />
+              <i
+                className="calmRollPlayhead"
+                style={{ left: KEY_W + player.position * width }}
+              />
             )}
           </div>
 
-          <div
-            className="rollLaneDivider"
-            style={{ width: width + 88 }}
-            aria-hidden="true"
-          >
-            <span className="dividerGrip" />
-          </div>
-
-          <div
-            className="velocityLane"
-            style={{ width: width + 88 }}
-            aria-hidden="true"
-          >
-            <div className="velLabel">
-              <span className="velVertTitle">VELOCITY (0–127)</span>
-              <div className="velAxisNums">
-                <span>127</span>
-                <span>96</span>
-                <span>64</span>
-                <span>32</span>
-                <span>0</span>
+          {showVelocity && (
+            <div
+              className="calmVelocityLane"
+              style={{ width: width + KEY_W }}
+              aria-hidden="true"
+            >
+              <div className="velLabel">
+                <span className="velVertTitle studioMono">VEL</span>
+                <span className="velAxisMax studioMono">127</span>
+                <span className="velAxisMin studioMono">0</span>
+              </div>
+              <div className="velTrack" style={{ width }}>
+                {(ghost || score).notes.map((n, idx, arr) => {
+                  const hPct = Math.max(
+                    16,
+                    Math.round((n.velocity / 127) * 82),
+                  );
+                  const sameTickOrder = arr
+                    .slice(0, idx)
+                    .filter((prev) => prev.tick === n.tick).length;
+                  return (
+                    <span
+                      key={idx}
+                      className={
+                        "velStem" + (ids.includes(idx) ? " selected" : "")
+                      }
+                      style={{
+                        left: `calc(${(n.tick / total) * 100}% + ${sameTickOrder * 26}px)`,
+                        height: `${hPct}%`,
+                      }}
+                      onClick={() => select([idx])}
+                    >
+                      <em className="velCap" />
+                      <b className="velValue studioMono">{n.velocity}</b>
+                    </span>
+                  );
+                })}
               </div>
             </div>
-            <div className="velTrack" style={{ width }}>
-              {(ghost || score).notes.map((n, idx, arr) => {
-                const hPct = Math.max(18, Math.round((n.velocity / 127) * 76));
-                const sameTickOrder = arr
-                  .slice(0, idx)
-                  .filter((prev) => prev.tick === n.tick).length;
-                return (
-                  <span
-                    key={idx}
-                    className={
-                      "velLollipop" + (ids.includes(idx) ? " selected" : "")
-                    }
-                    style={{
-                      left: `calc(${(n.tick / total) * 100}% + ${sameTickOrder * 34}px)`,
-                      height: `${hPct}%`,
-                    }}
-                    onClick={() => select([idx])}
-                  >
-                    <b className="velValue">{n.velocity}</b>
-                    <em className="velDot" />
-                  </span>
-                );
-              })}
-            </div>
-          </div>
+          )}
         </div>
 
-        {/* Sleek Single-Row Studio Status & Action Bar (Matches Banani Image 4 Bottom) */}
-        <div className="atelierRollFooterStrip">
-          <div className="rollTelemetryLine" aria-hidden="true">
-            {chosen ? (
+        {/* Compact Single-Row Inspector & Utility Footer */}
+        <div className="calmRollFooterBar">
+          <div className="calmRollInspectorInline">
+            <label className="calmInlineControl">
+              <span>Chọn nốt</span>
+              <select
+                value={chosen ? ids[0] : -1}
+                onChange={(e) => select([+e.target.value])}
+              >
+                <option value={-1} disabled>
+                  Chọn trên lưới
+                </option>
+                {notes.map((n, i) => (
+                  <option key={i} value={i}>
+                    {n.track} · {name(n.pitch)} · tick {n.tick}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {chosen && (
               <>
-                <span>
-                  NỐT ĐANG CHỌN: <b>{name(chosen.pitch)}</b>
+                {(
+                  [
+                    ["pitch", "MIDI", 0, 127],
+                    ["tick", "Bắt đầu", 0, total - 1],
+                    ["length", "Độ dài", 1, total - chosen.tick],
+                    ["velocity", "Velocity", 1, 127],
+                  ] as const
+                ).map(([key, label, min, max]) => (
+                  <label key={key} className="calmInlineControl">
+                    <span>{label}</span>
+                    <input
+                      type="number"
+                      key={ids[0] + "-" + chosen[key]}
+                      min={min}
+                      max={max}
+                      defaultValue={chosen[key]}
+                      onBlur={(e) =>
+                        change({ [key]: clamp(+e.target.value, min, max) })
+                      }
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") e.currentTarget.blur();
+                      }}
+                    />
+                  </label>
+                ))}
+                <span className="calmRollPosBadge studioMono" aria-hidden="true">
+                  {formatBarBeatTick(chosen.tick, ppq)}
+                  {chosenRole
+                    ? ` · ${INTERVAL_VERBOSE[chosenRole] || chosenRole}`
+                    : ""}
                 </span>
-                <span className="telSep">|</span>
-                <span>Bắt đầu: <b>{formatBarBeatTick(chosen.tick, ppq)}</b></span>
-                <span className="telSep">|</span>
-                <span>
-                  Độ dài: <b>{chosen.length} tick ({(chosen.length / ppq).toFixed(1)} phách)</b>
-                </span>
-                <span className="telSep">|</span>
-                <span>Velocity: <b>{chosen.velocity}</b></span>
-                <span className="telSep">|</span>
-                <span>Hợp âm: <b>{harmony.chordShort}</b></span>
-                {chosenRole && (
-                  <>
-                    <span className="telSep">|</span>
-                    <span>Quãng: <b>{INTERVAL_VERBOSE[chosenRole] || chosenRole}</b></span>
-                  </>
-                )}
               </>
-            ) : (
-              <span>Chưa chọn nốt · Nhấp vào nốt trên lưới hoặc dùng bộ chọn bên dưới</span>
             )}
           </div>
 
-          <div className="tools rollQuickActionPills">
-            <button aria-pressed={multi} onClick={() => toggle(!multi)}>
-              Chọn nhiều
-            </button>
-            <button disabled={!chosen} onClick={copy}>
-              Sao chép
-            </button>
-            <button disabled={!chosen} onClick={remove}>
-              Xóa nốt
-            </button>
-            <button disabled={!undo.length} onClick={() => travel(true)}>
-              Hoàn tác
-            </button>
-            <button disabled={!redo.length} onClick={() => travel(false)}>
-              Làm lại
+          <div className="calmRollFooterActions">
+            <button
+              type="button"
+              className={"calmRollCtrlBtn" + (showVelocity ? " isActive" : "")}
+              aria-pressed={showVelocity}
+              onClick={() => setShowVelocity((v) => !v)}
+            >
+              Velocity
             </button>
             <button
+              type="button"
+              className={"calmRollCtrlBtn" + (multi ? " isActive" : "")}
+              aria-pressed={multi}
+              onClick={() => toggle(!multi)}
+            >
+              Chọn nhiều
+            </button>
+            <button
+              type="button"
+              className="calmRollCtrlBtn"
+              disabled={!chosen}
+              onClick={copy}
+            >
+              Sao chép
+            </button>
+            <button
+              type="button"
+              className="calmRollCtrlBtn"
               onClick={() =>
                 download("midi/export", score, "practice.mid").catch(() =>
                   warn("Không xuất được. Kiểm tra nốt trùng hoặc trống."),
@@ -910,10 +1075,10 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
             >
               Xuất MIDI
             </button>
-            <label className="midiImportPillBtn">
+            <label className="calmRollCtrlBtn calmMidiImportLabel">
               Nhập MIDI
               <input
-                className="srOnlyFile"
+                className="srOnlyField"
                 type="file"
                 accept=".mid,.midi"
                 onChange={(e) => {
@@ -924,6 +1089,8 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
               />
             </label>
             <button
+              type="button"
+              className="calmRollCtrlBtn"
               onClick={() => {
                 if (confirm("Đặt lại nốt của bài?")) {
                   select([0]);
@@ -936,58 +1103,6 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
           </div>
         </div>
 
-        {/* Compact Horizontal Precision Note Inspector Strip (Preserves 100% accessible controls in 1 slim row) */}
-        <div className="atelierNoteInspectorBar">
-          <label className="inspectorSelectField">
-            Chọn nốt
-            <select
-              value={chosen ? ids[0] : -1}
-              onChange={(e) => select([+e.target.value])}
-            >
-              <option value={-1} disabled>
-                Chọn trên lưới
-              </option>
-              {notes.map((n, i) => (
-                <option key={i} value={i}>
-                  {n.track} · {name(n.pitch)} · tick {n.tick}
-                </option>
-              ))}
-            </select>
-          </label>
-          {chosen && (
-            <div className="tools inspectorNumericFields">
-              {(
-                [
-                  ["pitch", "MIDI", 0, 127],
-                  ["tick", "Bắt đầu", 0, total - 1],
-                  ["length", "Độ dài", 1, total - chosen.tick],
-                  ["velocity", "Velocity", 1, 127],
-                ] as const
-              ).map(([key, label, min, max]) => (
-                <label key={key}>
-                  {label}
-                  <input
-                    type="number"
-                    key={ids[0] + "-" + chosen[key]}
-                    min={min}
-                    max={max}
-                    defaultValue={chosen[key]}
-                    onBlur={(e) =>
-                      change({ [key]: clamp(+e.target.value, min, max) })
-                    }
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") e.currentTarget.blur();
-                    }}
-                  />
-                </label>
-              ))}
-            </div>
-          )}
-          <small className="inspectorSpecHint">
-            {ppq} tick/phách · MIDI 60 = C4 · Tối đa 64 KiB, 128 nốt, BPM 40–240.
-          </small>
-        </div>
-        <small>1 ? 4/4 ? K?nh 1 piano, 2 bass, 10 tr?ng (36/39/42). N?t ngo?i v?ng hi?n th? d?ng danh s?ch ch?n. Kh?ng h? tr? pedal, automation hay n?t tr?ng cao ?? ch?ng nhau.</small>
         {player.deviceError && <p role="alert">{player.deviceError}</p>}
         {error && <p role="alert">{error}</p>}
       </fieldset>

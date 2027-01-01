@@ -20,3 +20,25 @@
 | P5 | | | | | | | | |
 
 **Sau đợt thử**. Rà các điểm dừng lặp lại trước khi thêm nội dung. Báo riêng người không quay lại và sự cố thiết bị. Năm người chỉ cung cấp quan sát định tính.
+
+## Bổ sung cho đợt v20.5 · chưa có quan sát
+
+Dùng bản cài PC, không mở sẵn bài giải. Không để người hướng dẫn chọn giọng, phương án hay điểm sửa thay học viên. Đưa từng nhiệm vụ độc lập và đợi họ tự tìm công cụ.
+
+| Buổi | Lời giao nhiệm vụ | Quan sát riêng |
+|---|---|---|
+| Mở đầu | “Nghe một ô, dựng lại bằng tai. Chọn một cú muốn sửa, cho tôi nghe trước và sau.” | Mốc tự tạo thay đổi đầu tiên, có nghe trọn trước khi đoán, có dùng gợi ý hay không |
+| Đưa vào bài | “Giữ nguyên chỗ cú vỗ vừa đặt, dùng nó làm chất liệu cho vòng trống. Đóng và tìm lại đúng đoạn.” | Phân biệt thay đổi vị trí với thay đổi độ dài, nhận ra ô bị ghi đè, biết hoàn tác |
+| Chuyển giọng | “Dựng bậc ii ở một giọng khác. Nối sang khối có nốt chung, chỉ và nghe riêng bè đáy.” | Ghi giọng thật đã chọn. So tên, phím, thế đảo và lý do. Giữ lại câu hỏi mà người thử phải nhờ giúp |
+| Sau 48 giờ | “Làm một đề chưa gặp, tự tìm nguyên nhân nếu thấy sai.” | Đối chiếu giờ hẹn thật. Đánh dấu riêng nếu có gợi ý hoặc không nghe được |
+| Bảy ngày sau lần ôn đạt | “Dùng một điểm nối trên bản của bạn. So hai cách mở phần sau, chọn và giải thích. Xuất tệp và mở lại bằng trình phát khác.” | Đánh dấu ô, mức hỗ trợ, phương án tự chọn. Nếu chủ ý nghỉ dài, yêu cầu nghe từ trước chỗ nghỉ và giải thích vai trò của nó |
+
+| Người | Phút và màn hình cần trợ giúp | Vị trí giữ được khi nhập | Giọng và đề mới | Tự sửa sau 48 giờ | Bản cá nhân sau 7 ngày | Cần xác minh |
+|---|---|---|---|---|---|---|
+| P1 | | | | | | |
+| P2 | | | | | | |
+| P3 | | | | | | |
+| P4 | | | | | | |
+| P5 | | | | | | |
+
+Đồng hồ giả chỉ kiểm quy tắc hẹn. Playwright chỉ xác minh hành vi phần mềm. Ghi riêng kết quả loa hoặc tai nghe, FL Studio thật và quan sát của từng người. Không điền bảng từ nhật ký tự động.

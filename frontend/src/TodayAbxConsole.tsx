@@ -352,18 +352,18 @@ export function TodayAbxConsole({
                 y1="40"
                 x2="40"
                 y2="21"
-                stroke="#fbbf24"
+                stroke="#e5c17a"
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
-              <circle cx="40" cy="21" r="1.8" fill="#fef3c7" />
+              <circle cx="40" cy="21" r="1.8" fill="#f5e1b5" />
             </g>
             <circle
               cx="40"
               cy="40"
               r="3.4"
-              fill="#1e273b"
-              stroke="#fbbf24"
+              fill="#151922"
+              stroke="#e5c17a"
               strokeWidth="1.3"
             />
           </svg>

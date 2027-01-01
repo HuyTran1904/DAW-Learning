@@ -9,6 +9,7 @@ import type { Score } from "./score";
 const voices = new PcmCache();
 // Deterministic mono buffer, shared by playback and signal tests.
 export type Playback = Omit<Score, "beats"> & {
+  targetRms?: number;
   beats: number;
   fullTails?: boolean;
 };
@@ -162,6 +163,11 @@ export function usePlayer(
     }
     const pcm = render(score, ctx.sampleRate),
       buffer = ctx.createBuffer(1, pcm.length, ctx.sampleRate);
+    if(score.targetRms){
+      const {peak,rms}=inspectPcm(pcm)
+      const factor=Math.min(1,score.targetRms/(rms||1),0.85/(peak||1))
+      for(let i=0;i<pcm.length;i++)pcm[i]*=factor
+    }
     buffer.copyToChannel(pcm, 0);
     if (click) {
       for (let beat = 0; beat < score.beats; beat++) {

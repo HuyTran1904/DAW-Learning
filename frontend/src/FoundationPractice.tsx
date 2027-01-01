@@ -9,6 +9,7 @@ import type {
 } from "./models";
 import { usePlayer, type Playback } from "./audio";
 import { Keyboard, keys, names } from "./FoundationSound";
+import { SendClip } from "./VoicingLab";
 import { type BookSession, SwitchBook } from "./FoundationBook";
 import type { Notebook, ReviewPlan, JournalWrite } from "./models";
 
@@ -55,12 +56,19 @@ export function Practice({ book, open }: BookSession) {
   );
   return (
     <PracticeRound
-      key={JSON.stringify([skill, seed, book])}
+      key={JSON.stringify([skill, seed, book, params.get("mode")])}
+      exam={params.get("mode") === "exam"}
       book={book}
       open={open}
       skill={skill}
       seed={seed}
-      go={(k, s) => set({ skill: k, seed: String(s) })}
+      go={(k, s, mode) =>
+        set({
+          skill: k,
+          seed: String(s),
+          mode: mode ?? params.get("mode") ?? "practice",
+        })
+      }
     />
   );
 }
@@ -69,14 +77,19 @@ function PracticeRound({
   open,
   skill: k,
   seed,
+  exam,
   go,
 }: DrillSpec & {
   book: Notebook;
   open: (b: Notebook) => void;
-  go: (k: Skill, s: number) => void;
+  exam: boolean;
+  go: (k: Skill, s: number, mode?: string) => void;
 }) {
   const [plans, refresh] = useState<ReviewPlan[]>([]);
   const plan = plans.find((x) => x.skill === k);
+  const session = k === "ear" && seed >= 4000 && seed < 4140;
+  const [slow, slower] = useState(false);
+  const [preference, prefer] = useState("");
   const [application, applyAt] = useState(0);
   const [t, set] = useState<DrillPrompt>(),
     [error, warn] = useState("");
@@ -97,18 +110,22 @@ function PracticeRound({
     !!t &&
     !p.deviceError &&
     (heard & ((1 << t.sounds.length) - 1)) === (1 << t.sounds.length) - 1 &&
-    (k !== "repair" || !!(heard & 4));
+    (k !== "repair" || !!t.choices?.length || !!(heard & 4));
   useEffect(() => {
     Promise.all([
       request<DrillPrompt>("foundation/task", "POST", { skill: k, seed }),
-      request<ReviewPlan[]>("foundation/reviews", "POST", book),
+      request<ReviewPlan[]>("foundation/record", "PUT", {
+        ...book,
+        operation: crypto.randomUUID(),
+        action: "view",
+        answer: { skill: k, seed, hint: 0, listening: "pending", values: [] },
+      }).catch(() =>
+        request<ReviewPlan[]>("foundation/reviews?seed=" + seed, "POST", book),
+      ),
     ])
       .then(([prompt, rows]) => {
-        const prev = rows
-          .find((x) => x.skill === k)
-          ?.recent.slice()
-          .reverse()
-          .find((e) => e.request.answer.seed === seed);
+        if (prompt.keyboard_scale || prompt.choices?.length) edit([]);
+        const prev = rows.find((x) => x.skill === k)?.current;
         const a = prev?.request.answer;
         if (a?.seed === seed) {
           edit(a.values);
@@ -150,6 +167,8 @@ function PracticeRound({
     return () => window.removeEventListener("keydown", key);
   });
   if (!t) return <p role="status">{error || "Đang mở đề…"}</p>;
+  const recognition = !!t.choices?.length;
+  const scaleKeys = !!t.keyboard_scale;
   function update(next: number[]) {
     if (k === "repair" && p.playing === "B") p.stop();
     say(undefined);
@@ -185,6 +204,10 @@ function PracticeRound({
         : v.slice(0, 1);
   function press(n: number) {
     p.play(keys([n]), String(n), false);
+    if (scaleKeys) {
+      if (v.length < 8) update([...v, n]);
+      return;
+    }
     if (k !== "chord") {
       put(k === "repair" ? 1 : 0, n);
       return;
@@ -197,6 +220,7 @@ function PracticeRound({
     else update([v[0], ...list]);
   }
   function preview(): Playback {
+    if (scaleKeys) return keys(v);
     if (k === "scale")
       return keys([
         t!.anchor,
@@ -251,11 +275,16 @@ function PracticeRound({
         operation: crypto.randomUUID(),
         answer,
         action,
+        mode: !seed
+          ? "example"
+          : exam && !plan?.assisted && action !== "hint"
+            ? "exam"
+            : "practice",
       });
       refresh(rows);
       if (action === "hint") help(hint + 1);
       if (action === "check") {
-        const event = rows.find((x) => x.skill === k)?.last;
+        const event = rows.find((x) => x.skill === k)?.current;
         if (event?.request.answer.seed === seed) say(event.feedback);
         else
           say(await request<DrillFeedback>("foundation/check", "POST", answer));
@@ -266,8 +295,9 @@ function PracticeRound({
       wait(false);
     }
   }
-  const canPreview =
-    k === "scale" || k === "repair"
+  const canPreview = scaleKeys
+    ? v.length > 0
+    : k === "scale" || k === "repair"
       ? !v.includes(-9)
       : k === "interval"
         ? v[0] > 0
@@ -288,9 +318,85 @@ function PracticeRound({
             </button>
           ))}
         </div>
+        <div className="fd-row">
+          <select
+            aria-label="Mức thử"
+            value={recognition ? 3000 : seed >= 2000 && seed < 3000 ? 2000 : 1}
+            onChange={(e) => go(k, +e.target.value)}
+          >
+            <option value={3000}>Nhận biết</option>
+            <option value={1}>Tự dựng / sửa</option>
+            <option value={2000}>Vận dụng</option>
+          </select>
+          <button aria-pressed={!seed} onClick={() => go(k, 0, "practice")}>
+            Làm theo mẫu
+          </button>
+          <button
+            aria-pressed={!!seed && !exam}
+            onClick={() => go(k, seed || 1, "practice")}
+          >
+            Tự luyện
+          </button>
+          <button
+            aria-pressed={!!seed && exam && !plan?.assisted}
+            onClick={() =>
+              go(
+                k,
+                plan?.assisted || plan?.current ? plan.seed : seed || 1,
+                "exam",
+              )
+            }
+          >
+            Vào kiểm tra
+          </button>
+        </div>
         <h2>
-          {seed ? "Tự làm" : "Có hướng dẫn"} · {titles[k]}
+          {seed
+            ? plan?.assisted
+              ? "Luyện có hỗ trợ"
+              : exam
+                ? "Đang kiểm tra"
+                : "Tự làm"
+            : "Có hướng dẫn"}{" "}
+          · {session ? "Luyện tai" : titles[k]}
         </h2>
+        {session && (
+          <div className="fd-row">
+            <select
+              aria-label="Trọng tâm nghe"
+              value={Math.floor((seed - 4000) / 14)}
+              onChange={(e) => go("ear", 4000 + 14 * Number(e.target.value))}
+            >
+              {[
+                "Cao và thấp",
+                "Đường nét",
+                "Hai quãng gần",
+                "Trưởng và thứ",
+                "Đảo một",
+                "Vị trí tiếng vỗ",
+                "Khoảng nghỉ",
+                "Nhóm nhịp",
+                "Đường bass",
+                "So hai câu",
+              ].map((x, i) => (
+                <option key={x} value={i}>
+                  {x}
+                </option>
+              ))}
+            </select>
+            <button
+              aria-pressed={slow}
+              onClick={() => {
+                p.stop();
+                hear(0);
+                slower(!slow);
+              }}
+            >
+              Nghe chậm
+            </button>
+            <button onClick={() => go("ear", 3000)}>Sớm hay trễ</button>
+          </div>
+        )}
         <p>{t.task}</p>
         <div className="fd-row" ref={actions}>
           {t.sounds.map((x, i) => (
@@ -299,7 +405,13 @@ function PracticeRound({
               aria-pressed={p.playing === x.label}
               onClick={() =>
                 p.play(
-                  { ...x, unit: 4, bpm: x.bpm ?? 96, ppq: x.ppq ?? 480 },
+                  {
+                    ...x,
+                    unit: 4,
+                    bpm: (x.bpm ?? 96) * (slow ? 0.75 : 1),
+                    ppq: x.ppq ?? 480,
+                    targetRms: recognition ? 0.035 : undefined,
+                  },
                   x.label,
                   false,
                   undefined,
@@ -312,9 +424,9 @@ function PracticeRound({
               {heard & (1 << i) ? " ✓" : ""}
             </button>
           ))}
-          {k !== "ear" && (
+          {k !== "ear" && !recognition && (
             <button
-              disabled={!canPreview}
+              disabled={!canPreview || (k === "repair" && !(heard & 1))}
               onClick={() =>
                 p.play(preview(), "B", false, undefined, false, () =>
                   hear((n) => n | 4),
@@ -328,81 +440,131 @@ function PracticeRound({
           <small>1 / 2 · Space · Esc</small>
         </div>
         <fieldset disabled={busy}>
-          {k === "ear" && (
-            <div className="fd-answers">
-              {field(0, "Ô nhịp", nums)}
-              {field(1, "Phách", nums)}
-            </div>
-          )}
-          {k === "grid" && (
-            <div className="fd-grid">
-              {v.map((n, i) => (
+          {recognition ? (
+            <div className="fd-row">
+              {t.choices?.map((x, i) => (
                 <button
-                  key={i}
-                  aria-pressed={!!n}
-                  aria-label={"Bước " + (i + 1) + " dài " + n}
-                  onClick={() => put(i, (n + 1) % 3)}
+                  key={x}
+                  aria-pressed={v[0] === i}
+                  onClick={() => update([i])}
                 >
-                  {i + 1}
-                  <br />
-                  {n || "–"}
+                  {x}
                 </button>
               ))}
             </div>
-          )}
-          {k === "scale" && (
-            <div className="fd-answers">
-              {v.map((_, i) => (
-                <div key={i}>{field(i, "Bước " + (i + 1), ["1", "2"])}</div>
-              ))}
-            </div>
-          )}
-          {k === "interval" && (
-            <div className="fd-answers">
-              <label>
-                Hướng
-                <select value={v[1]} onChange={(e) => put(1, +e.target.value)}>
-                  <option value={-9}>Chọn…</option>
-                  <option value={1}>Lên</option>
-                  <option value={-1}>Xuống</option>
-                </select>
-              </label>
-              {field(
-                2,
-                "Bán âm",
-                Array.from({ length: 12 }, (_, i) => String(i + 1)),
-              )}
-              {field(3, "Viết nốt đích", t.spellings, 0)}
-            </div>
-          )}
-          {k === "chord" && (
-            <div className="fd-row">
-              {field(0, "Gốc bậc ii", names, 0)}
-              <button aria-pressed={!part} onClick={() => change(0)}>
-                Bậc ii
-              </button>
-              <button aria-pressed={!!part} onClick={() => change(1)}>
-                Khối tiếp theo
-              </button>
-            </div>
-          )}
-          {k === "repair" && field(0, "Vị trí sai", nums)}
-          {["chord", "repair", "interval"].includes(k) && (
+          ) : (
             <>
-              <Keyboard base={48} count={36} notes={selected} press={press} />
-              <output>
-                {selected
-                  .filter((x) => x > 0)
-                  .map((x) => names[x % 12] + " " + x)
-                  .join(" · ") || "Chọn trên phím đàn"}
-              </output>
+              {k === "ear" && (
+                <div className="fd-answers">
+                  {field(0, "Ô nhịp", nums)}
+                  {field(1, "Phách", nums)}
+                </div>
+              )}
+              {k === "grid" && (
+                <div className="fd-grid">
+                  {v.map((n, i) => (
+                    <button
+                      key={i}
+                      aria-pressed={!!n}
+                      aria-label={"Bước " + (i + 1) + " dài " + n}
+                      onClick={() => put(i, (n + 1) % 3)}
+                    >
+                      {i + 1}
+                      <br />
+                      {n || "–"}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {scaleKeys && (
+                <>
+                  <Keyboard base={48} count={36} notes={v} press={press} />
+                  <output>
+                    {v
+                      .map(
+                        (n) =>
+                          (t.key_names?.[n % 12] ?? names[n % 12]) + " " + n,
+                      )
+                      .join(" · ")}
+                  </output>
+                  <button onClick={() => update(v.slice(0, -1))}>
+                    Bỏ nốt cuối
+                  </button>
+                </>
+              )}
+              {k === "scale" && !scaleKeys && (
+                <div className="fd-answers">
+                  {v.map((_, i) => (
+                    <div key={i}>{field(i, "Bước " + (i + 1), ["1", "2"])}</div>
+                  ))}
+                </div>
+              )}
+              {k === "interval" && (
+                <div className="fd-answers">
+                  <label>
+                    Hướng
+                    <select
+                      value={v[1]}
+                      onChange={(e) => put(1, +e.target.value)}
+                    >
+                      <option value={-9}>Chọn…</option>
+                      <option value={1}>Lên</option>
+                      <option value={-1}>Xuống</option>
+                      <option value={0}>Cùng cao độ</option>
+                    </select>
+                  </label>
+                  {field(
+                    2,
+                    "Bán âm",
+                    Array.from({ length: 13 }, (_, i) => String(i)),
+                    0,
+                  )}
+                  {field(3, "Viết nốt đích", t.spellings, 0)}
+                </div>
+              )}
+              {k === "chord" && (
+                <div className="fd-row">
+                  {field(
+                    0,
+                    seed >= 2000 ? "Gốc hợp âm" : "Gốc bậc ii",
+                    t.key_names?.length ? t.key_names : names,
+                    0,
+                  )}
+                  <button aria-pressed={!part} onClick={() => change(0)}>
+                    {seed >= 2000 ? "Khối đầu" : "Bậc ii"}
+                  </button>
+                  <button aria-pressed={!!part} onClick={() => change(1)}>
+                    Khối tiếp theo
+                  </button>
+                </div>
+              )}
+              {k === "repair" && field(0, "Vị trí sai", nums)}
+              {["chord", "repair", "interval"].includes(k) && (
+                <>
+                  <Keyboard
+                    base={48}
+                    count={36}
+                    notes={selected}
+                    press={press}
+                  />
+                  <output>
+                    {selected
+                      .filter((x) => x > 0)
+                      .map(
+                        (x) =>
+                          (t.key_names?.[x % 12] ?? names[x % 12]) + " " + x,
+                      )
+                      .join(" · ") || "Chọn trên phím đàn"}
+                  </output>
+                </>
+              )}
             </>
           )}
         </fieldset>
         <div className="fd-row">
           <button
             className="fd-primary"
-            disabled={busy || !ready}
+            disabled={busy || !ready || (recognition && !v.length)}
             onClick={() => submit("heard")}
           >
             Kiểm tra
@@ -419,7 +581,7 @@ function PracticeRound({
             Nghe trọn mẫu
             {t.sounds.length === 2
               ? " A và B"
-              : k === "repair"
+              : k === "repair" && !recognition
                 ? " và bản B sau sửa"
                 : ""}{" "}
             trước khi kiểm.
@@ -432,23 +594,116 @@ function PracticeRound({
       </section>
       <aside>
         <h2>Thử lại có chủ đích</h2>
-        {result && <p role="status">{result.detail}</p>}
-        {k === "chord" &&
-          plan?.round === 2 &&
-          plan.due * 1000 <= Date.now() && (
-            <label>
-              Ô đã áp dụng trên bản đệm cá nhân · tự khai
-              <select
-                value={application}
-                onChange={(e) => applyAt(+e.target.value)}
+        {result && (
+          <p role="status" data-passed={result.code === "ok"}>
+            {result.detail}
+          </p>
+        )}
+        {session && result && result.code !== "unheard" && (
+          <>
+            {t.after?.map((x) => (
+              <button
+                key={x.label}
+                onClick={() =>
+                  p.play(
+                    {
+                      ...x,
+                      unit: 4,
+                      ppq: 480,
+                      bpm: slow ? 72 : 96,
+                      targetRms: 0.035,
+                    },
+                    x.label,
+                    false,
+                  )
+                }
               >
-                <option value={0}>Chưa thử</option>
-                {Array.from({ length: 16 }, (_, i) => (
-                  <option key={i}>{i + 1}</option>
+                {x.label}
+              </button>
+            ))}
+            {seed >= 4126 && (
+              <div className="fd-row">
+                Bạn thích bản nào? · tự chọn{" "}
+                {["A", "B"].map((x) => (
+                  <button
+                    key={x}
+                    aria-pressed={x === preference}
+                    onClick={() => prefer(x)}
+                  >
+                    {x}
+                  </button>
                 ))}
-              </select>
-            </label>
-          )}
+              </div>
+            )}
+            <small>
+              Đã phát đủ chưa xác nhận nghe rõ. Sở thích không tính điểm.
+            </small>
+          </>
+        )}
+        {!session && (
+          <Link
+            to={
+              "/learn/foundation/practice?skill=ear&seed=" +
+              {
+                grid: 4084,
+                ear: 4070,
+                interval: 4028,
+                scale: 4000,
+                chord: result?.code === "bass" ? 4112 : 4042,
+                repair: 4126,
+              }[k]
+            }
+          >
+            Luyện tai theo bài này
+          </Link>
+        )}
+        {!recognition && k === "grid" && v.some(Boolean) && (
+          <SendClip
+            book={book}
+            layer="rhythm"
+            notes={preview().notes.map((n) => ({
+              ...n,
+              pitch: 39,
+              track: "Clap",
+            }))}
+          />
+        )}
+        {k === "repair" && !recognition && canPreview && (
+          <SendClip book={book} layer="line" notes={preview().notes} />
+        )}
+        {!recognition && k === "chord" && v.length > 1 && (
+          <>
+            <button
+              onClick={() =>
+                p.play(
+                  keys([
+                    Math.min(...v.slice(1)),
+                    ...(other.length ? [Math.min(...other)] : []),
+                  ]),
+                  "Bass",
+                  false,
+                )
+              }
+            >
+              Nghe đường bass
+            </button>
+            <SendClip book={book} layer="voicing" notes={preview().notes} />
+          </>
+        )}
+        {k === "chord" && plan?.round === 2 && plan.ready && (
+          <label>
+            Ô đã áp dụng trên bản đệm cá nhân · tự khai
+            <select
+              value={application}
+              onChange={(e) => applyAt(+e.target.value)}
+            >
+              <option value={0}>Chưa thử</option>
+              {Array.from({ length: 16 }, (_, i) => (
+                <option key={i}>{i + 1}</option>
+              ))}
+            </select>
+          </label>
+        )}
         {result?.code === "third" && k === "chord" && (
           <div className="fd-row">
             {[6, 5].map((step) => (
@@ -469,10 +724,32 @@ function PracticeRound({
         )}
         <div className="fd-row">
           <button onClick={() => go(k, 0)}>Xem mẫu</button>
-          <button onClick={() => go(k, Math.max(plan?.seed ?? 1, seed + 1))}>
+          <button
+            disabled={plan?.exhausted}
+            onClick={() => go(k, plan?.seed ?? 1)}
+          >
             Đề mới
           </button>
         </div>
+        {plan?.assisted && !!seed && (
+          <p>Đề đã có trợ giúp hoặc đã sửa. Chọn đề mới để tự kiểm.</p>
+        )}
+        {plan?.confirmation && <p>Lưới cũ · Cần xác nhận lại bằng đề mới</p>}
+        {plan?.exhausted && (
+          <Link to="/learn/foundation/piece">
+            Vận dụng trên bản 16 ô ·{" "}
+            {
+              {
+                ear: "so điểm nhấn ở ô 1 và 9",
+                grid: "thay một cú trống trong tám ô",
+                chord: "đổi thế đảo ở ô 2",
+                scale: "thử hai kết theo bậc",
+                interval: "đổi quãng cuối câu",
+                repair: "chỉ ô sửa giữa A và B",
+              }[k]
+            }
+          </Link>
+        )}
         <p>{hint ? "Có trợ giúp · không tính tự làm" : "Gợi ý đang tắt"}</p>
         <button
           disabled={hint === 2 || busy}
@@ -505,8 +782,8 @@ function PracticeRound({
             )}
             {plan.last && (
               <small>
-                Đề {plan.last.request.answer.seed} · lần thử {plan.last.attempt}{" "}
-                · {new Date(plan.last.at * 1000).toLocaleDateString("vi-VN")}
+                {titles[k]} · lần thử {plan.last.attempt} ·{" "}
+                {new Date(plan.last.at * 1000).toLocaleDateString("vi-VN")}
               </small>
             )}
             {plan.due > 0 && (
@@ -515,7 +792,7 @@ function PracticeRound({
                   Ôn {plan.round === 1 ? "sau 48 giờ" : "sau 7 ngày"} ·{" "}
                   {new Date(plan.due * 1000).toLocaleString("vi-VN")}
                 </small>
-                {plan.due * 1000 <= Date.now() && (
+                {plan.ready && (
                   <div className="fd-row">
                     <button onClick={() => go(k, plan.seed)}>Ôn đề khác</button>
                     <button
@@ -558,8 +835,10 @@ function PracticeRound({
               .reverse()
               .map((e) => (
                 <p key={e.request.operation}>
-                  Đề {e.request.answer.seed} · lần {e.attempt} · gợi ý{" "}
-                  {e.request.answer.hint} ·{" "}
+                  <time data-mono>
+                    {new Date(e.at * 1000).toLocaleString("vi-VN")}
+                  </time>{" "}
+                  · lần {e.attempt} · gợi ý {e.request.answer.hint} ·{" "}
                   {e.request.action === "hint"
                     ? "Đã mở gợi ý"
                     : e.feedback.detail}

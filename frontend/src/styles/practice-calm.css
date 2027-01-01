@@ -1,0 +1,2459 @@
+/* ==========================================================================
+   PRACTICE LAB (/practice) — CALM STUDIO FULL 5-TAB WORKSPACE
+   Locked 100vh Split: Top 5-Tab Mode Bar (46px) + Center Focus Stage +
+   316px Fixed AI Mentor Dock + 60fps Calm Tactile Hardware Motion
+   ========================================================================== */
+
+/* True 100vh Lock for /practice Route Wrapper (Zero outer scrollbars!) */
+main.studioMain.lockedStage > .studioScrollViewport:has(> .practiceRouteStage) {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.practiceRouteStage {
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.srOnlyPracticeTitle {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.calmPracticeRoot {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  min-width: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow: hidden;
+  padding: 8px 14px 10px;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.calmPracticeLoading {
+  padding: 24px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.calmPracticeRoot .srOnlySelect,
+.calmPracticeRoot .srOnlyProgress {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. TOP 5-TAB MODE BAR (~46px) WITH 180ms SLIDING PILL & DROPDOWN
+   -------------------------------------------------------------------------- */
+.calmPracticeModeBar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.calmModeSegTrack {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmModeThumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-primary-border);
+  pointer-events: none;
+  transition:
+    transform 180ms var(--ease-studio),
+    width 180ms var(--ease-studio);
+}
+
+.calmPracticeRoot .calmModeSegItem {
+  position: relative;
+  z-index: 2;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 13px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: color 140ms var(--ease-studio), transform var(--motion-press);
+}
+
+.calmPracticeRoot .calmModeSegItem:hover {
+  color: var(--text-primary) !important;
+}
+
+.calmPracticeRoot .calmModeSegItem.isActive {
+  color: var(--accent-primary) !important;
+  font-weight: 600 !important;
+}
+
+.calmModeRightMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmModeTopicPill {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.calmPracticeDropWrap {
+  position: relative;
+}
+
+.calmPracticeRoot .calmModeOtherBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 11px !important;
+  border-radius: 7px !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    background 130ms var(--ease-studio),
+    border-color 130ms var(--ease-studio),
+    transform var(--motion-press);
+}
+
+.calmPracticeRoot .calmModeOtherBtn:hover,
+.calmPracticeRoot .calmModeOtherBtn.isOpen {
+  background: var(--bg-elevated) !important;
+  border-color: var(--border-active) !important;
+}
+
+.calmPracticeRoot .calmModeOtherBtn:active {
+  transform: scale(0.98) !important;
+}
+
+.calmModeOtherBtn .dropChevron {
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--text-secondary);
+  transition: transform 140ms var(--ease-studio);
+}
+
+.calmModeOtherBtn.isOpen .dropChevron {
+  transform: rotate(180deg);
+}
+
+.calmPracticeDropMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  width: 268px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-active);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: top right;
+  animation: calmPop 140ms var(--ease-studio);
+}
+
+@keyframes calmPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.calmPracticeDropMenu .dropGroupEyebrow {
+  padding: 4px 8px 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.calmPracticeDropMenu a {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 120ms var(--ease-studio), color 120ms var(--ease-studio);
+}
+
+.calmPracticeDropMenu a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   2. 2-COLUMN SPLIT WORKSPACE (1fr Focus Stage + 312px Fixed Mentor Dock)
+   -------------------------------------------------------------------------- */
+.calmPracticeSplit {
+  flex: 1;
+  min-height: 0;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 312px !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.calmPracticeStage {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.calmPracticeTabBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.calmTabEnter {
+  animation: calmTabCrossfade 160ms var(--ease-studio);
+}
+
+@keyframes calmTabCrossfade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Base Calm Stage Card (defeats legacy aurora/daily section rules) */
+.calmPracticeRoot section.calmStageCard,
+.calmPracticeRoot section.calmDockCard {
+  margin: 0 !important;
+  padding: 11px 14px !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.calmPracticeRoot section.calmStageCard h2,
+.calmPracticeRoot section.calmDockCard h2 {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Shared Calm Buttons & Neutral Sliders (ZERO neon green / bright blue!) */
+.calmPracticeRoot .calmChampagneBtn,
+.calmPracticeRoot .calmChampagnePlay {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 31px !important;
+  min-height: 31px !important;
+  margin: 0 !important;
+  padding: 0 13px !important;
+  border-radius: 7px !important;
+  background: var(--accent-primary) !important;
+  background-image: none !important;
+  border: 1px solid var(--accent-primary) !important;
+  color: var(--accent-primary-ink) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    background 150ms var(--ease-studio),
+    transform 150ms var(--ease-studio);
+}
+
+.calmPracticeRoot .calmChampagneBtn:hover:not(:disabled),
+.calmPracticeRoot .calmChampagnePlay:hover:not(:disabled) {
+  background: var(--accent-primary-hover) !important;
+  transform: translateY(-1px) !important;
+}
+
+.calmPracticeRoot .calmChampagneBtn:active:not(:disabled),
+.calmPracticeRoot .calmChampagnePlay:active:not(:disabled) {
+  transform: scale(0.98) !important;
+  transition-duration: 45ms !important;
+}
+
+.calmPracticeRoot .calmChampagnePlay {
+  width: 31px !important;
+  padding: 0 !important;
+}
+
+.calmPracticeRoot .calmChampagneBtn svg,
+.calmPracticeRoot .calmChampagnePlay svg {
+  width: 13px !important;
+  height: 13px !important;
+  fill: currentColor;
+}
+
+.calmPracticeRoot .calmChampagneBtn kbd {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(20, 17, 10, 0.16);
+  color: var(--accent-primary-ink);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.calmPracticeRoot .calmSubtleBtn,
+.calmPracticeRoot .calmTinyBtn,
+.calmPracticeRoot .calmIconBtn,
+.calmPracticeRoot .calmOwnFileBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    background 130ms var(--ease-studio),
+    border-color 130ms var(--ease-studio),
+    color 130ms var(--ease-studio),
+    transform var(--motion-press);
+}
+
+.calmPracticeRoot .calmTinyBtn {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 8px !important;
+  font-size: 11px !important;
+}
+
+.calmPracticeRoot .calmIconBtn {
+  width: 30px !important;
+  padding: 0 !important;
+  color: var(--text-secondary) !important;
+}
+
+.calmPracticeRoot .calmIconBtn svg,
+.calmPracticeRoot .calmSubtleBtn svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.calmPracticeRoot .calmSubtleBtn:hover:not(:disabled),
+.calmPracticeRoot .calmTinyBtn:hover:not(:disabled),
+.calmPracticeRoot .calmIconBtn:hover:not(:disabled),
+.calmPracticeRoot .calmOwnFileBtn:hover {
+  background: var(--bg-control) !important;
+  border-color: var(--border-active) !important;
+  color: var(--text-primary) !important;
+}
+
+.calmPracticeRoot .calmSubtleBtn:active:not(:disabled),
+.calmPracticeRoot .calmIconBtn:active:not(:disabled) {
+  transform: scale(0.98) !important;
+}
+
+.calmPracticeRoot .calmIconBtn.isOn,
+.calmPracticeRoot .calmSubtleBtn.isActive,
+.calmPracticeRoot .calmTinyBtn[aria-pressed="true"] {
+  background: var(--accent-primary-soft) !important;
+  border-color: var(--accent-primary-border) !important;
+  color: var(--accent-primary) !important;
+}
+
+.calmPracticeRoot .calmSubtleBtn kbd {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 9.5px;
+}
+
+/* Custom Calm Neutral Range Sliders (Replaces all neon green/blue browser sliders!) */
+.calmPracticeRoot input[type="range"].calmNeutralSlider {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  height: 4px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(
+    to right,
+    rgba(229, 193, 122, 0.58) 0%,
+    rgba(229, 193, 122, 0.58) var(--fill, var(--played, 0%)),
+    rgba(255, 255, 255, 0.1) var(--fill, var(--played, 0%)),
+    rgba(255, 255, 255, 0.1) 100%
+  ) !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+}
+
+.calmPracticeRoot input[type="range"].calmNeutralSlider::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 11px !important;
+  height: 11px !important;
+  border-radius: 999px !important;
+  background: var(--accent-primary) !important;
+  border: 1.5px solid #0a0c10 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: transform 90ms var(--ease-studio);
+}
+
+.calmPracticeRoot input[type="range"].calmNeutralSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.calmPracticeRoot input[type="range"].calmNeutralSlider::-moz-range-thumb {
+  width: 11px !important;
+  height: 11px !important;
+  border-radius: 999px !important;
+  background: var(--accent-primary) !important;
+  border: 1.5px solid #0a0c10 !important;
+}
+
+/* Compact Inline Pill Inputs */
+.calmCompactInputPill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 28px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-size: 11px !important;
+  color: var(--text-muted) !important;
+}
+
+.calmCompactInputPill input {
+  width: 54px !important;
+  height: 22px !important;
+  padding: 0 2px !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11.5px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.calmRoundPill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   3. TAB 1: ABX · EQ
+   -------------------------------------------------------------------------- */
+.calmAbxCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.calmAbxHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calmAbxTitleRow,
+.calmAbxTopControls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.calmRmsChip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-primary-border);
+  color: var(--accent-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.calmWaveMonitor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmDualWaves {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calmWaveLane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calmWaveLaneMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  padding: 0 4px;
+}
+
+.calmWaveLaneMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.laneDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.laneDot.a {
+  background: #38bdf8;
+}
+
+.laneDot.b {
+  background: #a78bfa;
+}
+
+.calmLoopTag {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.calmWaveSvgBox {
+  position: relative;
+  height: 52px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.015);
+  overflow: hidden;
+}
+
+.calmWaveSvgBox svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.calmLoopMask {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.calmLoopMask.a {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.calmLoopMask.b {
+  background: rgba(167, 139, 250, 0.04);
+}
+
+.calmDualWaves .needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--accent-primary);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.calmDualWaves .inMark,
+.calmDualWaves .outMark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.calmAbxTransport {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.calmAbxClock {
+  min-width: 78px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.calmSeekSlider {
+  flex: 1;
+  min-width: 100px;
+}
+
+.calmSpeedSeg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmPracticeRoot .calmSpeedSeg button {
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 7px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmPracticeRoot .calmSpeedSeg button.isActive {
+  background: var(--bg-control) !important;
+  color: var(--text-primary) !important;
+}
+
+.calmVolCluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calmVolIcon {
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--text-muted);
+}
+
+.calmVolSlider {
+  width: 66px;
+}
+
+/* 3 Large Source Cards (A / B / X) with 3-bar Live Equalizer */
+.calmSourceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calmPracticeRoot .calmSourceCard {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    border-color 140ms var(--ease-studio),
+    background 140ms var(--ease-studio),
+    transform var(--motion-press);
+}
+
+.calmPracticeRoot .calmSourceCard:hover {
+  background: var(--bg-control) !important;
+  border-color: var(--border-active) !important;
+}
+
+.calmPracticeRoot .calmSourceCard:active {
+  transform: scale(0.985) !important;
+}
+
+.calmPracticeRoot .calmSourceCard.isPlaying {
+  background: var(--accent-primary-soft) !important;
+  border-color: var(--accent-primary-border) !important;
+}
+
+.calmSourceLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calmSourceTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calmSourceTitle strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.calmSourceLeft small {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.sourceDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.sourceDot.a {
+  background: #38bdf8;
+}
+.sourceDot.b {
+  background: #a78bfa;
+}
+.sourceDot.x {
+  background: #e5c17a;
+}
+
+.calmSourceRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.calmSourceRight kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.calmLiveEqBars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.calmLiveEqBars i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+  animation: calmPracticeEq 560ms var(--ease-studio) infinite alternate;
+}
+
+.calmLiveEqBars i:nth-child(2) {
+  animation-delay: 140ms;
+}
+.calmLiveEqBars i:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+@keyframes calmPracticeEq {
+  from {
+    height: 3px;
+    opacity: 0.5;
+  }
+  to {
+    height: 12px;
+    opacity: 1;
+  }
+}
+
+/* Answer Row (X giống A / X giống B) */
+.calmAbxAnswers {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.calmChoicePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calmPracticeRoot .calmChoiceBtn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-primary) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    background 140ms var(--ease-studio),
+    border-color 140ms var(--ease-studio),
+    transform var(--motion-press);
+}
+
+.calmPracticeRoot .calmChoiceBtn:hover:not(:disabled) {
+  background: var(--accent-primary-soft) !important;
+  border-color: var(--accent-primary-border) !important;
+  color: var(--accent-primary) !important;
+}
+
+.calmPracticeRoot .calmChoiceBtn:active:not(:disabled) {
+  transform: scale(0.98) !important;
+}
+
+.calmPracticeRoot .calmChoiceBtn:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+.calmChoiceBtn kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.calmAbxStatusFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.calmPracticeRoot .calmRevealLinkBtn {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: auto !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmPracticeRoot .calmRevealLinkBtn:hover {
+  color: var(--accent-primary) !important;
+}
+
+.calmResultRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-active);
+}
+
+.calmAbxAnswers.isCorrect .calmResultRow {
+  border-color: var(--signal-safe-border);
+}
+
+.calmAbxAnswers.isWrong .calmResultRow {
+  border-color: rgba(248, 113, 113, 0.45);
+  animation: calmSubtleShake 180ms var(--ease-studio);
+}
+
+@keyframes calmSubtleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.calmResultCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calmResultCopy b {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.calmAbxAnswers.isCorrect .calmResultCopy b {
+  color: var(--signal-safe);
+}
+
+.calmAbxAnswers.isWrong .calmResultCopy b {
+  color: #f87171;
+}
+
+.calmResultCopy span {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+/* Full-Width Spectrum Analyzer Card */
+.calmSpectrumCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calmSpectrumHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calmSpectrumHeadLeft,
+.calmSpectrumHeadRight,
+.calmEqInputs,
+.calmEqActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmAbxLockPill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.calmSpectrumSvg {
+  flex: 1;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 130px;
+  max-height: 220px;
+  border-radius: 7px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  transition: filter 200ms var(--ease-studio), opacity 200ms var(--ease-studio);
+}
+
+.calmSpectrumSvg.isBlind {
+  opacity: 0.88;
+}
+
+/* --------------------------------------------------------------------------
+   4. TAB 2: NHỊP CLAP & 12-PAD DRUM MATRIX
+   -------------------------------------------------------------------------- */
+.calmSeqCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.calmDrumTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calmDrumTitleLeft,
+.calmDrumControlsRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calmDrumKitSelect {
+  height: 29px !important;
+  width: auto !important;
+  min-width: 116px !important;
+  max-width: 168px !important;
+  padding: 0 26px 0 9px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+}
+
+.calmBpmStepper {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.calmPracticeRoot .calmBpmStepper button {
+  width: 26px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmPracticeRoot .calmBpmStepper input {
+  width: 48px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: center !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -moz-appearance: textfield;
+}
+
+.calmPracticeRoot .calmBpmStepper input::-webkit-outer-spin-button,
+.calmPracticeRoot .calmBpmStepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.calmSwingInline {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  font-size: 11.5px !important;
+  color: var(--text-secondary) !important;
+}
+
+.calmSwingInline input {
+  width: 68px;
+}
+
+.calmSeqGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmSeqRow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.calmSeqRowLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.calmSeqCells {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calmPracticeRoot .calmSeqCell {
+  height: 22px !important;
+  min-height: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  background: #141821 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    background 90ms var(--ease-studio),
+    border-color 90ms var(--ease-studio),
+    transform 60ms var(--ease-studio);
+}
+
+.calmPracticeRoot .calmSeqCell.isBeatAlt {
+  background: #11151d !important;
+}
+
+.calmPracticeRoot .calmSeqCell.isActive {
+  background: rgba(229, 193, 122, 0.78) !important;
+  border-color: var(--accent-primary) !important;
+}
+
+.calmPracticeRoot .calmSeqCell.isPlayhead {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.calmPracticeRoot .calmSeqCell.isTriggered {
+  background: var(--accent-primary) !important;
+  transform: scale(1.05) !important;
+}
+
+/* Timing Offset Meter */
+.calmTimingMeterRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmTimingEdge {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.calmTimingTrack {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.calmTimingSafeZone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 34%;
+  right: 34%;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.34);
+}
+
+.calmTimingNeedle {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  transform: translate(-50%, -50%);
+  transition: left 120ms var(--ease-studio), background 120ms var(--ease-studio);
+}
+
+.calmTimingNeedle.isSafe {
+  background: var(--signal-safe);
+}
+.calmTimingNeedle.isWarn {
+  background: var(--signal-warn);
+}
+.calmTimingNeedle.isMiss {
+  background: #f87171;
+}
+
+.calmTimingReadout {
+  min-width: 58px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.calmTimingReadout strong {
+  font-size: 12px;
+}
+
+.calmTimingReadout small {
+  font-size: 10px;
+}
+
+.calmTimingReadout.isSafe strong,
+.calmTimingReadout.isSafe small {
+  color: var(--signal-safe);
+}
+
+.calmTimingReadout.isWarn strong {
+  color: var(--signal-warn);
+}
+
+.calmTimingReadout.isMiss strong {
+  color: #f87171;
+}
+
+/* 12-Pad Drum Matrix (2×6 Large Tactile MPC Pads) */
+.calmPadMatrixCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calmPadHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmPadHint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.calmPadGrid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  overflow: hidden;
+}
+
+.calmPracticeRoot .calmDrumPad {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: stretch !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  background: #12161f !important;
+  border: 1px solid var(--border-subtle) !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    background 160ms var(--ease-studio),
+    border-color 160ms var(--ease-studio),
+    transform 35ms var(--ease-studio);
+}
+
+.calmPracticeRoot .calmDrumPad:hover {
+  background: var(--bg-elevated) !important;
+  border-color: var(--border-active) !important;
+}
+
+.calmPracticeRoot .calmDrumPad:active,
+.calmPracticeRoot .calmDrumPad.isHit {
+  background: var(--accent-primary-soft) !important;
+  border-color: var(--accent-primary) !important;
+  transform: scale(0.96) !important;
+  transition-duration: 30ms !important;
+}
+
+.calmPadTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calmPadVel {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.calmPadTopRow kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-medium);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.calmDrumPad.isHit .calmPadTopRow kbd {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.calmPadName {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. TAB 3: LUYỆN TAI (INTERVAL CONTOUR + 8 ANSWERS + 1-OCTAVE KEYS)
+   -------------------------------------------------------------------------- */
+.calmEarMainCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calmEarTopStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calmEarTopRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmMiniSeg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmPracticeRoot .calmMiniSeg button {
+  height: 25px !important;
+  min-height: 25px !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmPracticeRoot .calmMiniSeg button[aria-pressed="true"] {
+  background: var(--bg-elevated) !important;
+  color: var(--accent-primary) !important;
+}
+
+.calmContourBox {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 150px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.calmContourCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.calmEarPlayRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calmIntervalGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calmIntervalGrid.isShake {
+  animation: calmSubtleShake 180ms var(--ease-studio);
+}
+
+.calmPracticeRoot .calmIntervalBtn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 38px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    border-color 140ms var(--ease-studio),
+    background 140ms var(--ease-studio),
+    transform var(--motion-press);
+}
+
+.calmPracticeRoot .calmIntervalBtn:hover:not(:disabled) {
+  background: var(--bg-control) !important;
+  border-color: var(--border-active) !important;
+}
+
+.calmPracticeRoot .calmIntervalBtn:active:not(:disabled) {
+  transform: scale(0.98) !important;
+}
+
+.calmPracticeRoot .calmIntervalBtn.isCorrect {
+  background: var(--signal-safe-soft) !important;
+  border-color: var(--signal-safe) !important;
+  color: var(--signal-safe) !important;
+}
+
+.calmPracticeRoot .calmIntervalBtn.isWrong {
+  background: rgba(248, 113, 113, 0.12) !important;
+  border-color: #f87171 !important;
+  color: #f87171 !important;
+}
+
+.calmPracticeRoot .calmIntervalBtn.isDim {
+  opacity: 0.45 !important;
+}
+
+.calmIntervalBtn kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.calmEarStatusBar {
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.calmEarStatusBar.isCorrect {
+  border-color: var(--signal-safe-border);
+  color: var(--signal-safe);
+}
+
+.calmEarStatusBar.isWrong {
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+
+/* 1-Octave Reference Keyboard (C4 - C5) */
+.calmMiniKeysCard {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calmMiniKeysHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.calmOctaveBoard {
+  position: relative;
+  height: 76px;
+}
+
+.calmWhiteKeysRow {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  height: 100%;
+}
+
+.calmPracticeRoot .calmRefWhiteKey {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 0 0 7px !important;
+  margin: 0 !important;
+  border-radius: 0 0 6px 6px !important;
+  background: #171c26 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: var(--text-muted) !important;
+  font-size: 10.5px !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background 45ms var(--ease-studio), transform 35ms var(--ease-studio);
+}
+
+.calmPracticeRoot .calmRefWhiteKey.isOrigin {
+  border-bottom: 2px solid #38bdf8 !important;
+  color: #38bdf8 !important;
+}
+
+.calmPracticeRoot .calmRefWhiteKey.isTarget {
+  background: var(--accent-primary-soft) !important;
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
+}
+
+.calmPracticeRoot .calmRefWhiteKey:active,
+.calmPracticeRoot .calmRefWhiteKey.isHit {
+  background: var(--bg-control-hover) !important;
+  transform: scale(0.98) !important;
+}
+
+.calmPracticeRoot .calmRefBlackKey {
+  position: absolute !important;
+  top: 0 !important;
+  width: 6.5% !important;
+  height: 56% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 0 5px 5px !important;
+  background: #090b10 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  z-index: 4 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmPracticeRoot .calmRefBlackKey.isTarget {
+  background: var(--accent-primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. TAB 4: HỢP ÂM (2-OCTAVE PIANO + CHORD STRUCTURE + 4-BAR PROGRESSION)
+   -------------------------------------------------------------------------- */
+.calmChordMainCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calmChordTopStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calmChordTopLeft,
+.calmChordTopRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calmChordPrompt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.calmChordStructureRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.calmHeldNotesGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.calmStructureLabel {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.calmHeldNotePill {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.calmHeldNotePill em {
+  font-style: normal;
+  color: var(--accent-primary);
+}
+
+.calmStructureEmpty {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.calmChordMatchBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.calmChordMatchBadge.isMatch {
+  color: var(--accent-primary);
+}
+
+/* 2-Octave Studio Piano Board (C3 - B4) */
+.calmTwoOctaveBoard {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 180px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.calmTwoOctaveWhites {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 3px;
+  height: 100%;
+  min-height: 0;
+}
+
+.calmPracticeRoot .calmStudioWhiteKey {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 0 0 10px !important;
+  margin: 0 !important;
+  border-radius: 0 0 6px 6px !important;
+  background: #171d28 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background 45ms var(--ease-studio), transform 35ms var(--ease-studio);
+}
+
+.calmPracticeRoot .calmStudioWhiteKey:hover {
+  background: #1e2635 !important;
+}
+
+.calmPracticeRoot .calmStudioWhiteKey:active {
+  transform: scale(0.985) !important;
+}
+
+.calmPracticeRoot .calmStudioWhiteKey.isHeld {
+  background: var(--accent-primary) !important;
+  border-color: #f4dba1 !important;
+  color: var(--accent-primary-ink) !important;
+}
+
+.calmPracticeRoot .calmStudioBlackKey {
+  position: absolute !important;
+  top: 4px !important;
+  width: 4.3% !important;
+  height: 57% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 0 5px 5px !important;
+  background: #080a0f !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  z-index: 5 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background 45ms var(--ease-studio), transform 35ms var(--ease-studio);
+}
+
+.calmPracticeRoot .calmStudioBlackKey.isHeld {
+  background: #c9a152 !important;
+  border-color: var(--accent-primary) !important;
+}
+
+.calmChordFormulaHint {
+  margin: 0 !important;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* 4-Bar Progression Strip */
+.calmProgCard {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calmProgHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmProgHead strong {
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.calmProgGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calmPracticeRoot .calmProgTile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: 7px !important;
+  background: var(--bg-canvas) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    border-color 140ms var(--ease-studio),
+    background 140ms var(--ease-studio),
+    transform var(--motion-press);
+}
+
+.calmPracticeRoot .calmProgTile:hover {
+  background: var(--bg-elevated) !important;
+  border-color: var(--border-active) !important;
+}
+
+.calmPracticeRoot .calmProgTile.isActive {
+  background: var(--bg-elevated) !important;
+  border-color: var(--accent-primary-border) !important;
+}
+
+.calmProgRoman {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.calmProgTile strong {
+  font-size: 12.5px;
+}
+
+.calmProgPlayGlyph {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   7. TAB 5: BASS 808 (OSCILLOSCOPE + 4 SLIDERS + 16-STEP GLIDE LANE)
+   -------------------------------------------------------------------------- */
+.calmBassOscCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calmBassTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calmBassTitleLeft,
+.calmBassTopRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calmHzPill {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: #38bdf8;
+}
+
+.calmOscLegendRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.calmOscLegendItems {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.calmOscLegendItems span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.legDot.kick {
+  background: #f59e0b;
+}
+
+.legDot.sub {
+  background: #38bdf8;
+}
+
+.legDash {
+  display: inline-block;
+  width: 12px;
+  border-top: 1.5px dashed var(--accent-primary);
+}
+
+.calmBassDiagTag.isWarn {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.calmBassDiagTag.isOk {
+  color: var(--signal-safe);
+  font-weight: 600;
+}
+
+.calmOscCanvasWrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 180px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.calmOscCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.calmBassControlsGrid {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calmBassKnobCard {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 11px 12px !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.calmKnobHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.calmKnobHead strong {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.calmKnobHead strong.valWarn {
+  color: #f87171;
+}
+
+.calmKnobHead strong.valSafe {
+  color: var(--signal-safe);
+}
+
+.calmKnobHead strong.valGold {
+  color: var(--accent-primary);
+}
+
+.calmKnobScale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.calmBassLaneCard {
+  flex-shrink: 0;
+  padding: 9px 12px !important;
+}
+
+.calmBassLaneRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.calmBassLaneControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.calmPracticeRoot .calmGlideToggle {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmPracticeRoot .calmGlideToggle.isActive {
+  background: var(--accent-primary-soft) !important;
+  border-color: var(--accent-primary-border) !important;
+  color: var(--accent-primary) !important;
+}
+
+.calmBassSteps {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calmPracticeRoot .calmBassStepCell {
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 5px !important;
+  background: var(--bg-canvas) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-muted) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background 90ms var(--ease-studio), border-color 90ms var(--ease-studio), transform 45ms var(--ease-studio);
+}
+
+.calmPracticeRoot .calmBassStepCell.hasNote {
+  background: var(--accent-primary-soft) !important;
+  border-color: var(--accent-primary-border) !important;
+  color: var(--accent-primary) !important;
+}
+
+.calmPracticeRoot .calmBassStepCell.isPlaying {
+  transform: scale(1.05) !important;
+  border-color: var(--accent-primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. RIGHT INSPECTOR & AI MENTOR DOCK (312px — ZERO DEAD BLACK SPACE!)
+   -------------------------------------------------------------------------- */
+.calmPracticeDock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.calmDockCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calmDockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmPracticeRoot .coach button.askEar.calmDockTextAction,
+.calmPracticeRoot .calmDockTextAction,
+.calmPracticeRoot .calmMentorQuickBtn {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: auto !important;
+  height: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmPracticeRoot .coach button.askEar.calmDockTextAction:hover,
+.calmPracticeRoot .calmDockTextAction:hover,
+.calmPracticeRoot .calmMentorQuickBtn:hover {
+  color: var(--accent-primary) !important;
+}
+
+.calmMentorTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmMentorPill {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--accent-primary-soft);
+  border: 1px solid var(--accent-primary-border);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.calmPracticeRoot .coach p.calmMentorAdvice {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  color: var(--text-secondary) !important;
+}
+
+.calmMentorStatsRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.calmMentorStatCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calmMentorStatCell span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.calmMentorStatCell strong {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* Accuracy Card */
+.calmAccuracyHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmAccuracyHead small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.calmAccuracyPct {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--signal-safe);
+}
+
+.calmAccuracyTrack {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.calmAccuracyFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--signal-safe);
+  transition: width 260ms var(--ease-studio);
+}
+
+.calmAccuracySegs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calmAccuracySegs span {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.calmAccuracySegs span.isLit {
+  background: var(--signal-safe);
+}
+
+.calmAccuracyFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.calmAccuracyFoot p {
+  margin: 0;
+}
+
+.calmAccuracyFoot a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.calmRecentStrip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.calmRecentItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.calmRecentItem .isOk {
+  color: var(--signal-safe);
+  font-weight: 600;
+}
+
+.calmRecentItem .isMiss {
+  color: #f87171;
+  font-weight: 600;
+}
+
+/* Quests Minimal Hairline List */
+.calmQuestList {
+  display: flex;
+  flex-direction: column;
+}
+
+.calmPracticeRoot .calmQuestRow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 9px 2px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmPracticeRoot .calmQuestRow:last-child {
+  border-bottom: none !important;
+}
+
+.calmPracticeRoot .calmQuestRow:hover .calmQuestTitle {
+  color: var(--accent-primary);
+}
+
+.calmQuestCircle {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  display: inline-grid;
+  place-items: center;
+  font-size: 9.5px;
+  flex-shrink: 0;
+}
+
+.calmQuestCircle.isDone {
+  background: var(--signal-safe-soft);
+  border-color: var(--signal-safe);
+  color: var(--signal-safe);
+}
+
+.calmQuestTitle {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.calmQuestProg {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Slide-over Ear Coach Drawer */
+.calmEarCoachBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(6, 8, 12, 0.56);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.calmEarCoachDrawer {
+  width: 420px;
+  max-width: 92vw;
+  height: 100%;
+  padding: 16px;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border-active);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calmEarDrawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calmEarContextSummary {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.calmPracticeRoot :focus-visible {
+  outline: var(--focus-ring) !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calmTabEnter,
+  .calmPracticeDropMenu,
+  .calmLiveEqBars i,
+  .calmAbxAnswers.isWrong .calmResultRow,
+  .calmIntervalGrid.isShake {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  .calmPracticeRoot {
+    height: auto;
+    overflow: visible;
+  }
+  .calmPracticeSplit {
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: visible !important;
+  }
+  .calmBassControlsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

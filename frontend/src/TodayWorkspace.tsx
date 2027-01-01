@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Flame,
   Play,
-  Sparkles,
 } from "lucide-react";
 import { inCheck } from "./ClapCheck";
 import { nextAction } from "./plan";
@@ -102,15 +101,15 @@ function TodayBentoRow({
       {/* Card 1: AI MixCoach & Audio Measurement (100% Real Bound Telemetry) */}
       <article className="todayBentoCard mixCard">
         <div className="bentoTopHead">
-          <small className="bentoEyebrow violet">
+          <small className="bentoEyebrow">
             AI MIXCOACH &amp; ĐO ÂM THANH
           </small>
           {ver ? (
-            <span className="bentoBadgePill violet studioMono">
+            <span className="bentoBadgePill studioMono">
               {ver.version}
             </span>
           ) : (
-            <Sparkles className="bentoSparkIcon" aria-hidden="true" />
+            <span className="bentoBadgePill studioMono">Chưa đo</span>
           )}
         </div>
         <h4>
@@ -177,7 +176,7 @@ function TodayBentoRow({
           </b>
         </div>
 
-        <Link className="bentoActionLink violet" to="/studio/analyze">
+        <Link className="bentoActionLink" to="/studio/analyze">
           Phân tích bản của tôi →
         </Link>
       </article>
@@ -185,8 +184,8 @@ function TodayBentoRow({
       {/* Card 2: First Song 10-Stage Journey */}
       <article className="todayBentoCard songCard">
         <div className="bentoTopHead">
-          <small className="bentoEyebrow amber">LÀM BÀI NHẠC ĐẦU TIÊN</small>
-          <span className="bentoBadgePill amber studioMono">10 chặng</span>
+          <small className="bentoEyebrow">LÀM BÀI NHẠC ĐẦU TIÊN</small>
+          <span className="bentoBadgePill studioMono">10 chặng</span>
         </div>
         <h4>Từ nhịp trống đến bản xuất đầu tiên</h4>
 
@@ -218,7 +217,7 @@ function TodayBentoRow({
           </li>
         </ul>
 
-        <Link className="bentoActionLink amber" to="/learn/song">
+        <Link className="bentoActionLink" to="/learn/song">
           Mở lộ trình 10 chặng →
         </Link>
       </article>
@@ -226,7 +225,7 @@ function TodayBentoRow({
       {/* Card 3: Weekly Calendar & Activity Temperature */}
       <article className="todayBentoCard weekCard">
         <div className="bentoTopHead">
-          <small className="bentoEyebrow cyan">
+          <small className="bentoEyebrow">
             LỊCH HỌC &amp; NHIỆT ĐỘ TUẦN
           </small>
           <span className="bentoBadgePill streak studioMono">
@@ -268,7 +267,7 @@ function TodayBentoRow({
           <strong className="studioMono">{totalWeekMins} phút</strong>
         </div>
 
-        <Link className="bentoActionLink cyan" to="/progress/calendar">
+        <Link className="bentoActionLink" to="/progress/calendar">
           Lịch học ngày và tuần →
         </Link>
       </article>
@@ -412,7 +411,7 @@ export function TodayWorkspace({
           <div className="warmupFooterBar">
             <span className="warmupTimeCluster">
               Tự ghi hôm nay:{" "}
-              <strong className="studioMono">{data.today ?? 0} phút</strong>
+              <strong className="studioMono">{data.today ?? 0}p</strong>
               <span className="warmupTimeSep" aria-hidden="true">
                 ·
               </span>

@@ -1,0 +1,3060 @@
+/* ==========================================================================
+   Calm Studio — Pro-Audio Studio Workstation (/studio)
+   Single Source of Truth Tokens from ./tokens.css
+   Zero legacy aurora.css leaks, locked 100vh desktop DAW layout
+   ========================================================================== */
+
+main.studioMain.lockedStage > .studioScrollViewport:has(> .calmStudioWorkstation) {
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.calmStudioWorkstation {
+  --st-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --st-canvas: var(--bg-canvas, #0a0c10);
+  --st-panel: var(--bg-panel, #101319);
+  --st-elev: var(--bg-elevated, #151922);
+  --st-ctrl: var(--bg-control, #1c212d);
+  --st-hairline: var(--border-subtle, rgba(255, 255, 255, 0.06));
+  --st-hairline-hi: var(--border-active, rgba(255, 255, 255, 0.14));
+  --st-champagne: var(--accent-champagne, #e5c17a);
+  --st-emerald: var(--accent-emerald, #34d399);
+  --st-text: var(--text-primary, #f3f5f8);
+  --st-text-2: var(--text-secondary, #9ca6b8);
+  --st-muted: var(--text-muted, #667085);
+
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  background: var(--st-canvas) !important;
+  color: var(--st-text) !important;
+  font-family: var(--font-ui, "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif) !important;
+  box-sizing: border-box !important;
+}
+
+.calmStudioWorkstation *,
+.calmStudioWorkstation *::before,
+.calmStudioWorkstation *::after {
+  box-sizing: border-box;
+}
+
+/* Neutralize legacy aurora.css element-level padding/border/min-height rules */
+.calmStudioWorkstation section,
+.calmStudioWorkstation aside,
+.calmStudioWorkstation header {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.calmStudioWorkstation button {
+  min-height: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.calmStudioWorkstation select,
+.calmStudioWorkstation input {
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+
+.calmStudioWorkstation .studioMono {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.calmStudioWorkstation .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.calmStudioWorkstation button:focus-visible,
+.calmStudioWorkstation select:focus-visible,
+.calmStudioWorkstation a:focus-visible,
+.calmStudioWorkstation [tabindex="0"]:focus-visible {
+  outline: 2px solid rgba(229, 193, 122, 0.72) !important;
+  outline-offset: 1px !important;
+}
+
+/* Loading & Error States */
+.calmStudioWorkstation.stLoadingScreen {
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.calmStudioWorkstation .stLoadingText {
+  font-size: 13px;
+  color: var(--st-text-2);
+}
+
+.calmStudioWorkstation .stLoadErrorBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.calmStudioWorkstation .stAlertStrip {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.35) !important;
+  color: #fca5a5 !important;
+  font-size: 12px !important;
+}
+
+.calmStudioWorkstation .stAlertStrip button {
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  border-radius: 5px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--st-text) !important;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   1. Top Hardware Transport Bar (50px Brushed Dark Aluminum)
+   ========================================================================== */
+.calmStudioWorkstation .stTransportBar {
+  flex: 0 0 48px !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 0 10px !important;
+  background: linear-gradient(180deg, #161b25 0%, #0f1219 100%) !important;
+  border-bottom: 1px solid var(--st-hairline) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  position: relative;
+  z-index: 30;
+}
+
+.calmStudioWorkstation .stTransportLeft,
+.calmStudioWorkstation .stTransportCenter,
+.calmStudioWorkstation .stTransportRight {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.calmStudioWorkstation .stBrandTitle {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  color: var(--st-text) !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 1460px) {
+  .calmStudioWorkstation .stBrandTitle {
+    display: none;
+  }
+}
+
+/* Sliding-Pill Hub / DAW Segmented Control */
+.calmStudioWorkstation .stModeSegment {
+  position: relative;
+  display: inline-grid !important;
+  grid-template-columns: 1fr 1fr;
+  padding: 2px !important;
+  border-radius: 7px !important;
+  background: #0a0d12 !important;
+  border: 1px solid var(--st-hairline) !important;
+}
+
+.calmStudioWorkstation .stModeSegment .stSegmentSlider {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: calc(100% - 4px);
+  border-radius: 5px;
+  background: #1b212e;
+  border: 1px solid rgba(229, 193, 122, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 190ms var(--st-ease);
+  pointer-events: none;
+}
+
+.calmStudioWorkstation .stModeSegment[data-active="daw"] .stSegmentSlider {
+  transform: translateX(100%);
+}
+
+.calmStudioWorkstation .stModeSegment button {
+  position: relative;
+  z-index: 1;
+  padding: 4px 10px !important;
+  min-height: 26px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--st-text-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stModeSegment button.isActive {
+  color: var(--st-champagne) !important;
+}
+
+/* Hardware Transport Buttons */
+.calmStudioWorkstation .stHwBtnGroup {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 3px !important;
+  padding: 3px !important;
+  border-radius: 8px !important;
+  background: #090c11 !important;
+  border: 1px solid var(--st-hairline) !important;
+}
+
+.calmStudioWorkstation .stHwIconBtn {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(180deg, #1b212d 0%, #141822 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+  color: var(--st-text-2) !important;
+  cursor: pointer;
+  transition: transform 40ms var(--st-ease), border-color 140ms var(--st-ease), color 140ms var(--st-ease), background 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stHwIconBtn svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.calmStudioWorkstation .stHwIconBtn:hover {
+  border-color: var(--st-hairline-hi) !important;
+  color: var(--st-text) !important;
+}
+
+.calmStudioWorkstation .stHwIconBtn:active {
+  transform: scale(0.95) !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65) !important;
+}
+
+.calmStudioWorkstation .stHwIconBtn.isLit {
+  color: var(--st-champagne) !important;
+  border-color: rgba(229, 193, 122, 0.45) !important;
+  background: rgba(229, 193, 122, 0.12) !important;
+}
+
+.calmStudioWorkstation .stHwPlayBtn {
+  width: 30px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(180deg, #ecd08f 0%, #d8ae5d 100%) !important;
+  border: 1px solid rgba(255, 240, 200, 0.55) !important;
+  color: #111317 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(229, 193, 122, 0.22) !important;
+  cursor: pointer;
+  transition: transform 40ms var(--st-ease), filter 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stHwPlayBtn svg {
+  width: 14px !important;
+  height: 14px !important;
+  fill: currentColor;
+}
+
+.calmStudioWorkstation .stHwPlayBtn:hover {
+  filter: brightness(1.06);
+}
+
+.calmStudioWorkstation .stHwPlayBtn:active {
+  transform: scale(0.96) !important;
+}
+
+.calmStudioWorkstation .stHwPlayBtn.isPlaying {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 14px rgba(229, 193, 122, 0.35) !important;
+}
+
+/* Recessed OLED Display */
+.calmStudioWorkstation .stOledDisplay {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 34px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  background: #07090d !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85) !important;
+  flex-shrink: 0;
+}
+
+.calmStudioWorkstation .stOledCell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  white-space: nowrap !important;
+  flex-shrink: 0;
+}
+
+.calmStudioWorkstation .stOledBpmBtn {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  height: auto !important;
+  line-height: 1.15 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  text-align: left;
+  cursor: ns-resize;
+}
+
+.calmStudioWorkstation .stOledLbl {
+  font-size: 8px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  color: var(--st-muted) !important;
+  text-transform: uppercase;
+  white-space: nowrap !important;
+}
+
+.calmStudioWorkstation .stOledVal {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--st-text) !important;
+  white-space: nowrap !important;
+}
+
+.calmStudioWorkstation .stOledVal small {
+  font-size: 9px !important;
+  color: var(--st-text-2) !important;
+  font-weight: 500;
+}
+
+.calmStudioWorkstation .stOledDiv {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.calmStudioWorkstation .stOledDspCell {
+  min-width: 74px;
+  gap: 3px;
+}
+
+.calmStudioWorkstation .stDspPct {
+  font-style: normal;
+  color: var(--st-emerald);
+  margin-left: 4px;
+}
+
+.calmStudioWorkstation .stDspMiniBar {
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  display: block;
+}
+
+.calmStudioWorkstation .stDspMiniBar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--st-emerald);
+  transition: width 240ms var(--st-ease);
+}
+
+/* Generic Hardware Button & Mẫu A/B */
+.calmStudioWorkstation .stHwBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  background: linear-gradient(180deg, #1a202c 0%, #131721 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  color: var(--st-text) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 40ms var(--st-ease), border-color 140ms var(--st-ease), background 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stHwBtn:hover {
+  border-color: var(--st-hairline-hi) !important;
+  background: linear-gradient(180deg, #212838 0%, #171c27 100%) !important;
+}
+
+.calmStudioWorkstation .stHwBtn:active {
+  transform: scale(0.96) !important;
+}
+
+.calmStudioWorkstation .stRefLed {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--st-muted);
+  display: inline-block;
+  transition: background 140ms var(--st-ease), box-shadow 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stRefAbBtn.isRefActive {
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  color: #6ee7b7 !important;
+}
+
+.calmStudioWorkstation .stRefAbBtn.isRefActive .stRefLed {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+}
+
+/* Right Transport: Mission Pill, Export Popover, Champagne CTA */
+.calmStudioWorkstation .stMissionPickerWrap,
+.calmStudioWorkstation .stExportWrap {
+  position: relative;
+}
+
+.calmStudioWorkstation .stMissionPill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  background: #0d1017 !important;
+  border: 1px solid var(--st-hairline) !important;
+  color: var(--st-text-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms var(--st-ease), color 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stMissionPill:hover {
+  border-color: var(--st-hairline-hi) !important;
+  color: var(--st-text) !important;
+}
+
+.calmStudioWorkstation .stStyleBadge {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: var(--st-champagne) !important;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(229, 193, 122, 0.12);
+}
+
+.calmStudioWorkstation .stMissionPillText {
+  max-width: 132px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calmStudioWorkstation .stCaretIcon {
+  width: 13px !important;
+  height: 13px !important;
+  color: var(--st-muted);
+  transition: transform 150ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stExportTrigger.isOpen .stCaretIcon {
+  transform: rotate(180deg);
+}
+
+.calmStudioWorkstation .stPrimaryCta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 30px !important;
+  padding: 0 13px !important;
+  border-radius: 7px !important;
+  background: linear-gradient(180deg, #ecd08f 0%, #d8ae5d 100%) !important;
+  border: 1px solid rgba(255, 240, 200, 0.45) !important;
+  color: #111317 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  transition: transform 40ms var(--st-ease), filter 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stPrimaryCta:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.calmStudioWorkstation .stPrimaryCta:active:not(:disabled) {
+  transform: scale(0.96) !important;
+}
+
+.calmStudioWorkstation .stPrimaryCta:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed;
+}
+
+/* Popovers (Mission + Export/Import) */
+.calmStudioWorkstation .stMissionPopover,
+.calmStudioWorkstation .stExportPopover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  border-radius: 10px;
+  background: #141923;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  animation: stPopIn 140ms var(--st-ease) both;
+}
+
+@keyframes stPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.calmStudioWorkstation .stMissionPopover {
+  width: 268px;
+  padding: 10px;
+}
+
+.calmStudioWorkstation .stMissionPopStyleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--st-hairline);
+  font-size: 11px;
+  color: var(--st-text-2);
+}
+
+.calmStudioWorkstation .stStylePills {
+  display: flex;
+  gap: 4px;
+}
+
+.calmStudioWorkstation .stStylePills button {
+  padding: 3px 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 5px !important;
+  background: #0d1017 !important;
+  border: 1px solid var(--st-hairline) !important;
+  color: var(--st-text-2) !important;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stStylePills button.isActive {
+  color: var(--st-champagne) !important;
+  border-color: rgba(229, 193, 122, 0.5) !important;
+  background: rgba(229, 193, 122, 0.12) !important;
+}
+
+.calmStudioWorkstation .stMissionPopList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.calmStudioWorkstation .stMissionPopItem {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 9px !important;
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--st-text-2) !important;
+  font-size: 12px !important;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stMissionPopItem:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--st-text) !important;
+}
+
+.calmStudioWorkstation .stMissionPopItem.isCurrent {
+  background: rgba(229, 193, 122, 0.1) !important;
+  border-color: rgba(229, 193, 122, 0.3) !important;
+  color: var(--st-champagne) !important;
+}
+
+.calmStudioWorkstation .stCurrentDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--st-champagne);
+}
+
+/* Export Popover */
+.calmStudioWorkstation .stExportPopover {
+  width: 310px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calmStudioWorkstation .stPopSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calmStudioWorkstation .stPopHeadRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calmStudioWorkstation .stPopTitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stPopRateSelect select {
+  padding: 3px 8px !important;
+  border-radius: 5px !important;
+  background: #0b0e14 !important;
+  border: 1px solid var(--st-hairline-hi) !important;
+  color: var(--st-text) !important;
+  font-size: 11px !important;
+  font-family: var(--font-mono, monospace) !important;
+}
+
+.calmStudioWorkstation .stPopActionGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.calmStudioWorkstation .stPopItemBtn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100%;
+  padding: 8px 10px !important;
+  border-radius: 7px !important;
+  background: #0d1118 !important;
+  border: 1px solid var(--st-hairline) !important;
+  color: var(--st-text) !important;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms var(--st-ease), background 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stPopItemBtn:hover:not(:disabled) {
+  border-color: rgba(229, 193, 122, 0.45) !important;
+  background: #141a25 !important;
+}
+
+.calmStudioWorkstation .stPopItemBtn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--st-champagne);
+  flex-shrink: 0;
+}
+
+.calmStudioWorkstation .stPopItemBtn strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.calmStudioWorkstation .stPopItemBtn small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stPopStemsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.calmStudioWorkstation .stPopStemChip {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 6px !important;
+  border-radius: 6px !important;
+  background: #0d1118 !important;
+  border: 1px solid var(--st-hairline) !important;
+  color: var(--st-text-2) !important;
+  font-size: 11px !important;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stPopStemChip svg {
+  width: 11px;
+  height: 11px;
+}
+
+.calmStudioWorkstation .stPopStemChip:hover:not(:disabled) {
+  border-color: var(--st-hairline-hi) !important;
+  color: var(--st-text) !important;
+}
+
+.calmStudioWorkstation .stPopFooter {
+  padding-top: 8px;
+  border-top: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stPopImportBtn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 8px 10px !important;
+  border-radius: 7px !important;
+  background: rgba(229, 193, 122, 0.12) !important;
+  border: 1px dashed rgba(229, 193, 122, 0.45) !important;
+  color: var(--st-champagne) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stPopImportBtn svg,
+.calmStudioWorkstation .stPopResetBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.calmStudioWorkstation .stPopResetBtn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--st-muted) !important;
+  font-size: 11.5px !important;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stPopResetBtn:hover {
+  color: #fca5a5 !important;
+  background: rgba(239, 68, 68, 0.08) !important;
+}
+
+/* ==========================================================================
+   2. Tổng quan Hub Mode (Single Viewport, Clean 3x2 Tools + Playlist Table)
+   ========================================================================== */
+.calmStudioWorkstation .stHubViewport {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 22px 16px;
+  background: var(--st-canvas);
+}
+
+.calmStudioWorkstation .stHubInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calmStudioWorkstation .stHubHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.calmStudioWorkstation .stHubEyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--st-champagne);
+  margin-bottom: 4px;
+}
+
+.calmStudioWorkstation .stHubHead h1 {
+  margin: 0 !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  color: var(--st-text) !important;
+}
+
+.calmStudioWorkstation .stHubHead p {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  color: var(--st-text-2) !important;
+}
+
+.calmStudioWorkstation .stHubHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmStudioWorkstation .stHubToolsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.calmStudioWorkstation .stHubToolCard {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  background: var(--st-panel) !important;
+  border: 1px solid var(--st-hairline) !important;
+  color: var(--st-text) !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: transform 140ms var(--st-ease), border-color 140ms var(--st-ease), background 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stHubToolCard:hover {
+  transform: translateY(-1px);
+  background: var(--st-elev) !important;
+  border-color: var(--st-hairline-hi) !important;
+}
+
+.calmStudioWorkstation .stHubToolCard.isFeatured {
+  border-color: rgba(229, 193, 122, 0.32) !important;
+  background: linear-gradient(160deg, rgba(229, 193, 122, 0.06) 0%, var(--st-panel) 55%) !important;
+}
+
+.calmStudioWorkstation .stHubCardTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calmStudioWorkstation .stHubCardIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--st-hairline);
+  color: var(--st-champagne);
+}
+
+.calmStudioWorkstation .stHubCardIcon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.calmStudioWorkstation .stHubCardTag {
+  font-size: 10px;
+  color: var(--st-muted);
+  letter-spacing: 0.04em;
+}
+
+.calmStudioWorkstation .stHubToolCard strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--st-text);
+}
+
+.calmStudioWorkstation .stHubToolCard p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.45;
+  color: var(--st-text-2) !important;
+}
+
+.calmStudioWorkstation .stHubCardArrow {
+  margin-top: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--st-champagne);
+}
+
+.calmStudioWorkstation .stHubMiniLinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 10px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.calmStudioWorkstation .stHubMiniLinks a {
+  font-size: 11.5px !important;
+  color: var(--st-text-2) !important;
+  text-decoration: none !important;
+  padding: 3px 0;
+}
+
+.calmStudioWorkstation .stHubMiniLinks a:hover {
+  color: var(--st-champagne) !important;
+}
+
+.calmStudioWorkstation .stHubTableCard {
+  background: var(--st-panel) !important;
+  border: 1px solid var(--st-hairline) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.calmStudioWorkstation .stHubTableHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stHubTableHead h2 {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.calmStudioWorkstation .stHubTableHead small {
+  color: var(--st-muted);
+  font-size: 11.5px;
+}
+
+.calmStudioWorkstation .stHubGhostLink {
+  font-size: 12px !important;
+  color: var(--st-champagne) !important;
+  text-decoration: none !important;
+}
+
+.calmStudioWorkstation .stHubTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.calmStudioWorkstation .stHubTable th {
+  padding: 8px 16px;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--st-muted);
+  border-bottom: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stHubTable td {
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--st-text-2);
+}
+
+.calmStudioWorkstation .stHubTable td strong {
+  color: var(--st-text);
+  font-weight: 600;
+}
+
+.calmStudioWorkstation .stHubTable .colRight {
+  text-align: right;
+}
+
+.calmStudioWorkstation .stLiveDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--st-emerald);
+  margin-right: 8px;
+}
+
+.calmStudioWorkstation .stRowOpenBtn,
+.calmStudioWorkstation .stRowOpenLink {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  background: var(--st-ctrl) !important;
+  border: 1px solid var(--st-hairline) !important;
+  color: var(--st-champagne) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stEmptyRow td {
+  text-align: center;
+  padding: 16px;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stEmptyRow a {
+  color: var(--st-champagne);
+}
+
+/* ==========================================================================
+   3. Bàn DAW Split Workspace (Locked 100vh, 2 Columns)
+   ========================================================================== */
+.calmStudioWorkstation .stDawSplitGrid {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 300px !important;
+  gap: 8px !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+}
+
+.calmStudioWorkstation .stDawMainCol {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ==========================================================================
+   4. FL Studio Style Playlist (Top ~43%)
+   ========================================================================== */
+.calmStudioWorkstation .stPlaylistPanel {
+  flex: 0 0 42% !important;
+  min-height: 224px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 9px !important;
+  background: var(--st-panel) !important;
+  border: 1px solid var(--st-hairline) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+.calmStudioWorkstation .stPlaylistToolbar {
+  flex: 0 0 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  background: #131720;
+  border-bottom: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stPlToolLeft,
+.calmStudioWorkstation .stPlToolRight,
+.calmStudioWorkstation .stPlToolGroup,
+.calmStudioWorkstation .stPlPatternActions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.calmStudioWorkstation .stPlEyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--st-champagne);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stPlToolBtn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  height: 22px !important;
+  padding: 0 7px !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--st-text-2) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 35ms var(--st-ease), background 130ms var(--st-ease), border-color 130ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stPlToolBtn svg {
+  width: 11px;
+  height: 11px;
+}
+
+.calmStudioWorkstation .stPlToolBtn kbd {
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stPlToolBtn:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--st-text) !important;
+}
+
+.calmStudioWorkstation .stPlToolBtn.isActive {
+  background: rgba(229, 193, 122, 0.14) !important;
+  border-color: rgba(229, 193, 122, 0.45) !important;
+  color: var(--st-champagne) !important;
+}
+
+.calmStudioWorkstation .stPlToolBtn.isActive kbd {
+  background: rgba(229, 193, 122, 0.22);
+  color: var(--st-champagne);
+}
+
+.calmStudioWorkstation .stPlMiniBtn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  height: 22px !important;
+  padding: 0 7px !important;
+  border-radius: 5px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--st-hairline) !important;
+  color: var(--st-text-2) !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stPlMiniBtn svg {
+  width: 11px;
+  height: 11px;
+}
+
+.calmStudioWorkstation .stPlMiniBtn:hover:not(:disabled) {
+  border-color: var(--st-hairline-hi) !important;
+  color: var(--st-text) !important;
+}
+
+.calmStudioWorkstation .stPlMiniBtn:disabled {
+  opacity: 0.35 !important;
+  cursor: not-allowed;
+}
+
+.calmStudioWorkstation .stPlHint {
+  font-size: 10.5px;
+  color: var(--st-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1580px) {
+  .calmStudioWorkstation .stPlHint {
+    display: none;
+  }
+}
+
+.calmStudioWorkstation .stPlPatternSelect select {
+  height: 22px !important;
+  padding: 0 8px !important;
+  border-radius: 5px !important;
+  background: #0b0e14 !important;
+  border: 1px solid rgba(229, 193, 122, 0.35) !important;
+  color: var(--st-champagne) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stPlSnapBadge {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #0b0e14;
+  border: 1px solid var(--st-hairline);
+  color: var(--st-text-2);
+  white-space: nowrap;
+}
+
+/* Playlist Ruler */
+.calmStudioWorkstation .stPlRulerRow {
+  flex: 0 0 24px;
+  height: 24px;
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  background: #0c0f15;
+  border-bottom: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stPlRulerCorner {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 9.5px;
+  color: var(--st-muted);
+  border-right: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stPlRulerBars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.calmStudioWorkstation .stPlBarHead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.calmStudioWorkstation .stPlBarNum {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--st-text-2);
+}
+
+.calmStudioWorkstation .stPlBeatTicks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: none;
+}
+
+.calmStudioWorkstation .stPlBeatTicks i {
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  height: 6px;
+  align-self: end;
+}
+
+.calmStudioWorkstation .stPlQuickAddBtn {
+  width: 16px !important;
+  height: 16px !important;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid transparent !important;
+  color: var(--st-muted) !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.calmStudioWorkstation .stPlQuickAddBtn:hover:not(:disabled) {
+  background: rgba(229, 193, 122, 0.16) !important;
+  border-color: rgba(229, 193, 122, 0.45) !important;
+  color: var(--st-champagne) !important;
+}
+
+.calmStudioWorkstation .stPlPlayheadHead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  margin-left: -5px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid var(--st-champagne);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 5 Track Lanes */
+.calmStudioWorkstation .stPlLanesArea {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  background: #090c11;
+}
+
+.calmStudioWorkstation .stPlPlayheadTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 164px;
+  right: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.calmStudioWorkstation .stPlPlayheadLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1.5px;
+  background: var(--st-champagne);
+  box-shadow: 0 0 8px rgba(229, 193, 122, 0.55);
+}
+
+.calmStudioWorkstation .stPlTrackRow {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  min-height: 0;
+}
+
+.calmStudioWorkstation .stPlTrackRow:last-child {
+  border-bottom: none;
+}
+
+.calmStudioWorkstation .stPlTrackHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px 0 9px;
+  background: #10141c;
+  border-right: 1px solid var(--st-hairline);
+  cursor: pointer;
+  transition: background 130ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stPlTrackRow.isSelected .stPlTrackHeader {
+  background: #161c28;
+}
+
+.calmStudioWorkstation .stPlTrackRow.isTrackMuted .stPlTrackHeader {
+  opacity: 0.62;
+}
+
+.calmStudioWorkstation .stPlTrackStripe {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+}
+
+.calmStudioWorkstation .stPlTrackCode {
+  font-size: 10px;
+  color: var(--st-muted);
+  width: 18px;
+}
+
+.calmStudioWorkstation .stPlTrackName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--st-text);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Signature FL Studio Green LED Mute/Solo Button */
+.calmStudioWorkstation .stFlLedBtn {
+  width: 11px !important;
+  height: 11px !important;
+  min-width: 11px !important;
+  min-height: 11px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(0, 0, 0, 0.6) !important;
+  cursor: pointer;
+  transition: transform 40ms var(--st-ease), background 130ms var(--st-ease), box-shadow 130ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stFlLedBtn.isOn {
+  background: #34d399 !important;
+  box-shadow: 0 0 7px rgba(52, 211, 153, 0.6) !important;
+}
+
+.calmStudioWorkstation .stFlLedBtn.isMuted {
+  background: #232a38 !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.calmStudioWorkstation .stFlLedBtn.isSolo {
+  background: #e5c17a !important;
+  box-shadow: 0 0 8px rgba(229, 193, 122, 0.75) !important;
+}
+
+.calmStudioWorkstation .stPlMiniVuBg {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.calmStudioWorkstation .stPlMiniVuFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* 4-Bar Grid Cells & Clean FL Pattern Clips */
+.calmStudioWorkstation .stPlGridCells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 0;
+}
+
+.calmStudioWorkstation .stPlCell {
+  position: relative;
+  padding: 2px 3px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.008);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stPlCell.isAlt {
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.calmStudioWorkstation .stPlCell:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.calmStudioWorkstation .stFlClipBlock {
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 5px;
+  background: var(--clip-tint, rgba(229, 193, 122, 0.14));
+  border: 1px solid color-mix(in srgb, var(--clip-accent, #e5c17a) 42%, transparent);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 40ms var(--st-ease), opacity 140ms var(--st-ease), border-color 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stFlClipBlock:hover {
+  border-color: color-mix(in srgb, var(--clip-accent, #e5c17a) 78%, transparent);
+}
+
+.calmStudioWorkstation .stFlClipBlock:active {
+  transform: scale(0.99);
+}
+
+.calmStudioWorkstation .stFlClipBlock.isClipMuted {
+  opacity: 0.36;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.03) 4px,
+    rgba(0, 0, 0, 0.18) 4px,
+    rgba(0, 0, 0, 0.18) 8px
+  );
+}
+
+.calmStudioWorkstation .stFlClipHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--st-text);
+  background: color-mix(in srgb, var(--clip-accent, #e5c17a) 22%, rgba(10, 12, 16, 0.65));
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.calmStudioWorkstation .stClipMuteTag {
+  font-style: normal;
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(239, 68, 68, 0.28);
+  color: #fca5a5;
+}
+
+.calmStudioWorkstation .stFlClipBody {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 12px;
+}
+
+.calmStudioWorkstation .stClipNoteDash {
+  position: absolute;
+  height: 4px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.45);
+}
+
+.calmStudioWorkstation .stFlClipBody.isChordBars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 6px;
+}
+
+.calmStudioWorkstation .stChordBar {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: #34d399;
+  opacity: 0.85;
+}
+
+.calmStudioWorkstation .stChordBar.isThin {
+  height: 2.5px;
+  width: 92%;
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   5. 4-Mode Studio Hardware Dock (Bottom ~57%)
+   ========================================================================== */
+.calmStudioWorkstation .stHardwareDock {
+  flex: 1 1 57% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 9px !important;
+  background: var(--st-panel) !important;
+  border: 1px solid var(--st-hairline) !important;
+  overflow: hidden !important;
+}
+
+.calmStudioWorkstation .stDockHeaderBar {
+  flex: 0 0 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px;
+  background: #131720;
+  border-bottom: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stDockTabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: #0a0c11;
+  border: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stDockSlider {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: calc(100% - 4px);
+  border-radius: 5px;
+  background: #1b2230;
+  border: 1px solid rgba(229, 193, 122, 0.48);
+  transition: transform 190ms var(--st-ease), width 190ms var(--st-ease);
+  pointer-events: none;
+}
+
+.calmStudioWorkstation .stDockTabBtn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px !important;
+  border-radius: 5px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--st-text-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stDockTabBtn:hover {
+  color: var(--st-text) !important;
+}
+
+.calmStudioWorkstation .stDockTabBtn.isActive {
+  color: var(--st-champagne) !important;
+}
+
+.calmStudioWorkstation .stDockNum {
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+.calmStudioWorkstation .stDockRightMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmStudioWorkstation .stSaveStatus {
+  font-size: 10.5px;
+  color: var(--st-muted);
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stPatSongSwitch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 6px;
+  background: #0a0c11;
+  border: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stPatSongSwitch button {
+  padding: 3px 9px !important;
+  border-radius: 4px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--st-muted) !important;
+  font-family: var(--font-mono, monospace) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stPatSongSwitch button.isActive {
+  background: #1d2432 !important;
+  border-color: rgba(229, 193, 122, 0.4) !important;
+  color: var(--st-champagne) !important;
+}
+
+.calmStudioWorkstation .stDockBody {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: stDockFade 160ms var(--st-ease) both;
+}
+
+@keyframes stDockFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   6. Rotary Hardware Knob (StudioKnob)
+   ========================================================================== */
+.calmStudioWorkstation .stKnobWrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  user-select: none;
+}
+
+.calmStudioWorkstation .stDragTooltip,
+.calmStudioWorkstation .stFaderTooltip {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #07090d;
+  border: 1px solid rgba(229, 193, 122, 0.55);
+  color: var(--st-champagne);
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.calmStudioWorkstation .stProQReadoutBadge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #080b10;
+  border: 1px solid var(--st-hairline);
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stKnobDial {
+  position: relative;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  cursor: ns-resize;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.calmStudioWorkstation .stKnobDial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.calmStudioWorkstation .stKnobCap {
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #343d4e 0%, #1a202b 65%, #11151d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+  position: relative;
+  display: block;
+}
+
+.calmStudioWorkstation .stKnobNotch {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  border-radius: 2px;
+}
+
+.calmStudioWorkstation .stKnobLabel {
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--st-muted);
+  line-height: 1;
+}
+
+.calmStudioWorkstation .stKnobVal {
+  font-size: 9px;
+  color: var(--st-text-2);
+  line-height: 1;
+}
+
+/* ==========================================================================
+   7. Tab [1] Channel Rack & 16-Step Silicone Pads
+   ========================================================================== */
+.calmStudioWorkstation .stChannelRack {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px 10px;
+  gap: 8px;
+}
+
+.calmStudioWorkstation .stSynthStrip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #0c0f15;
+  border: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stSynthStripLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.calmStudioWorkstation .stSynthEyebrow {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--st-muted);
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stSelectedTrackPill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #141923;
+  border: 1px solid var(--st-hairline-hi);
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stSynthHint {
+  font-size: 11px;
+  color: var(--st-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calmStudioWorkstation .stSynthKnobs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.calmStudioWorkstation .stStepMatrix {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calmStudioWorkstation .stStepHeaderRow {
+  display: grid;
+  grid-template-columns: 102px repeat(16, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+}
+
+.calmStudioWorkstation .stStepCorner {
+  font-size: 9.5px;
+  color: var(--st-muted);
+  letter-spacing: 0.05em;
+}
+
+.calmStudioWorkstation .stStepColNum {
+  text-align: center;
+  font-size: 10px;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stStepColNum.isDownbeat {
+  color: var(--st-champagne);
+  font-weight: 700;
+}
+
+.calmStudioWorkstation .stStepRows {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calmStudioWorkstation .stStepRow {
+  display: grid;
+  grid-template-columns: 102px repeat(16, minmax(0, 1fr));
+  gap: 5px;
+  min-height: 0;
+}
+
+.calmStudioWorkstation .stStepTrackBtn {
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px !important;
+  border-radius: 7px !important;
+  background: #121620 !important;
+  border: 1px solid var(--st-hairline) !important;
+  color: var(--st-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: transform 35ms var(--st-ease), border-color 140ms var(--st-ease), background 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stStepTrackBtn:hover {
+  background: #171d2a !important;
+}
+
+.calmStudioWorkstation .stStepTrackBtn.isSelected {
+  background: #181e2c !important;
+}
+
+.calmStudioWorkstation .stStepTrackDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Recessed Silicone Pads with Bottom Glowing LED Slit */
+.calmStudioWorkstation .stSiliconePad {
+  position: relative;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  background: linear-gradient(180deg, #161b25 0%, #10141c 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.065) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), inset 0 -2px 5px rgba(0, 0, 0, 0.55) !important;
+  cursor: pointer;
+  transition: transform 35ms var(--st-ease), border-color 120ms var(--st-ease), background 120ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stSiliconePad.isAltGroup {
+  background: linear-gradient(180deg, #1b212e 0%, #131823 100%) !important;
+}
+
+.calmStudioWorkstation .stSiliconePad:hover {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.calmStudioWorkstation .stSiliconePad:active {
+  transform: scale(0.95) !important;
+}
+
+.calmStudioWorkstation .stSiliconePad.isOn {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pad-accent, #e5c17a) 18%, #181e2a) 0%,
+    color-mix(in srgb, var(--pad-accent, #e5c17a) 10%, #11151f) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--pad-accent, #e5c17a) 55%, transparent) !important;
+}
+
+.calmStudioWorkstation .stPadLedSlit {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 6px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 90ms var(--st-ease), box-shadow 90ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stSiliconePad.isOn .stPadLedSlit {
+  background: var(--pad-accent, #e5c17a);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--pad-accent, #e5c17a) 80%, transparent);
+}
+
+/* 60fps Playhead Active Step Highlight via data-play-step */
+.calmStudioWorkstation .stStepMatrix[data-play-step="0"] .stSiliconePad[data-step="0"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="1"] .stSiliconePad[data-step="1"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="2"] .stSiliconePad[data-step="2"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="3"] .stSiliconePad[data-step="3"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="4"] .stSiliconePad[data-step="4"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="5"] .stSiliconePad[data-step="5"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="6"] .stSiliconePad[data-step="6"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="7"] .stSiliconePad[data-step="7"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="8"] .stSiliconePad[data-step="8"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="9"] .stSiliconePad[data-step="9"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="10"] .stSiliconePad[data-step="10"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="11"] .stSiliconePad[data-step="11"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="12"] .stSiliconePad[data-step="12"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="13"] .stSiliconePad[data-step="13"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="14"] .stSiliconePad[data-step="14"],
+.calmStudioWorkstation .stStepMatrix[data-play-step="15"] .stSiliconePad[data-step="15"] {
+  border-color: rgba(229, 193, 122, 0.85) !important;
+  box-shadow: inset 0 0 0 1px rgba(229, 193, 122, 0.35) !important;
+}
+
+/* ==========================================================================
+   8. Tab [2] SSL Console Mixer (6 Brushed-Aluminum Vertical Strips)
+   ========================================================================== */
+.calmStudioWorkstation .stSslMixer {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  background: #0a0c11;
+}
+
+.calmStudioWorkstation .stSslStrip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 8px 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #171c26 0%, #10141c 50%, #0d1017 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  min-height: 0;
+}
+
+.calmStudioWorkstation .stSslStrip.isMaster {
+  border-color: rgba(229, 193, 122, 0.42);
+  background: linear-gradient(180deg, #1c202a 0%, #12151e 60%, #0e1118 100%);
+}
+
+/* Rack Corner Screws */
+.calmStudioWorkstation .stScrew {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #525d73, #1a1f2b);
+  border: 0.5px solid rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.calmStudioWorkstation .stScrew.tl { top: 4px; left: 4px; }
+.calmStudioWorkstation .stScrew.tr { top: 4px; right: 4px; }
+.calmStudioWorkstation .stScrew.bl { bottom: 4px; left: 4px; }
+.calmStudioWorkstation .stScrew.br { bottom: 4px; right: 4px; }
+
+.calmStudioWorkstation .stSslStripHead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stSslNum {
+  font-size: 9.5px;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stSslNum.isGold {
+  color: var(--st-champagne);
+  font-weight: 700;
+}
+
+.calmStudioWorkstation .stSslName {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--st-text);
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stSslDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.calmStudioWorkstation .stSslKnobsRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  gap: 2px;
+}
+
+.calmStudioWorkstation .stMasterBusBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px 6px;
+  border-radius: 6px;
+  background: #0a0d13;
+  border: 1px solid rgba(229, 193, 122, 0.2);
+}
+
+.calmStudioWorkstation .stMasterBusBadge span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--st-champagne);
+  letter-spacing: 0.06em;
+}
+
+.calmStudioWorkstation .stMasterBusBadge small {
+  font-size: 9px;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stSslBtnRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.calmStudioWorkstation .stSslLedBtn {
+  height: 22px !important;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  background: #0b0e14 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: var(--st-muted) !important;
+  font-family: var(--font-mono, monospace) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: transform 35ms var(--st-ease), background 120ms var(--st-ease), color 120ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stSslLedBtn:active {
+  transform: scale(0.95) !important;
+}
+
+.calmStudioWorkstation .stSslLedBtn.isMute.isLit {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: rgba(239, 68, 68, 0.6) !important;
+  color: #f87171 !important;
+}
+
+.calmStudioWorkstation .stSslLedBtn.isSolo.isLit {
+  background: rgba(245, 158, 11, 0.2) !important;
+  border-color: rgba(245, 158, 11, 0.65) !important;
+  color: #fbbf24 !important;
+}
+
+.calmStudioWorkstation .stSslLedBtn.isEq.isLit {
+  background: rgba(56, 189, 248, 0.16) !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  color: #38bdf8 !important;
+}
+
+.calmStudioWorkstation .stSslFaderSection {
+  flex: 1 1 0;
+  min-height: 110px;
+  display: grid;
+  grid-template-columns: 24px 1fr 16px;
+  align-items: stretch;
+  gap: 4px;
+  padding: 4px 2px;
+}
+
+.calmStudioWorkstation .stSslScale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 8.5px;
+  color: var(--st-muted);
+  text-align: right;
+  padding: 4px 0;
+}
+
+.calmStudioWorkstation .stFaderSlot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  cursor: ns-resize;
+  user-select: none;
+}
+
+.calmStudioWorkstation .stFaderGroove {
+  width: 4px;
+  height: 100%;
+  border-radius: 99px;
+  background: #06080c;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.calmStudioWorkstation .stFaderCap {
+  position: absolute;
+  left: 50%;
+  width: 28px;
+  height: 24px;
+  margin-left: -14px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #3c4658 0%, #222835 45%, #161b24 55%, #2f3747 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calmStudioWorkstation .stFaderLine {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.calmStudioWorkstation .stSslMeterBox {
+  position: relative;
+  min-height: 0;
+  border-radius: 3px;
+  background: #07090d;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.calmStudioWorkstation .stSslMeterBox canvas {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+}
+
+.calmStudioWorkstation .stSslReadout {
+  text-align: center;
+  padding: 4px 0;
+  border-radius: 4px;
+  background: #07090d;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--st-text);
+}
+
+.calmStudioWorkstation .stSslReadout.isGold {
+  color: var(--st-champagne);
+}
+
+/* ==========================================================================
+   9. Tab [3] Piano Roll MIDI Dock Wrapper
+   ========================================================================== */
+.calmStudioWorkstation .stPianoRollDock {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #090b10;
+}
+
+.calmStudioWorkstation .stProRollToolbar {
+  flex: 0 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  background: #10141c;
+  border-bottom: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stProRollLeft,
+.calmStudioWorkstation .stProRollRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calmStudioWorkstation .stProRollBadge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--st-champagne);
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stRangeToggle {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 5px;
+  background: #080b10;
+  border: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stRangeToggle button {
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--st-muted) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stRangeToggle button.isActive {
+  background: #1c2230 !important;
+  color: var(--st-champagne) !important;
+}
+
+.calmStudioWorkstation .stRollField {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--st-text-2);
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stRollField select,
+.calmStudioWorkstation .stRollField input {
+  height: 22px !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  background: #080b10 !important;
+  border: 1px solid var(--st-hairline-hi) !important;
+  color: var(--st-text) !important;
+  font-family: var(--font-mono, monospace) !important;
+  font-size: 10.5px !important;
+}
+
+.calmStudioWorkstation .stRollField input {
+  width: 66px;
+}
+
+.calmStudioWorkstation .stProRollHint {
+  font-size: 10.5px;
+  color: var(--st-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1520px) {
+  .calmStudioWorkstation .stProRollHint {
+    display: none;
+  }
+}
+
+.calmStudioWorkstation .stProRollGridArea {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.calmStudioWorkstation .stProRollScroll {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.calmStudioWorkstation .stProRollPlayheadTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 62px;
+  right: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.calmStudioWorkstation .stProRollPlayheadLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1.5px;
+  background: var(--st-champagne);
+  box-shadow: 0 0 6px rgba(229, 193, 122, 0.5);
+}
+
+.calmStudioWorkstation .stProRollRow {
+  flex: 0 0 19px;
+  height: 19px;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.calmStudioWorkstation .stProRollRow.isScaleRow .stProRollCells {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.calmStudioWorkstation .stProRollRow.isBlackRow .stProRollCells {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.calmStudioWorkstation .stProPianoKey {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 7px !important;
+  border: none !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+  font-size: 9px !important;
+  cursor: pointer;
+  user-select: none;
+  transition: background 45ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stProPianoKey.isWhite {
+  background: #1a1f2b !important;
+  color: var(--st-text-2) !important;
+}
+
+.calmStudioWorkstation .stProPianoKey.isBlack {
+  background: #0d1016 !important;
+  color: var(--st-muted) !important;
+}
+
+.calmStudioWorkstation .stProPianoKey:hover,
+.calmStudioWorkstation .stProPianoKey.isPressed {
+  background: rgba(229, 193, 122, 0.28) !important;
+  color: var(--st-champagne) !important;
+}
+
+.calmStudioWorkstation .stProRollCells {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+
+.calmStudioWorkstation .stProRollCell {
+  border-right: 1px solid rgba(255, 255, 255, 0.035);
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stProRollCell.isBeatLine {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.calmStudioWorkstation .stProRollCell:hover {
+  background: rgba(229, 193, 122, 0.08);
+}
+
+.calmStudioWorkstation .stProMidiNote {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ecd08f 0%, #cf9f4c 100%);
+  border: 1px solid rgba(255, 245, 215, 0.65);
+  color: #111317;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  z-index: 3;
+  overflow: hidden;
+  user-select: none;
+}
+
+.calmStudioWorkstation .stProMidiNote.isSelected {
+  box-shadow: 0 0 0 1.5px #ffffff, 0 0 10px rgba(229, 193, 122, 0.45);
+}
+
+/* Lollipop Velocity Lane */
+.calmStudioWorkstation .stProVelRow {
+  flex: 0 0 54px;
+  height: 54px;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  background: #0c0f15;
+  border-top: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stProVelLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 7px;
+  border-right: 1px solid var(--st-hairline);
+  font-size: 8.5px;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stProVelLabel small {
+  font-size: 10px;
+  color: var(--st-champagne);
+}
+
+.calmStudioWorkstation .stProVelLane {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  cursor: ns-resize;
+  user-select: none;
+}
+
+.calmStudioWorkstation .stProVelSlot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.calmStudioWorkstation .stProVelSlot.isBeatLine {
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.calmStudioWorkstation .stVelLollipop {
+  position: relative;
+  width: 2px;
+  background: rgba(229, 193, 122, 0.72);
+  border-radius: 2px;
+}
+
+.calmStudioWorkstation .stVelHead {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--st-champagne);
+  box-shadow: 0 0 6px rgba(229, 193, 122, 0.6);
+}
+
+.calmStudioWorkstation .stVelLollipop.isSelected .stVelHead {
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   10. Tab [4] Pro-Q Spectrum EQ & 3 Outboard FX Rack Units
+   ========================================================================== */
+.calmStudioWorkstation .stProQDock {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px 10px;
+  background: #0a0c11;
+}
+
+.calmStudioWorkstation .stProQTop {
+  flex: 1 1 56%;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: #090b10;
+  border: 1px solid var(--st-hairline);
+  overflow: hidden;
+}
+
+.calmStudioWorkstation .stProQHead {
+  flex: 0 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  background: #10141c;
+  border-bottom: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stProQHeadLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.calmStudioWorkstation .stProQTitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--st-champagne);
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stProQBandPills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.calmStudioWorkstation .stProQBandPill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  background: #0a0c11 !important;
+  border: 1px solid var(--st-hairline) !important;
+  color: var(--st-text-2) !important;
+  font-size: 10px !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.calmStudioWorkstation .stProQBandPill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.calmStudioWorkstation .stProQCanvasWrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.calmStudioWorkstation .stProQCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.calmStudioWorkstation .stOutboardRow {
+  flex: 0 0 132px;
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr;
+  gap: 8px;
+}
+
+.calmStudioWorkstation .stRackUnit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #161b25 0%, #10141c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.calmStudioWorkstation .stRackUnitHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--st-text);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stRackUnitHead small {
+  color: var(--st-muted);
+  font-weight: 500;
+}
+
+.calmStudioWorkstation .stGrReadout {
+  font-size: 10.5px;
+  color: #f59e0b;
+}
+
+.calmStudioWorkstation .stGrMeterBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stGrTrack {
+  flex: 1;
+  height: 5px;
+  border-radius: 99px;
+  background: #080a0f;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.calmStudioWorkstation .stGrFill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+  transition: width 60ms linear;
+}
+
+.calmStudioWorkstation .stRackUnitBody {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calmStudioWorkstation .stTapeInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.calmStudioWorkstation .stTapeInfo span {
+  font-size: 9.5px;
+  color: var(--st-champagne);
+}
+
+.calmStudioWorkstation .stTapeInfo small {
+  font-size: 10.5px;
+  color: var(--st-muted);
+  line-height: 1.35;
+}
+
+.calmStudioWorkstation .stRackUnitKnobs {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   11. Fixed Right Column (300px) — Analog Master Rack
+   ========================================================================== */
+.calmStudioWorkstation .stMasterRack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.calmStudioWorkstation .stRackCard {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 10px 11px !important;
+  border-radius: 9px !important;
+  background: var(--st-panel) !important;
+  border: 1px solid var(--st-hairline) !important;
+}
+
+.calmStudioWorkstation .stRackCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.calmStudioWorkstation .stRackTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--st-text-2);
+}
+
+.calmStudioWorkstation .stRackDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--st-champagne);
+}
+
+.calmStudioWorkstation .stRackMeta {
+  font-size: 9.5px;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stRackMeta.isEmerald {
+  color: var(--st-emerald);
+}
+
+/* Twin Analog VU Canvas */
+.calmStudioWorkstation .stVuCard {
+  flex: 0 0 124px;
+}
+
+.calmStudioWorkstation .stVuCanvasBox {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 76px;
+}
+
+.calmStudioWorkstation .stVuCanvasBox canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Stereo Goniometer & Loudness */
+.calmStudioWorkstation .stGonioCard {
+  flex: 1 1 0;
+  min-height: 220px;
+  gap: 8px;
+}
+
+.calmStudioWorkstation .stGonioCard .stRackCardHead {
+  margin-bottom: 0;
+}
+
+.calmStudioWorkstation .stGonioCanvasBox {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 110px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #080b10;
+}
+
+.calmStudioWorkstation .stGonioCanvasBox canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.calmStudioWorkstation .stLoudnessGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calmStudioWorkstation .stLoudCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  background: #0b0e14;
+  border: 1px solid var(--st-hairline);
+}
+
+.calmStudioWorkstation .stLoudLbl {
+  font-size: 8.5px;
+  color: var(--st-muted);
+  letter-spacing: 0.05em;
+}
+
+.calmStudioWorkstation .stLoudVal {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--st-text);
+}
+
+.calmStudioWorkstation .stLoudVal.isEmerald {
+  color: var(--st-emerald);
+}
+
+.calmStudioWorkstation .stCorrRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9.5px;
+  color: var(--st-muted);
+}
+
+.calmStudioWorkstation .stCorrTrack {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.45) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(52, 211, 153, 0.65) 100%);
+}
+
+.calmStudioWorkstation .stCorrCenter {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.calmStudioWorkstation .stCorrThumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--st-champagne);
+  transform: translateY(-50%);
+  box-shadow: 0 0 6px rgba(229, 193, 122, 0.65);
+  transition: left 80ms linear;
+}
+
+/* Session Cue Sheet (Nhiệm vụ thực hành) */
+.calmStudioWorkstation .stCueCard {
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.calmStudioWorkstation .stCueCard .stRackCardHead {
+  margin-bottom: 0;
+}
+
+.calmStudioWorkstation .stCueHintBtn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--st-text-2) !important;
+  font-size: 10.5px !important;
+  cursor: pointer;
+}
+
+.calmStudioWorkstation .stCueHintBtn svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 140ms var(--st-ease);
+}
+
+.calmStudioWorkstation .stCueHintBtn.isOpen svg {
+  transform: rotate(180deg);
+}
+
+.calmStudioWorkstation .stCueTaskTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--st-text);
+}
+
+.calmStudioWorkstation .stCueHintText {
+  margin: 0 !important;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #0c0f15;
+  border: 1px solid var(--st-hairline);
+  font-size: 11px !important;
+  line-height: 1.45;
+  color: var(--st-text-2) !important;
+}
+
+.calmStudioWorkstation .stCueChecklist {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.calmStudioWorkstation .stCueChecklist li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--st-text-2);
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.calmStudioWorkstation .stCueChecklist li:last-child {
+  border-bottom: none;
+}
+
+.calmStudioWorkstation .stCueChecklist li.isDone {
+  color: var(--st-text);
+}
+
+.calmStudioWorkstation .stCueIcon {
+  width: 15px;
+  height: 15px;
+  color: var(--st-muted);
+  flex-shrink: 0;
+}
+
+.calmStudioWorkstation .stCueIcon.isDone {
+  color: var(--st-emerald);
+}
+
+.calmStudioWorkstation .stCueOutcome {
+  margin-top: 4px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calmStudioWorkstation .stCueOutcome.isPass {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.calmStudioWorkstation .stCueOutcome.isPass strong {
+  color: var(--st-emerald);
+  font-size: 12px;
+}
+
+.calmStudioWorkstation .stCueOutcome.isRetry {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.calmStudioWorkstation .stCueOutcome.isRetry strong {
+  color: #fbbf24;
+  font-size: 12px;
+}
+
+.calmStudioWorkstation .stCueOutcome small {
+  font-size: 11px;
+  color: var(--st-text-2);
+}
+
+/* ==========================================================================
+   12. Responsive Compact Fallback & Reduced Motion
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .calmStudioWorkstation .stDawSplitGrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow-y: auto !important;
+  }
+  .calmStudioWorkstation .stMasterRack {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    overflow: visible !important;
+  }
+  .calmStudioWorkstation .stHubToolsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calmStudioWorkstation *,
+  .calmStudioWorkstation *::before,
+  .calmStudioWorkstation *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

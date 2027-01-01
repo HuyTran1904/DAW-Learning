@@ -32,3 +32,42 @@ it("repeats the same authored material with deterministic WAV frames", () => {
   ).toBe(true);
   expect(keys([60, 64, 67]).notes.map((n) => n.tick)).toEqual([0, 480, 960]);
 });
+
+it("keeps exact offsets and pitches of the inserted clip on a new key", () => {
+  const d = emptyPiece();
+  const notes = keys([53, 57, 62], true).notes.map((n, i) => ({
+    ...n,
+    tick: 120 + i * 160,
+    length: 115,
+  }));
+  d.bars[8].clip = { version: 1, layer: "voicing", notes };
+  d.tonic = 9;
+  expect(arrangePiece(d, 8, 1).notes).toEqual(notes);
+  expect(arrangePiece(d).notes.map((n) => n.tick)).toEqual([
+    15480, 15640, 15800,
+  ]);
+  expect(render(arrangePiece(d, 8, 1), 44100).some((x) => x !== 0)).toBe(true);
+});
+
+it("resolves inversions and isolates the actual low parts without changing source", () => {
+  const d = emptyPiece();
+  Object.assign(d.bars[0], {
+    harmony: 1,
+    inversion: 1,
+    kick: 5,
+    accent: 1,
+    bass: [1, 0, 1, 0],
+  });
+  expect(arrangePiece(d, 0, 1, "chords").notes.map((n) => n.pitch)).toEqual([
+    52, 55, 60,
+  ]);
+  expect(arrangePiece(d, 0, 1, "bottom").notes.map((n) => n.pitch)).toEqual([
+    52,
+  ]);
+  expect(arrangePiece(d, 0, 1, "pair").notes.map((n) => n.tick)).toEqual([
+    0, 0, 960, 960,
+  ]);
+  expect(arrangePiece(d, 0, 1, "kick").notes.map((n) => n.velocity)).toEqual([
+    110, 80,
+  ]);
+});

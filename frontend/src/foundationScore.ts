@@ -30,12 +30,34 @@ export function tone(d: PieceData, degree: number) {
     60 + d.tonic + scale[(degree - 1) % 7] + 12 * Math.floor((degree - 1) / 7)
   );
 }
-export function arrangePiece(d: PieceData, start = 0, size = 16): Playback {
+export type Part =
+  "all" | "kick" | "bass" | "pair" | "melody" | "chords" | "bottom";
+export function arrangePiece(
+  d: PieceData,
+  start = 0,
+  size = 16,
+  part: Part = "all",
+): Playback {
   const notes: Playback["notes"] = [];
   for (const [i, b] of d.bars.slice(start, start + size).entries()) {
     const at = i * 1920;
-    if (b.harmony)
-      for (const gap of [0, 2, 4])
+    for (const n of b.clip?.notes ?? []) {
+      if (
+        part === "all" ||
+        (part === "melody" && b.clip?.layer === "line") ||
+        (part === "chords" && b.clip?.layer === "voicing") ||
+        (part === "bottom" &&
+          b.clip?.layer === "voicing" &&
+          !b.clip.notes.some((m) => m.tick === n.tick && m.pitch < n.pitch)) ||
+        ((part === "kick" || part === "pair") && n.track === "Kick")
+      )
+        notes.push({ ...n, tick: at + n.tick });
+    }
+    if (b.harmony && ["all", "chords", "bottom"].includes(part))
+      for (const gap of [0, 2, 4]
+        .map((n, j) => n + (j < (b.inversion ?? 0) ? 7 : 0))
+        .sort((a, b) => a - b)
+        .slice(0, part === "bottom" ? 1 : 3))
         notes.push({
           track: "Piano",
           pitch: tone(d, b.harmony + gap) - 12,
@@ -45,23 +67,23 @@ export function arrangePiece(d: PieceData, start = 0, size = 16): Playback {
         });
     for (let j = 0; j < 4; j++) {
       const tick = at + j * 480;
-      if (b.kick & (1 << j))
+      if (["all", "kick", "pair"].includes(part) && b.kick & (1 << j))
         notes.push({
           track: "Kick",
           pitch: 36,
           tick,
           length: 200,
-          velocity: 80,
+          velocity: b.accent === j + 1 ? 110 : 80,
         });
-      if (b.clap & (1 << j))
+      if (part === "all" && b.clap & (1 << j))
         notes.push({
           track: "Clap",
           pitch: 39,
           tick,
           length: 200,
-          velocity: 76,
+          velocity: b.accent === j + 1 ? 105 : 76,
         });
-      if (b.bass[j])
+      if (b.bass[j] && ["all", "bass", "pair"].includes(part))
         notes.push({
           track: "Bass",
           pitch: tone(d, b.bass[j]) - 24,
@@ -69,7 +91,7 @@ export function arrangePiece(d: PieceData, start = 0, size = 16): Playback {
           length: 360,
           velocity: 56,
         });
-      if (b.melody[j])
+      if (b.melody[j] && ["all", "melody"].includes(part))
         notes.push({
           track: "Piano",
           pitch: tone(d, b.melody[j]),

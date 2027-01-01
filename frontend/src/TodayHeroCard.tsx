@@ -87,7 +87,7 @@ export function TodayHeroCard({ data }: { data: Library }) {
       if (live) resumePiece(list.at(-1));
     }).catch(()=>{ /* Existing study links stay available offline. */ });
     request<ReviewPlan[]>("foundation/reviews","POST",key).then(list=>{
-      if(live)suggest(list.filter(x=>x.due>0&&x.due*1000<=Date.now()).sort((a,b)=>a.due-b.due)[0]);
+      if(live)suggest(list.filter(x=>x.ready).sort((a,b)=>a.due-b.due)[0]);
     }).catch(()=>{ /* No due claim without a readable notebook. */ });
     return ()=>{live=false};
   }, []);
@@ -436,6 +436,8 @@ export function TodayHeroCard({ data }: { data: Library }) {
             </Link>
 
             <Link className="heroGhostLink" to="/learn/foundation">Buổi đầu FL · Thử sức</Link>
+            <Link className="heroGhostLink" to="/learn/foundation/path">Nhạc lý từ đầu · 6 chặng</Link>
+            <Link className="heroGhostLink" to="/learn/foundation/practice?skill=ear&seed=4000">Luyện tai nhanh</Link>
             <Link className="heroGhostLink" to={reviewSkill?"/learn/foundation/practice?skill="+reviewSkill.skill+"&seed="+reviewSkill.seed:"/learn/foundation/practice"}>{reviewSkill?"Đến hạn ôn · "+reviewSkill.last?.lesson:"Luyện và ôn từng kỹ năng"}</Link>
             {piece&&!hasSketch&&<Link className="heroGhostLink" to="/learn/foundation/piece">Bản 16 ô</Link>}
             {target !== "/learn/try" && !focus && (

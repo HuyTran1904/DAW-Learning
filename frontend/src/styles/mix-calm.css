@@ -1,0 +1,1371 @@
+/* ==========================================================================
+   MIX COACH & AUDIO ANALYZER — CALM STUDIO (/studio/analyze)
+   Locked 100vh 2-Column Workstation:
+   Top Transport (~52px) + 65% Dark Signal Stage + 360px Fixed AI MixCoach Dock
+   ========================================================================== */
+
+.calmMixWorkspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  min-width: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.calmMixWorkspace.isDragOver {
+  outline: 1.5px dashed var(--accent-primary);
+  outline-offset: -4px;
+}
+
+.calmMixWorkspace .srOnlyFile,
+.calmMixWorkspace .srOnlyStatus,
+.calmCoachDock .srOnlyFieldLabel,
+.calmCoachDock .coachAnnounce {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. TOP TRANSPORT & FILE BAR (~52px)
+   -------------------------------------------------------------------------- */
+.calmMixTransportBar {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 4;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  padding: 0 14px !important;
+  background: var(--bg-panel) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+}
+
+.calmTransportLeft,
+.calmTransportCenter,
+.calmTransportRight {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.calmTransportLeft {
+  flex-shrink: 1;
+}
+
+.calmBackBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 29px !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: border-color var(--motion-tactile), color var(--motion-tactile), transform var(--motion-press);
+}
+
+.calmBackBtn:hover {
+  border-color: var(--border-active) !important;
+  color: var(--text-primary) !important;
+}
+
+.calmBackBtn:active {
+  transform: scale(0.98);
+}
+
+.calmFilePickBtn,
+.calmTransportBtn,
+.calmMonoBtn,
+.calmSecondaryBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 29px !important;
+  min-height: 29px !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-control) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition:
+    background var(--motion-tactile),
+    border-color var(--motion-tactile),
+    color var(--motion-tactile),
+    transform var(--motion-press);
+}
+
+.calmFilePickBtn {
+  max-width: 175px !important;
+  justify-content: flex-start !important;
+}
+
+.calmFilePickBtn span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calmFilePickBtn:hover:not(:disabled),
+.calmTransportBtn:hover:not(:disabled),
+.calmMonoBtn:hover:not(:disabled),
+.calmSecondaryBtn:hover:not(:disabled) {
+  background: var(--bg-control-hover);
+  border-color: var(--border-active);
+}
+
+.calmFilePickBtn:active:not(:disabled),
+.calmTransportBtn:active:not(:disabled),
+.calmMonoBtn:active:not(:disabled),
+.calmSecondaryBtn:active:not(:disabled),
+.calmPrimaryCta:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.calmFilePickBtn:disabled,
+.calmTransportBtn:disabled,
+.calmSecondaryBtn:disabled,
+.calmPrimaryCta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.calmTransportBtn.isPlaying,
+.calmMonoBtn.isActive {
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.calmRecentSelect {
+  height: 29px !important;
+  max-width: 132px !important;
+  padding: 0 7px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+}
+
+.calmCompareToggle {
+  display: inline-flex !important;
+  padding: 2px !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.calmCompareToggle button {
+  height: 23px !important;
+  min-height: 23px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background var(--motion-tactile), color var(--motion-tactile);
+}
+
+.calmCompareToggle button[aria-pressed="true"] {
+  background: var(--bg-control) !important;
+  color: var(--text-primary) !important;
+}
+
+.calmTimeReadout {
+  padding: 0 8px !important;
+  height: 27px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+}
+
+.calmPrimaryCta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 29px !important;
+  min-height: 29px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--accent-primary) !important;
+  border: 1px solid var(--accent-primary) !important;
+  color: var(--accent-primary-ink) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background var(--motion-tactile), transform var(--motion-press);
+}
+
+.calmPrimaryCta:hover:not(:disabled) {
+  background: var(--accent-primary-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. 2-COLUMN WORKSPACE (~65% LEFT SIGNAL STAGE + 360px RIGHT COACH DOCK)
+   -------------------------------------------------------------------------- */
+.calmMixGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 368px;
+  overflow: hidden;
+}
+
+.calmMeasureStage {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-canvas);
+}
+
+/* Drop Banner & Range Sub-Strip */
+.calmDropBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  border: 1px dashed var(--border-active);
+  cursor: pointer;
+  transition: border-color var(--motion-tactile), background var(--motion-tactile);
+}
+
+.calmDropBanner:hover {
+  border-color: var(--accent-primary-border);
+  background: var(--bg-elevated);
+}
+
+.calmDropBanner strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.calmDropBanner small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.calmDropHintPill {
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.calmRangeStrip {
+  margin: 0 !important;
+  padding: 7px 12px !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.calmFileTag {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calmRangeInputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calmRangeInputs label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.calmRangeInputs input {
+  width: 66px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+}
+
+.calmStatusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmMixWorkspace .analyzeStatusBanner {
+  margin: 0;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-active);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. SPECTRUM EQ + WAVEFORM + 1-ROW METER STRIP
+   -------------------------------------------------------------------------- */
+.proInspector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spectrumFrame,
+.waveformFrame {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spectrumCardHead,
+.inspectorMiniHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.spectrumCardHead strong,
+.inspectorMiniHead span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.inspectorMiniHead small,
+.standbyReadyChip {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.bandToggleBtn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bandToggleBtn[aria-pressed="true"] {
+  border-color: var(--border-active);
+  color: var(--text-primary);
+}
+
+.spectrumFrame [data-testid="welch-peak"] {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.zoneTabsBar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.zoneTabsBar span {
+  text-align: center;
+  padding: 3px 4px;
+  border-radius: 4px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.zoneTabsBar span.activeZone {
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.spectrumFrame svg,
+.waveformFrame svg {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  border-radius: 6px;
+  background: var(--bg-canvas);
+}
+
+.axisSvgTick {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+.standbyStatusNote {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.welchFootNote {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* 1-Row Meter Strip (LUFS, Peak, Dynamic Range, Phase/Crest) */
+.atelierMeterBridge {
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.atelierMeterBridge .meterTile {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.atelierMeterBridge .meterTile dt {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.atelierMeterBridge .meterTile dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.atelierMeterBridge .meterTile dd small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.meterBarTrack {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.meterBarFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--signal-safe);
+  transition: width 220ms var(--ease-studio);
+}
+
+.meterBarFill.warn {
+  background: var(--signal-warn);
+}
+
+.meterBarFill.clip {
+  background: var(--signal-clip);
+}
+
+.meterBarFill.neutral {
+  background: var(--text-muted);
+}
+
+/* Bottom Analysis Summary & Save Version Cards */
+.calmAnalysisBottomRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.calmSummaryCard,
+.calmSaveCard {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calmCardEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.calmSummaryCard h3,
+.calmSaveCard h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.calmSummaryCard p,
+.calmSaveCard p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.calmSummaryCard p.calmActionHint {
+  color: var(--text-primary);
+}
+
+.calmSummaryCard small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.saveCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.saveCardHead a {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+.saveVersionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.saveVersionRow label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.saveVersionRow input {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   4. FIXED RIGHT AI MIXCOACH DOCK (~368px)
+   -------------------------------------------------------------------------- */
+.calmCoachDockCol {
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.calmCoachDock {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--bg-panel) !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.calmCoachDock.isEarCoach {
+  height: auto;
+  padding: 12px !important;
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.calmCoachDock .coachTopHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+}
+
+.calmCoachDock .coachTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.calmDockEyebrow {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+}
+
+.calmCoachDock .coachTitleGroup h2 {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+.calmCoachDock .sessionActions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.calmCoachDock .sessionActions button {
+  height: 25px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calmCoachDock .sessionActions button:hover,
+.calmCoachDock .sessionActions button[aria-pressed="true"] {
+  border-color: var(--border-active);
+  color: var(--text-primary);
+}
+
+.calmCoachScrollBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calmDockContextLine {
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calmCoachNotice {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.calmEmptyCoachGuide {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmGuideLead {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.calmCoachDock .flStarters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.calmCoachDock .flStarters button,
+.calmStarterLink {
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--motion-tactile), transform var(--motion-press);
+}
+
+.calmCoachDock .flStarters button:hover,
+.calmStarterLink:hover {
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.calmCoachDock .flStarters button:active {
+  transform: scale(0.98);
+}
+
+/* Structured AI Response Card */
+.calmCoachReply {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmCoachReply .coachMetaBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.calmCoachReply .coachScopePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.calmCoachReply .coachScopePill.measured {
+  border-color: var(--signal-safe-border);
+  color: var(--signal-safe);
+}
+
+.calmCoachReply .scopeDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.calmCoachReply .coachModeRightPill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.calmReplySummary {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  color: var(--text-primary) !important;
+}
+
+.calmActionCards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calmPriorityItem {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.calmPriorityItem.isPrimary {
+  border-color: var(--accent-primary-border);
+}
+
+.calmPriorityHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.calmPriorityBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.calmPriorityBadge.isGold {
+  color: var(--accent-primary);
+}
+
+.calmParamPill {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent-primary-soft);
+  border: 1px solid var(--accent-primary-border);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.calmPriorityItem p,
+.calmPriorityItem .firstAction {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.calmObsBullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calmObsBullets li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.calmObsBullets code {
+  color: var(--text-primary);
+  font-size: 11px;
+}
+
+.calmCoachReply .atelierEvidenceBox {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calmCoachReply .evidenceEyebrow {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.calmCoachReply .atelierEvidenceBox p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.calmCoachReply details {
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  padding: 7px 10px;
+}
+
+.calmCoachReply details summary {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.calmCoachReply details p {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.calmCoachReply a {
+  color: var(--accent-primary);
+}
+
+.calmFollowChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.calmFollowChips button {
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.calmFollowChips button:hover {
+  border-color: var(--border-active);
+  color: var(--text-primary);
+}
+
+/* Utility Drawers & Engine Strip inside Right Dock */
+.calmCoachUtilityStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calmCoachDock .coachEngineStrip {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calmCoachDock .engineStripRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calmCoachDock .engineStripLabel {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.calmCoachDock .engineTogglePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.calmCoachDock .engineTogglePill.isOn {
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.calmCoachDock .engineInlineField {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.calmCoachDock .engineInlineField select,
+.calmCoachDock .enginePresetBtn {
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 11px;
+}
+
+.calmDockDrawer,
+.calmCoachDock .coachDrawersGrid details,
+.calmCoachDock .coachPanels details,
+.calmCoachDock .studyPlan details {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmDockDrawer summary,
+.calmCoachDock .coachDrawersGrid summary,
+.calmCoachDock .coachPanels summary,
+.calmCoachDock .studyPlan summary {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.calmCoachDock .coachDrawersGrid,
+.calmCoachDock .coachPanels,
+.calmCoachDock .studyPlan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Sticky Bottom AI Composer (Strong specificity to defeat legacy aurora.css .askDesk) */
+.calmCoachDock form.askDesk.calmDockComposer {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 12px 12px !important;
+  border: none !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  border-radius: 0 !important;
+  background: var(--bg-panel) !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+.calmCoachDock .calmModePillsRow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  width: 100% !important;
+  flex-wrap: nowrap !important;
+}
+
+.calmCoachDock .calmSegPair {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  padding: 2px !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+  flex-shrink: 0 !important;
+}
+
+.calmCoachDock .calmSegPair button {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmCoachDock .calmSegPair button[aria-pressed="true"] {
+  background: var(--bg-control) !important;
+  color: var(--text-primary) !important;
+}
+
+.calmCoachDock .calmOptionsToggle {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: transparent !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.calmCoachDock .calmOptionsToggle:hover {
+  border-color: var(--border-active) !important;
+  color: var(--text-primary) !important;
+}
+
+.calmCoachDock .calmOptionsTray {
+  padding: 8px !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.calmCoachDock .calmOptionsTray .microRow {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+.calmCoachDock .calmOptionsTray .microField {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  font-size: 10.5px !important;
+  color: var(--text-muted) !important;
+  flex: 1 1 120px !important;
+}
+
+.calmCoachDock .calmOptionsTray select,
+.calmCoachDock .calmOptionsTray input {
+  height: 26px !important;
+  padding: 0 7px !important;
+  border-radius: 4px !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-primary) !important;
+  font-size: 11.5px !important;
+}
+
+.calmCoachDock .proPromptCapsule {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 8px 9px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-medium) !important;
+  box-sizing: border-box !important;
+  transition: border-color var(--motion-tactile);
+}
+
+.calmCoachDock .proPromptCapsule:focus-within {
+  border-color: var(--accent-primary-border) !important;
+}
+
+.calmCoachDock .questionBox {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+.calmCoachDock .questionBox textarea {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  max-height: 88px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  resize: none !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.mixCoach.calmCoachDock form.askDesk.calmDockComposer button.proSubmitBtn {
+  flex-shrink: 0 !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 13px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--accent-primary) !important;
+  background-image: none !important;
+  border: 1px solid var(--accent-primary) !important;
+  color: var(--accent-primary-ink) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transition: background var(--motion-tactile), transform var(--motion-press);
+}
+
+.mixCoach.calmCoachDock form.askDesk.calmDockComposer button.proSubmitBtn:hover {
+  background: var(--accent-primary-hover) !important;
+}
+
+.mixCoach.calmCoachDock form.askDesk.calmDockComposer button.proSubmitBtn:active {
+  transform: scale(0.98);
+}
+
+.calmCoachDock .pillCancelBtn {
+  flex-shrink: 0 !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-control) !important;
+  border: 1px solid var(--border-active) !important;
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+/* Focus ring accessibility */
+.calmMixWorkspace button:focus-visible,
+.calmMixWorkspace a:focus-visible,
+.calmMixWorkspace select:focus-visible,
+.calmMixWorkspace input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1120px) {
+  .calmMixGrid {
+    grid-template-columns: minmax(0, 1fr) 330px;
+  }
+  .atelierMeterBridge {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .calmAnalysisBottomRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .calmMixWorkspace {
+    height: auto;
+    overflow: visible;
+  }
+  .calmMixGrid {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+  .calmCoachDockCol {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+}

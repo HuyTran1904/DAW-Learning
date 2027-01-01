@@ -6,7 +6,7 @@ import {
   useParams,
   useSearchParams,
 } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Library } from "./score";
 import { request } from "./http";
 import { LessonBody } from "./LessonBody";
@@ -20,6 +20,7 @@ import {
   type LearnViewMode,
 } from "./learnDomain";
 import "./styles/learn-studio.css";
+import "./styles/lesson-calm.css";
 
 type Props = { data: Library; refresh: () => void };
 
@@ -344,47 +345,107 @@ export function Journey({ data, refresh }: Props) {
 
 export function Preview({ data, refresh }: Props) {
   const { id } = useParams();
-  const l = data.lessons.find((x) => x.id === id);
+  const idx = data.lessons.findIndex((x) => x.id === id);
+  const l = idx >= 0 ? data.lessons[idx] : undefined;
   if (!l) return <Navigate to="/learn" replace />;
-  return (
-    <>
-      <Link to="/learn">
-        <ArrowLeft />
-        Hành trình
+
+  const prevLesson = idx > 0 ? data.lessons[idx - 1] : undefined;
+  const nextLesson =
+    idx >= 0 && idx < data.lessons.length - 1
+      ? data.lessons[idx + 1]
+      : undefined;
+  const code = String(idx + 1).padStart(2, "0");
+  const prereqs = l.prerequisites
+    .map((pid) => data.lessons.find((x) => x.id === pid))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+  const quickAction =
+    l.id === "groove" ? (
+      <Link className="cta calmDrillCta" to="/studio?task=split">
+        Luyện nhịp với hi-hat
       </Link>
-      <h1>{l.title}</h1>
-      <b>{l.minutes} PHÚT</b>
-      <p>{l.objective}</p>
-      {l.id === "groove" && (
-        <Link className="cta" to="/studio?task=split">
-          Luyện nhịp với hi-hat
-        </Link>
-      )}
-      {l.id === "midi_edit" && (
-        <Link className="cta" to="/practice/clap">
-          Căn nhịp tiếng vỗ tay
-        </Link>
-      )}
-      {l.id === "piano_triads" && (
-        <Link className="cta" to="/practice/triad">
-          Dựng hợp âm Đô trưởng
-        </Link>
-      )}
-      {l.id === "bass_808" && (
-        <Link className="cta" to="/practice/bass">
-          Rút ngắn nốt bass
-        </Link>
-      )}
-      <Link to={"/learn/self/" + l.id}>Thực hành độc lập trên FL Studio</Link>
-      <LessonBody key={l.id} id={l.id} refresh={refresh} />
-      {l.reason && <p>{l.reason}</p>}
-      {!!l.prerequisites.length && <h3>Bài nền</h3>}
-      {l.prerequisites.map((id) => (
-        <Link className="row" key={id} to={"/learn/" + id}>
-          {data.lessons.find((x) => x.id === id)?.title}
-        </Link>
-      ))}
-      <Journal key={"minutes-" + id} data={data} refresh={refresh} skill={id} />
-    </>
+    ) : l.id === "midi_edit" ? (
+      <Link className="cta calmDrillCta" to="/practice/clap">
+        Căn nhịp tiếng vỗ tay
+      </Link>
+    ) : l.id === "piano_triads" ? (
+      <Link className="cta calmDrillCta" to="/practice/triad">
+        Dựng hợp âm Đô trưởng
+      </Link>
+    ) : l.id === "bass_808" ? (
+      <Link className="cta calmDrillCta" to="/practice/bass">
+        Rút ngắn nốt bass
+      </Link>
+    ) : null;
+
+  return (
+    <div className="calmLessonWorkspace">
+      <header className="calmLessonHeader">
+        <div className="calmLessonHeadLeft">
+          <Link className="calmBackLink" to="/learn">
+            <ArrowLeft aria-hidden="true" />
+            <span>Mục lục</span>
+          </Link>
+          <span className="calmLessonCode studioMono">#{code}</span>
+          <h1 className="calmLessonTitle">{l.title}</h1>
+        </div>
+
+        <div className="calmLessonHeadRight">
+          <span className="calmLessonStepPill studioMono">
+            {l.steps}/3 bước
+          </span>
+          <div className="calmLessonNavGroup">
+            {prevLesson ? (
+              <Link
+                className="calmNavBtn"
+                to={"/learn/" + prevLesson.id}
+                title={`Bài trước: ${prevLesson.title}`}
+              >
+                <ChevronLeft aria-hidden="true" />
+                <span>Bài trước</span>
+              </Link>
+            ) : (
+              <span className="calmNavBtn isDisabled" aria-disabled="true">
+                <ChevronLeft aria-hidden="true" />
+                <span>Bài trước</span>
+              </span>
+            )}
+            {nextLesson ? (
+              <Link
+                className="calmNavBtn"
+                to={"/learn/" + nextLesson.id}
+                title={`Bài sau: ${nextLesson.title}`}
+              >
+                <span>Bài sau</span>
+                <ChevronRight aria-hidden="true" />
+              </Link>
+            ) : (
+              <span className="calmNavBtn isDisabled" aria-disabled="true">
+                <span>Bài sau</span>
+                <ChevronRight aria-hidden="true" />
+              </span>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <LessonBody
+        key={l.id}
+        id={l.id}
+        refresh={refresh}
+        lessonMeta={l}
+        nextLesson={nextLesson}
+        prereqs={prereqs}
+        quickAction={quickAction}
+        journalSlot={
+          <Journal
+            key={"minutes-" + l.id}
+            data={data}
+            refresh={refresh}
+            skill={l.id}
+          />
+        }
+      />
+    </div>
   );
 }

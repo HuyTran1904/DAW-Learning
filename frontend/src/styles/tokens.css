@@ -1,81 +1,96 @@
 /* ==========================================================================
-   DAW LEARNING · PRO-AUDIO VIBRANT DARK DESIGN TOKENS
-   Single source of truth for V2 Studio surfaces, semantic audio accents,
-   typography (Be Vietnam Pro + JetBrains Mono tabular-nums), and motion.
+   DAW LEARNING · CALM STUDIO DESIGN TOKENS (Single V2 Source of Truth)
+   92% Neutral Calm Dark (#0A0C10 / #101319 / #151922) + 1 Champagne Accent
+   (#E5C17A) + Calm Emerald (#34D399) + Signal-Only Semantic Audio Palette.
    ========================================================================== */
 
 :root {
-  /* Layered Studio Surfaces */
-  --bg-canvas: #0b0e14;
-  --bg-rail: #090c11;
-  --bg-panel: #121722;
-  --bg-elevated: #1a2130;
-  --bg-control: #222b3e;
-  --bg-control-hover: #2b364e;
-  --bg-inset: #0e121b;
+  /* 1. Calm Neutral Surfaces (92% of Viewport) */
+  --bg-canvas: #0a0c10;
+  --bg-rail: #080a0e;
+  --bg-panel: #101319;
+  --bg-elevated: #151922;
+  --bg-control: #1c212d;
+  --bg-control-hover: #232a38;
+  --bg-inset: #0c0f15;
 
-  /* Hardware Hairline Borders */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.14);
-  --border-active: rgba(255, 255, 255, 0.24);
+  /* 2. Crisp Hairline Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.1);
+  --border-active: rgba(255, 255, 255, 0.14);
 
-  /* Typography Hierarchy */
+  /* 3. Text Hierarchy */
   --text-primary: #f3f5f8;
   --text-secondary: #9ca6b8;
   --text-muted: #667085;
 
-  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* 4. Typography */
+  --font-ui: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Semantic Audio Domain Accents */
-  --accent-rhythm: #f59e0b;
-  --accent-rhythm-bright: #fbbf24;
-  --accent-rhythm-soft: rgba(245, 158, 11, 0.16);
-  --accent-rhythm-border: rgba(245, 158, 11, 0.44);
-  --accent-rhythm-glow: 0 0 18px rgba(245, 158, 11, 0.24);
+  /* 5. Single Primary Accent — Calm Champagne (#E5C17A) */
+  --accent-primary: #e5c17a;
+  --accent-primary-hover: #eed091;
+  --accent-primary-soft: rgba(229, 193, 122, 0.1);
+  --accent-primary-border: rgba(229, 193, 122, 0.34);
+  --accent-primary-ink: #14110a;
 
-  --accent-harmony: #06b6d4;
+  /* 6. Completion / Pass Accent — Calm Emerald (#34D399) */
+  --signal-safe: #34d399;
+  --signal-safe-bright: #34d399;
+  --signal-safe-soft: rgba(52, 211, 153, 0.1);
+  --signal-safe-border: rgba(52, 211, 153, 0.32);
+
+  /* 7. Signal-Only Semantic Audio Accents (EQ, Spectrum, Meters, Rhythm Grid) */
+  --accent-rhythm: #f59e0b;
+  --accent-rhythm-bright: #e5c17a;
+  --accent-rhythm-soft: rgba(229, 193, 122, 0.1);
+  --accent-rhythm-border: rgba(229, 193, 122, 0.34);
+  --accent-rhythm-glow: none;
+
+  --accent-harmony: #38bdf8;
   --accent-harmony-2: #3b82f6;
   --accent-harmony-bright: #38bdf8;
-  --accent-harmony-soft: rgba(6, 182, 212, 0.16);
-  --accent-harmony-border: rgba(56, 189, 248, 0.45);
-  --accent-harmony-glow: 0 0 18px rgba(6, 182, 212, 0.25);
+  --accent-harmony-soft: rgba(56, 189, 248, 0.1);
+  --accent-harmony-border: rgba(56, 189, 248, 0.32);
+  --accent-harmony-glow: none;
 
-  --accent-mix: #a855f7;
+  --accent-mix: #a78bfa;
   --accent-mix-2: #ec4899;
-  --accent-mix-bright: #c084fc;
-  --accent-mix-soft: rgba(168, 85, 247, 0.17);
-  --accent-mix-border: rgba(168, 85, 247, 0.46);
-  --accent-mix-glow: 0 0 18px rgba(168, 85, 247, 0.28);
+  --accent-mix-bright: #a78bfa;
+  --accent-mix-soft: rgba(167, 139, 250, 0.1);
+  --accent-mix-border: rgba(167, 139, 250, 0.32);
+  --accent-mix-glow: none;
 
-  /* Signal / Metering / Feedback */
-  --signal-safe: #10b981;
-  --signal-safe-bright: #34d399;
-  --signal-safe-soft: rgba(16, 185, 129, 0.16);
   --signal-warn: #f59e0b;
   --signal-clip: #ef4444;
-  --signal-clip-soft: rgba(239, 68, 68, 0.16);
+  --signal-clip-soft: rgba(239, 68, 68, 0.14);
 
-  /* Gradients */
-  --grad-champagne: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
-  --grad-harmony: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-  --grad-mix: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
-  --grad-rhythm: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
-  --grad-meter: linear-gradient(90deg, #10b981 0%, #34d399 60%, #f59e0b 84%, #ef4444 100%);
+  /* Subtle Gradients */
+  --grad-champagne: linear-gradient(180deg, #ecd091 0%, #dfc078 100%);
+  --grad-harmony: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+  --grad-mix: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+  --grad-rhythm: linear-gradient(180deg, #ecd091 0%, #dfc078 100%);
+  --grad-meter: linear-gradient(90deg, #34d399 0%, #34d399 65%, #f59e0b 86%, #ef4444 100%);
 
-  /* Studio Shell Geometry */
+  /* 8. Studio Shell Geometry */
   --rail-w: 68px;
   --topbar-h: 54px;
   --strip-h: 34px;
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-lg: 12px;
 
-  /* Motion Budget (Instrument-Grade) */
-  --motion-tactile: 40ms ease-out;
-  --motion-ui: 160ms ease-out;
+  /* 9. Calm Tactile Motion Budget (60fps GPU) */
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-press: 45ms cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-tactile: 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ui: 160ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Bridge legacy variable names so untouched screens inherit Pro-Audio Dark cleanly */
+  /* Focus Ring */
+  --focus-ring: 2px solid rgba(229, 193, 122, 0.65);
+
+  /* Bridge legacy variable names so untouched screens inherit Calm Studio */
   --bg: var(--bg-canvas);
   --sidebar: var(--bg-rail);
   --panel: var(--bg-panel);
@@ -83,12 +98,12 @@
   --ink: var(--text-primary);
   --sub: var(--text-secondary);
   --line: var(--border-subtle);
-  --a: var(--accent-harmony-bright);
-  --lav: var(--accent-mix-bright);
-  --peach: var(--accent-rhythm);
+  --a: var(--accent-primary);
+  --lav: var(--accent-mix);
+  --peach: var(--accent-primary);
   --mint: var(--signal-safe);
-  --reward: var(--accent-rhythm);
-  --focus: var(--accent-harmony-bright);
+  --reward: var(--accent-primary);
+  --focus: var(--accent-primary);
   --surface-low: var(--bg-panel);
   --surface-mid: var(--bg-elevated);
   --surface-high: var(--bg-control);
@@ -96,8 +111,8 @@
 
 html,
 body {
-  background-color: #0b0e14 !important;
-  background: #0b0e14 !important;
+  background-color: var(--bg-canvas) !important;
+  background: var(--bg-canvas) !important;
   color: var(--text-primary) !important;
 }
 
@@ -109,10 +124,10 @@ kbd,
   font-variant-numeric: tabular-nums;
 }
 
-/* Precision Studio Scrollbars */
+/* Precision Quiet Scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -120,10 +135,18 @@ kbd,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.11);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }

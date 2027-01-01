@@ -1,13 +1,25 @@
 import { useEffect, useState, useRef } from "react";
 import { MixCoach } from "./MixCoach";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import type { Analysis, Version, Lesson } from "./models";
 import { request } from "./http";
-import { MeterBridge, AudioCharts, StandbyInspectorShell } from "./AudioInspector";
-import "./styles/mix-studio.css";
+import {
+  MeterBridge,
+  AudioCharts,
+  StandbyInspectorShell,
+} from "./AudioInspector";
+import "./styles/mix-calm.css";
+
+function formatClock(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "00:00.0";
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds - mins * 60;
+  return `${String(mins).padStart(2, "0")}:${secs < 10 ? "0" : ""}${secs.toFixed(1)}`;
+}
 
 export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
   const [search] = useSearchParams();
+  const navigate = useNavigate();
   const [file, choose] = useState<File>(),
     [src, source] = useState(""),
     [data, set] = useState<Analysis>(),
@@ -17,7 +29,35 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
     [length, duration] = useState(10),
     [project, name] = useState(""),
     [version, take] = useState("");
+  const [playing, setPlaying] = useState(false);
+  const [clock, setClock] = useState(0);
+  const [compareRef, setCompareRef] = useState(false);
+  const [monoCheck, setMonoCheck] = useState(false);
+  const [recentVersions, setRecentVersions] = useState<Version[]>([]);
+  const [dragOver, setDragOver] = useState(false);
+
   const input = useRef<HTMLInputElement>(null);
+  const audio = useRef<HTMLAudioElement>(null);
+  const monoGraph = useRef<{
+    ctx: AudioContext;
+    source: MediaElementAudioSourceNode;
+    stereoGain: GainNode;
+    monoSum: GainNode;
+    monoGain: GainNode;
+  } | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    request<Version[]>("versions")
+      .then((rows) => {
+        if (alive) setRecentVersions(rows.slice(0, 8));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [status]);
+
   function clearAttachment() {
     measuring.current?.abort();
     measuring.current = null;
@@ -31,25 +71,65 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
     name("");
     take("");
     say("");
+    setPlaying(false);
+    setClock(0);
     selectRange(false);
     wait(false);
   }
+
   const [epoch, renew] = useState(0);
   const [custom, selectRange] = useState(false);
   const measuring = useRef<AbortController | null>(null);
+
   useEffect(
     () => () => {
       measuring.current?.abort();
+      if (monoGraph.current) {
+        void monoGraph.current.ctx.close().catch(() => {});
+        monoGraph.current = null;
+      }
     },
     [],
   );
-  const audio = useRef<HTMLAudioElement>(null);
+
   useEffect(() => {
     if (!file) return;
     const url = URL.createObjectURL(file);
     source(url);
     return () => URL.revokeObjectURL(url);
   }, [file]);
+
+  function applyMonoCheck(nextMono: boolean) {
+    setMonoCheck(nextMono);
+    const el = audio.current;
+    if (!el || typeof AudioContext === "undefined") return;
+    if (!nextMono && !monoGraph.current) return;
+    try {
+      if (!monoGraph.current) {
+        const ctx = new AudioContext();
+        const srcNode = ctx.createMediaElementSource(el);
+        const stereoGain = ctx.createGain();
+        const monoSum = ctx.createGain();
+        monoSum.channelCount = 1;
+        monoSum.channelCountMode = "explicit";
+        monoSum.channelInterpretation = "speakers";
+        const monoGain = ctx.createGain();
+        srcNode.connect(stereoGain);
+        stereoGain.connect(ctx.destination);
+        srcNode.connect(monoSum);
+        monoSum.connect(monoGain);
+        monoGain.connect(ctx.destination);
+        monoGraph.current = { ctx, source: srcNode, stereoGain, monoSum, monoGain };
+      }
+      const g = monoGraph.current;
+      if (g.ctx.state === "suspended") void g.ctx.resume();
+      g.stereoGain.gain.value = nextMono ? 0 : 1;
+      g.monoGain.gain.value = nextMono ? 1 : 0;
+    } catch {
+      // Fallback: visual indicator only when Web Audio graph cannot attach
+    }
+  }
+
   async function measure(mode: "full" | "end" | "range" | "save") {
     if (!file) return;
     measuring.current?.abort();
@@ -89,6 +169,7 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
       at(result.start);
       duration(result.duration);
       if (audio.current) audio.current.currentTime = result.start;
+      setClock(result.start);
       say(saving ? "Đã lưu phiên bản" : "Đã đo đoạn đã chọn");
     } catch {
       if (abort.signal.aborted) return;
@@ -102,113 +183,243 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
       if (measuring.current === abort) wait(false);
     }
   }
+
   function play() {
-    if (!audio.current || !data) return;
+    if (!audio.current) return;
     window.dispatchEvent(new Event("stopcoach"));
-    audio.current.currentTime = data.start;
+    if (monoGraph.current?.ctx.state === "suspended") {
+      void monoGraph.current.ctx.resume();
+    }
+    if (data) audio.current.currentTime = data.start;
     void audio.current
       .play()
       .catch(() => say("Trình duyệt không phát được định dạng này."));
   }
+
+  function stopPlayback() {
+    audio.current?.pause();
+    setPlaying(false);
+  }
+
+  function handleFileDrop(e: React.DragEvent) {
+    e.preventDefault();
+    setDragOver(false);
+    if (busy || !input.current) return;
+    if (
+      e.dataTransfer.files.length !== 1 ||
+      !/\.(wav|mp3|flac)$/i.test(e.dataTransfer.files[0].name)
+    ) {
+      say("Kéo một tệp WAV, MP3 hoặc FLAC vào đây.");
+      return;
+    }
+    input.current.files = e.dataTransfer.files;
+    input.current.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  const playProgress =
+    data && data.duration > 0 && playing
+      ? Math.max(0, Math.min(1, (clock - data.start) / data.duration))
+      : -1;
+
   return (
-    <div className="studioMixPage">
-      <div className="studioMixHeader">
-        <div className="studioMixHeaderLeft">
-          <Link className="backPillLink" to="/studio">← Studio</Link>
-          <span className="domainPill mix" aria-hidden="true">ANALYZER</span>
-          <h1 className="studioTitle">Phân tích âm thanh</h1>
-        </div>
-        <p className="analyzeSpecSub">
-          WAV / FLAC / MP3 · tối đa 96 MiB · 300s · 100% cục bộ
-        </p>
-      </div>
+    <div
+      className={"calmMixWorkspace" + (dragOver ? " isDragOver" : "")}
+      onDragOver={(e) => {
+        e.preventDefault();
+        if (!dragOver) setDragOver(true);
+      }}
+      onDragLeave={(e) => {
+        if (e.currentTarget === e.target) setDragOver(false);
+      }}
+      onDrop={handleFileDrop}
+    >
+      {/* Hidden native file input & audio engine (preserves 100% E2E & playback contracts) */}
+      <input
+        className="srOnlyFile"
+        aria-label="Chọn âm thanh"
+        ref={input}
+        type="file"
+        accept=".wav,.flac,.mp3"
+        onChange={(e) => {
+          selectRange(false);
+          renew((n) => n + 1);
+          audio.current?.pause();
+          setPlaying(false);
+          setClock(0);
+          const f = e.target.files?.[0];
+          set(undefined);
+          source("");
+          choose(undefined);
+          at(0);
+          duration(10);
+          say("");
+          if (f && f.size <= 96 * 1024 * 1024 && f.size) choose(f);
+          else say("Tệp trống hoặc quá 96 MiB.");
+        }}
+      />
+      {src && (
+        <audio
+          ref={audio}
+          src={src}
+          preload="metadata"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+          onTimeUpdate={(e) => {
+            const t = e.currentTarget.currentTime;
+            setClock(t);
+            if (data && t >= data.start + data.duration) {
+              e.currentTarget.pause();
+            }
+          }}
+        />
+      )}
 
-      <div className="studioMixDesk">
-        <div className="studioInspectorCol">
-          <fieldset
-            className="room dropAudio studioDropBay"
+      {/* 1. Compact Top Transport & File Bar (~52px) */}
+      <header className="calmMixTransportBar">
+        <div className="calmTransportLeft">
+          <Link className="calmBackBtn" to="/studio">
+            ← Studio
+          </Link>
+          <button
+            type="button"
+            className="calmFilePickBtn"
             disabled={busy}
-            onDragOver={(e) => {
-              e.preventDefault();
-            }}
-            onDrop={(e) => {
-              e.preventDefault();
-              if (busy || !input.current) return;
-              if (
-                e.dataTransfer.files.length !== 1 ||
-                !/\.(wav|mp3|flac)$/i.test(e.dataTransfer.files[0].name)
-              ) {
-                say("Kéo một tệp WAV, MP3 hoặc FLAC vào đây.");
-                return;
-              }
-              input.current.files = e.dataTransfer.files;
-              input.current.dispatchEvent(new Event("change", { bubbles: true }));
-            }}
+            onClick={() => input.current?.click()}
           >
-            <label className="studioDropZoneLabel">
-              <span className="dropTrayGlyph" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 15V4" />
-                  <path d="m7 9 5-5 5 5" />
-                  <path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2" />
-                </svg>
-              </span>
-              <span className="dropPrimaryCopy">{file ? "Kéo thả tệp WAV / FLAC vào đây" : "Thêm tệp"}</span>
-              <span className="dropSubCopy" aria-hidden="true">
-                {file ? file.name : "Kéo thả hoặc bấm để chọn tệp WAV, FLAC, MP3 trên máy"}
-              </span>
-              <input
-                className="srOnlyFile"
-                aria-label="Chọn âm thanh"
-                ref={input}
-                type="file"
-                accept=".wav,.flac,.mp3"
-                onChange={(e) => {
-                  selectRange(false);
-                  renew((n) => n + 1);
-                  audio.current?.pause();
-                  const f = e.target.files?.[0];
-                  set(undefined);
-                  source("");
-                  choose(undefined);
-                  at(0);
-                  duration(10);
-                  say("");
-                  if (f && f.size <= 96 * 1024 * 1024 && f.size) choose(f);
-                  else say("Tệp trống hoặc quá 96 MiB.");
-                }}
-              />
-            </label>
+            <span>{file ? file.name.slice(0, 24) : "Chọn tệp WAV / MP3"}</span>
+          </button>
+          {recentVersions.length > 0 && (
+            <select
+              className="calmRecentSelect"
+              aria-label="Bản đã lưu gần đây"
+              defaultValue=""
+              onChange={(e) => {
+                if (e.target.value)
+                  navigate("/studio/history?b=" + e.target.value);
+              }}
+            >
+              <option value="">Bản gần đây ({recentVersions.length})</option>
+              {recentVersions.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.project} / {v.version}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
 
-            <div className="studioDropStatusBar">
-              <span className="dropFileStatusText" aria-hidden="true">
-                {file
-                  ? `${busy ? "Đang đo" : data ? "Đã đo" : "Đã chọn"} · ${file.name} · ${data ? data.format : `${(file.size / (1024 * 1024)).toFixed(2)} MiB`}`
-                  : "Chưa chọn tệp · WAV / FLAC / MP3 ≤ 96 MiB"}
-              </span>
-              <div className="dropBarActions">
-                {file && (
-                  <>
-                    <button className="cta compactMeasureCta" onClick={() => measure("full")}>
-                      Đo âm thanh
-                    </button>
-                    <button className="compactMeasureBtn" onClick={() => measure("end")}>
-                      Đo 10 giây cuối
-                    </button>
-                  </>
-                )}
-                <button
-                  type="button"
-                  className="changeFileBtn"
-                  onClick={() => input.current?.click()}
-                >
-                  Đổi tệp
-                </button>
+        <div className="calmTransportCenter">
+          <button
+            type="button"
+            className={"calmTransportBtn" + (playing ? " isPlaying" : "")}
+            disabled={!src || (!data && !file)}
+            onClick={playing ? stopPlayback : play}
+          >
+            {data ? "Nghe đoạn đã đo" : playing ? "Đang phát" : "▶ Phát"}
+          </button>
+          <button
+            type="button"
+            className="calmTransportBtn"
+            disabled={!src}
+            onClick={stopPlayback}
+          >
+            Dừng
+          </button>
+
+          <div
+            className="calmCompareToggle"
+            role="group"
+            aria-label="So sánh bản phối"
+          >
+            <button
+              type="button"
+              aria-pressed={!compareRef}
+              onClick={() => setCompareRef(false)}
+            >
+              Bản của tôi
+            </button>
+            <button
+              type="button"
+              aria-pressed={compareRef}
+              onClick={() => setCompareRef(true)}
+            >
+              Tham chiếu
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className={"calmMonoBtn" + (monoCheck ? " isActive" : "")}
+            aria-pressed={monoCheck}
+            onClick={() => applyMonoCheck(!monoCheck)}
+          >
+            Mono Check
+          </button>
+
+          <span className="calmTimeReadout studioMono" aria-hidden="true">
+            {formatClock(clock)} /{" "}
+            {data ? formatClock(data.total) : "00:00.0"}
+          </span>
+        </div>
+
+        <div className="calmTransportRight">
+          {file && (
+            <button
+              type="button"
+              className="calmSecondaryBtn"
+              disabled={busy}
+              onClick={() => measure("end")}
+            >
+              Đo 10 giây cuối
+            </button>
+          )}
+          <button
+            type="button"
+            className="calmPrimaryCta"
+            disabled={busy}
+            onClick={() =>
+              file ? void measure("full") : input.current?.click()
+            }
+          >
+            {busy ? "Đang phân tích…" : file ? "Đo âm thanh" : "Phân tích"}
+          </button>
+        </div>
+      </header>
+
+      {/* 2. Locked 2-Column Pro-Audio Workspace (~65% Stage + 360px AI MixCoach Dock) */}
+      <div className="calmMixGrid">
+        <div className="calmMeasureStage">
+          {/* Inline status / drop & range sub-strip */}
+          {!file ? (
+            <div
+              className="calmDropBanner"
+              role="button"
+              tabIndex={0}
+              onClick={() => input.current?.click()}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  input.current?.click();
+                }
+              }}
+            >
+              <div>
+                <strong>Kéo thả tệp WAV, FLAC hoặc MP3 vào đây</strong>
+                <small>
+                  Tối đa 96 MiB · 300s · Xử lý DSP 100% cục bộ trên máy
+                </small>
               </div>
+              <span className="calmDropHintPill">Chọn tệp</span>
             </div>
-
-            {file && (
-              <div className="tools measureRangeRow">
+          ) : (
+            <fieldset className="calmRangeStrip" disabled={busy}>
+              <span className="calmFileTag studioMono">
+                {data
+                  ? `${data.format} · ${data.start.toFixed(3)}–${(data.start + data.duration).toFixed(3)} s / ${data.total.toFixed(3)} s`
+                  : `${file.name} · ${(file.size / (1024 * 1024)).toFixed(2)} MiB`}
+              </span>
+              <div className="calmRangeInputs">
                 <label>
                   <span>Từ giây</span>
                   <input
@@ -243,117 +454,119 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
                     }}
                   />
                 </label>
-                <button className="compactMeasureBtn" onClick={() => measure("range")}>
+                <button
+                  type="button"
+                  className="calmSecondaryBtn"
+                  onClick={() => measure("range")}
+                >
                   Đo đoạn
                 </button>
               </div>
-            )}
-          </fieldset>
+            </fieldset>
+          )}
 
           {status ? (
-            <p className="analyzeStatusBanner" role="status">{status}</p>
+            <div className="calmStatusRow">
+              <p className="analyzeStatusBanner" role="status">
+                {status}
+              </p>
+              {busy && !status.includes("lưu") && (
+                <button
+                  type="button"
+                  className="calmSecondaryBtn"
+                  onClick={() => {
+                    measuring.current?.abort();
+                    wait(false);
+                    say("Đã hủy đo");
+                  }}
+                >
+                  Hủy đo
+                </button>
+              )}
+            </div>
           ) : (
-            <p className="srOnlyStatus" role="status">{status}</p>
+            <p className="srOnlyStatus" role="status">
+              {status}
+            </p>
           )}
 
-          {busy && !status.includes("lưu") && (
-            <button
-              onClick={() => {
-                measuring.current?.abort();
-                wait(false);
-                say("Đã hủy đo");
-              }}
-            >
-              Hủy đo
-            </button>
-          )}
-          {src && (
-            <audio
-              ref={audio}
-              src={src}
-              preload="metadata"
-              onTimeUpdate={(e) => {
-                if (
-                  data &&
-                  e.currentTarget.currentTime >= data.start + data.duration
-                )
-                  e.currentTarget.pause();
-              }}
-            />
-          )}
+          {/* Centerpiece: Spectrum EQ + Waveform + 1-Row Meter Strip */}
           {data ? (
             <>
-              <div className="measuredClipStrip">
-                <b>
-                  {data.format} · {data.start.toFixed(3)}–
-                  {(data.start + data.duration).toFixed(3)} s /{" "}
-                  {data.total.toFixed(3)} s
-                </b>
-                <div className="tools">
-                  <button onClick={play}>Nghe đoạn đã đo</button>
-                  <button onClick={() => audio.current?.pause()}>Dừng</button>
-                </div>
-              </div>
+              <AudioCharts
+                data={data}
+                playProgress={playProgress}
+                showReference={compareRef}
+              />
               <MeterBridge values={data.metrics} compactLabels />
-              <AudioCharts data={data} />
-              <section className="atelierAnalysisSummaryCard">
-                <h3>{data.title}</h3>
-                <p>{data.evidence}</p>
-                <p>{data.limitation}</p>
-                <p>{data.action}</p>
-                <small>
-                  {data.loudness} LUFS của một đoạn không đại diện toàn bài.
-                </small>
-              </section>
-              <section className="atelierSaveVersionCard">
-                <div className="saveCardHead">
-                  <h3>Lưu số đo</h3>
-                  <Link to="/studio/history">Lịch sử dự án →</Link>
-                </div>
-                <p>
-                  Thư viện giữ tên, số đo và mã kiểm tra tín hiệu. Không lưu tệp
-                  âm thanh.
-                </p>
-                <div className="saveVersionRow">
-                  <label>
-                    Tên dự án
-                    <input
-                      value={project}
-                      maxLength={100}
-                      onChange={(e) => name(e.target.value)}
-                    />
-                  </label>
-                  <label>
-                    Phiên bản
-                    <input
-                      value={version}
-                      maxLength={100}
-                      onChange={(e) => take(e.target.value)}
-                    />
-                  </label>
-                  <button
-                    disabled={busy || !project.trim() || !version.trim()}
-                    onClick={() => measure("save")}
-                  >
-                    Lưu phiên bản
-                  </button>
-                </div>
-              </section>
+              <div className="calmAnalysisBottomRow">
+                <section className="calmSummaryCard">
+                  <div className="calmCardEyebrow">TÓM TẮT TÍN HIỆU</div>
+                  <h3>{data.title}</h3>
+                  <p>{data.evidence}</p>
+                  <p className="calmActionHint">{data.action}</p>
+                  <small>
+                    {data.limitation} · {data.loudness} LUFS của một đoạn không
+                    đại diện toàn bài.
+                  </small>
+                </section>
+
+                <section className="calmSaveCard">
+                  <div className="saveCardHead">
+                    <h3>Lưu số đo phiên bản</h3>
+                    <Link to="/studio/history">Lịch sử dự án →</Link>
+                  </div>
+                  <p>
+                    Chỉ lưu tên và số đo cục bộ để so sánh trước/sau. Không lưu
+                    tệp âm thanh.
+                  </p>
+                  <div className="saveVersionRow">
+                    <label>
+                      Tên dự án
+                      <input
+                        value={project}
+                        maxLength={100}
+                        placeholder="VD: Beat Pop 108"
+                        onChange={(e) => name(e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Phiên bản
+                      <input
+                        value={version}
+                        maxLength={100}
+                        placeholder="VD: v2-eq"
+                        onChange={(e) => take(e.target.value)}
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      className="calmSecondaryBtn"
+                      disabled={busy || !project.trim() || !version.trim()}
+                      onClick={() => measure("save")}
+                    >
+                      Lưu phiên bản
+                    </button>
+                  </div>
+                </section>
+              </div>
             </>
           ) : (
             <StandbyInspectorShell
+              showReference={compareRef}
               status={
                 !file
-                  ? "Chọn tệp WAV/FLAC/MP3 để đo LUFS, Peak và phổ Welch."
+                  ? "Chọn tệp WAV/FLAC/MP3 để đo LUFS, True/Sample Peak và phổ Welch."
                   : busy
-                    ? "Đang đo phổ…"
-                    : "Chọn Đo âm thanh để xem phổ."
+                    ? "Đang đo phổ trên máy…"
+                    : "Bấm Đo âm thanh trên thanh công cụ để xem phổ tần và số đo."
               }
             />
           )}
         </div>
 
-        <div className="studioCoachCol" hidden={busy || custom}>
+        {/* Fixed Right AI MixCoach Dock (~360px) */}
+        <aside className="calmCoachDockCol" hidden={busy || custom}>
           <MixCoach
             lessons={lessons}
             openHistory={search.get("history") === "1"}
@@ -361,9 +574,9 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
             clearAttachment={clearAttachment}
             file={file}
             data={data}
-            stop={() => audio.current?.pause()}
+            stop={stopPlayback}
           />
-        </div>
+        </aside>
       </div>
     </div>
   );

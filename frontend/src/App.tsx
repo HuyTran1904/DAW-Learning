@@ -38,7 +38,6 @@ import {
   AudioLines,
   CalendarDays,
   Drum,
-  SlidersHorizontal,
   Piano,
   ArrowRight,
   ArrowLeft,
@@ -193,29 +192,6 @@ export function App({ store, label }: { store: Store; label: string }) {
               <div className="practiceRouteStage">
                 <h1 id="daily" className="srOnlyPracticeTitle">Luyện tập hằng ngày</h1>
                 <Daily data={data} />
-                <nav className="practiceSubStrip" aria-label="Bài tập khác">
-                  <h3>Bài tập khác</h3>
-                  <div className="practiceSubLinks">
-                    <Link className="row" to="/studio/sound">Phòng nghe nhạc cụ · A/B/X</Link>
-                    <Link className="row" to="/practice/ear">
-                      <AudioLines />
-                      Luyện tai
-                    </Link>
-                    <Link className="row" to="/studio">
-                      <SlidersHorizontal />
-                      Thực hành DAW
-                    </Link>
-                    {listen}
-                    <Link className="row" to="/practice/triad">
-                      <Piano />
-                      Dựng hợp âm Đô trưởng
-                    </Link>
-                    <Link className="row" to="/practice/bass">
-                      <Piano />
-                      Rút ngắn nốt bass
-                    </Link>
-                  </div>
-                </nav>
               </div>
             }
           />

@@ -1,28 +1,21 @@
-import {TeacherControls,Tutor,stopDaily,studyHeader,closeChat} from "./Teacher15";
-import {inCheck} from "./ClapCheck";
-import {useProvider,action,Teaching,Receipt,EvidenceDetails} from "./CloudCoach";
+import { TeacherControls, stopDaily, studyHeader, closeChat } from "./Teacher15";
+import { inCheck } from "./ClapCheck";
+import { useProvider, action } from "./CloudCoach";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CoachBook14 } from "./PracticeMemory";
-import { Inspection14 } from "./Inspection14";
-import { CoachPlayer } from "./CoachPlayer";
-import { ListeningComparison } from "./ListeningComparison";
-import { CoachMemory, blank, type Prefs } from "./CoachMemory";
+import { blank, type Prefs } from "./CoachMemory";
 import { examplePrompt, savedNinth } from "./reviewExample";
-import { RecallPanel, PracticeComparison } from "./RecallPanel";
+import { RecallPanel } from "./RecallPanel";
 import { progressSummary, reviewSchedule } from "./reviewSchedule";
 import { reviewRecall } from "./submissionMetrics";
-import { ReviewBook } from "./ReviewBook";
-import {CoachNotebook} from "./CoachNotebook";
 import type { Advice, Analysis, CoachQuestion, Lesson, StudyCard } from "./models";
 import { Workshops, usePublishedLabs } from "./Workshops";
 import { StudyShelf } from "./StudyShelf";
-import { StudioReview } from "./StudioReview";
 import { practiceGuide, reviewTitle } from "./practiceGuide";
-import { sourceLabel } from "./sourceLabel";
-import { CoachEngineBar } from "./CoachEngineBar";
+import { MixCoachResponse } from "./MixCoachResponse";
+import { MixCoachDrawers } from "./MixCoachDrawers";
 import "./mix.css";
-import "./styles/mix-studio.css";
+import "./styles/mix-calm.css";
 
 type ReviewCard = StudyCard & { chapter?: string; symbol?: string };
 
@@ -33,41 +26,18 @@ const flStarters = [
   ["Tạo nhấn hi-hat", "Đổi lực hi-hat có tạo điểm nhấn khi giữ nguyên lưới?"],
 ] as const;
 
-// Only send known editor names. Legacy free-text preferences stay on this device.
 function mainDaw(value: string): NonNullable<CoachQuestion["daw"]> {
   const label = value.trim().toLowerCase();
-  if (!label || /^(?:fl(?:\s*studio)?|fruity loops)(?:\s*\d[\d.]*)?(?: (?:producer|signature|fruity|all plugins) edition)?$/.test(label))
+  if (
+    !label ||
+    /^(?:fl(?:\s*studio)?|fruity loops)(?:\s*\d[\d.]*)?(?: (?:producer|signature|fruity|all plugins) edition)?$/.test(
+      label,
+    )
+  )
     return "FL Studio";
-  if (/^(?:ableton(?: live)?|live)(?:\s*\d[\d.]*)?$/.test(label)) return "Ableton Live";
+  if (/^(?:ableton(?: live)?|live)(?:\s*\d[\d.]*)?$/.test(label))
+    return "Ableton Live";
   return label === "audacity" ? "Audacity" : "other";
-}
-
-function additionalNote(answer: Advice, note: string) {
-  if ((answer.next_action + " " + answer.verify).includes(note)) return "";
-  if (answer.scope !== "knowledge" || answer.sources?.length !== 1) return note;
-  // Retain the source wording and punctuation of any detail not already on screen.
-  let rest = note.trim();
-  for (const line of [answer.explanation, answer.next_action]) {
-    if (!line || !/[.!?]$/.test(line)) continue;
-    if (rest === line) return "";
-    if (rest.startsWith(line + " ")) rest = rest.slice(line.length).trim();
-    if (rest.endsWith(" " + line)) rest = rest.slice(0, -line.length).trim();
-  }
-  return rest;
-}
-
-function sourceCoverage(answer: Advice, id: string) {
-  if (answer.scope !== "knowledge" || answer.sources?.length !== 1) return;
-  const linked = answer.claims?.filter(
-    (claim) => claim.evidence.length === 1 && claim.evidence[0] === id,
-  );
-  const explained = linked?.some((c) => c.kind === "explanation" && c.text === answer.explanation);
-  const verified = practiceGuide(answer) || linked?.some(
-    (c) => c.kind === "verification" && c.text === answer.verify,
-  );
-  if (explained && verified) return "Giải thích và cách kiểm tra";
-  if (explained) return "Giải thích";
-  if (verified) return "Cách kiểm tra";
 }
 
 function comparisonSteps(answer: Advice) {
@@ -118,31 +88,42 @@ export function MixCoach({
   );
   const [focus, setFocus] = useState(false);
   const [genre, style] = useState("");
-  const [blind,setBlind]=useState(false);
+  const [blind, setBlind] = useState(false);
   const [answer, show] = useState<Advice>();
   const [status, say] = useState("");
   const [busy, wait] = useState(false);
   const responsePanel = useRef<HTMLElement>(null);
   const notice = useRef<HTMLSpanElement>(null);
+
   useLayoutEffect(() => {
     if (ear) return;
-    const node = answer ? responsePanel.current : !busy && status ? notice.current : null;
-    if (!node) return;
-    const rect = node.getBoundingClientRect();
-    const bottom = node.querySelector(".firstAction")?.getBoundingClientRect().bottom ?? rect.bottom;
-    if (rect.top < 68 || bottom > window.innerHeight - 12)
-      node.scrollIntoView({block:"start", behavior:"instant"});
+    const node = answer
+      ? responsePanel.current
+      : !busy && status
+        ? notice.current
+        : null;
+    const scroller = node?.closest(".calmCoachScrollBody");
+    if (node && scroller instanceof HTMLElement) {
+      scroller.scrollTop = Math.max(0, node.offsetTop - 12);
+    }
   }, [answer, busy, ear, status]);
 
   const [rerank, rank] = useState(false);
-  const [model,chooseModel]=useState<NonNullable<CoachQuestion["model"]>>("qwen2.5:0.5b");
-  const [device,place]=useState<NonNullable<CoachQuestion["device"]>>("cpu");
-  const settings=useProvider();
+  const [model, chooseModel] =
+    useState<NonNullable<CoachQuestion["model"]>>("qwen2.5:0.5b");
+  const [device, place] =
+    useState<NonNullable<CoachQuestion["device"]>>("cpu");
+  const settings = useProvider();
   const [override, enable] = useState<boolean>();
-  const local=override ?? (!ear && settings?.provider==="ollama");
-  const [teacher,setTeacher]=useState(false);
-  const [manual,selectManual]=useState(false);
-  const cloud=!manual && !teacher && !ear && !local && settings?.provider==="gemini";
+  const local = override ?? (!ear && settings?.provider === "ollama");
+  const [teacher, setTeacher] = useState(false);
+  const [manual, selectManual] = useState(false);
+  const cloud =
+    !manual &&
+    !teacher &&
+    !ear &&
+    !local &&
+    settings?.provider === "gemini";
   const [version, choose] = useState<File>();
   const [expanded, expand] = useState(false);
   const [aligned, confirm] = useState(false);
@@ -155,9 +136,13 @@ export function MixCoach({
   const daw = editingDaw ? "other" : mainDaw(prefs.daw);
   const [knowledge, readOnly] = useState(false);
   const [selection, setSelection] = useState<ReviewCard>();
-  // The composer owns the active chat ticket while typing hides the tutor panel.
-  const chatTicket=useRef<string|null>(null);
-  const session = useRef<{ previous: string; marker: number[]; symbol?: string; conversation?: CoachQuestion["conversation"] }>({
+  const chatTicket = useRef<string | null>(null);
+  const session = useRef<{
+    previous: string;
+    marker: number[];
+    symbol?: string;
+    conversation?: CoachQuestion["conversation"];
+  }>({
     previous: "",
     marker: [],
   });
@@ -168,6 +153,8 @@ export function MixCoach({
     beat_unit: "",
     first_beat: "",
   });
+  const [showOptions, setShowOptions] = useState(false);
+
   function clearTurn() {
     setSelection(undefined);
     setTurns([]);
@@ -178,6 +165,7 @@ export function MixCoach({
     setMeter({ tempo: "", beats: "", beat_unit: "", first_beat: "" });
   }
   useLayoutEffect(clearTurn, [epoch]);
+
   function forget() {
     advance((n) => n + 1);
     clearAttachment?.();
@@ -195,7 +183,7 @@ export function MixCoach({
     confirm(false);
   }
   function reset(keepPlayer = false, writing = false) {
-    if(!writing)closeChat(chatTicket);
+    if (!writing) closeChat(chatTicket);
     review(undefined);
     pending.current?.abort();
     pending.current = null;
@@ -212,17 +200,28 @@ export function MixCoach({
       pending.current?.abort();
     };
   }, []);
+
   function recall() {
     const q = question
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replaceAll("đ", "d");
-    if (!ear && !file && stats.length &&
-        /\b(?:tu danh gia|lich on|bai tu on)\b/.test(q) &&
-        /\b(?:tien bo|tien trien|thay doi|so sanh|so voi|ket qua|tinh hinh)\b/.test(q) &&
-        !/\d|\b(?:mono|lufs|tep|file|ban thu|midi|giay|bai nop|dap an|bo qua)\b/.test(q)) {
-      const recent = stats.reduce((a, b) => b.days[0].date > a.days[0].date ? b : a);
+    if (
+      !ear &&
+      !file &&
+      stats.length &&
+      /\b(?:tu danh gia|lich on|bai tu on)\b/.test(q) &&
+      /\b(?:tien bo|tien trien|thay doi|so sanh|so voi|ket qua|tinh hinh)\b/.test(
+        q,
+      ) &&
+      !/\d|\b(?:mono|lufs|tep|file|ban thu|midi|giay|bai nop|dap an|bo qua)\b/.test(
+        q,
+      )
+    ) {
+      const recent = stats.reduce((a, b) =>
+        b.days[0].date > a.days[0].date ? b : a,
+      );
       const summary = "Kỹ năng vừa luyện · " + progressSummary(recent);
       say(summary);
       if (recent.topic) review(recent.topic);
@@ -244,8 +243,6 @@ export function MixCoach({
       )
     )
       return false;
-    // "Lời" (lyrics) and "lỗi" (mistake) collapse to the same spelling.
-    // Ignore lyric phrases only for recall, keeping the original prompt intact.
     const recallTerms = q.replace(
       /\b(?:(?:viet|dat|sua|phan|cau|chen) loi|loi (?:bai hat|hat|nhac|verse|bridge|hook|chorus|rap))\b/g,
       " ",
@@ -265,7 +262,10 @@ export function MixCoach({
         ? "Bạn đã chọn cần tập lại vào nhiều ngày nhất ở " +
           frequent
             .filter((s) => s.repeatDays === frequent[0].repeatDays)
-            .map((s) => s.label + " (" + s.repeatDays + "/" + s.days.length + " ngày)")
+            .map(
+              (s) =>
+                s.label + " (" + s.repeatDays + "/" + s.days.length + " ngày)",
+            )
             .join(", ") +
           ". Đây là tự đánh giá. Hãy thử lại trên một đoạn khác."
         : "Chưa đủ lần tự đánh giá để nhận ra lỗi lặp lại. Hãy luyện cùng kỹ năng ở buổi khác rồi ghi lại kết quả."
@@ -280,15 +280,32 @@ export function MixCoach({
     setTurns((t) => [...t.slice(-11), { question, summary }]);
     return true;
   }
-  async function submit(b?: File, shortcut?: string, picked?: ReviewCard, editor?: CoachQuestion["editor_choice"]) {
+
+  async function submit(
+    b?: File,
+    shortcut?: string,
+    picked?: ReviewCard,
+    editor?: CoachQuestion["editor_choice"],
+  ) {
     if (busy || pending.current) return;
-    if(inCheck()){
-      say("Hãy hoàn tất lượt tự kiểm clap hoặc mở hướng dẫn trước khi hỏi Coach.");
+    if (inCheck()) {
+      say(
+        "Hãy hoàn tất lượt tự kiểm clap hoặc mở hướng dẫn trước khi hỏi Coach.",
+      );
       return;
     }
-    const keepPlayer = !!answer?.conversation?.composition && !!answer.clips?.length && !picked && !b && !shortcut;
-    reset(keepPlayer,teacher&&!picked&&!shortcut&&!b);
-    const card = picked ?? (!shortcut && !b && selection?.prompt === question ? selection : undefined);
+    const keepPlayer =
+      !!answer?.conversation?.composition &&
+      !!answer.clips?.length &&
+      !picked &&
+      !b &&
+      !shortcut;
+    reset(keepPlayer, teacher && !picked && !shortcut && !b);
+    const card =
+      picked ??
+      (!shortcut && !b && selection?.prompt === question
+        ? selection
+        : undefined);
     if (!card && !shortcut && !b && recall()) return;
     const prompt = card?.prompt ?? shortcut ?? question;
     const demo = shortcut === "Nghe ví dụ A/B" || !!card?.symbol;
@@ -305,9 +322,15 @@ export function MixCoach({
     say(
       demo
         ? "Đang tạo hai mẫu âm trên máy"
-        : (file && !card && !shortcut && !knowledge ? "Đang đo trên máy · " : "") +
+        : (file && !card && !shortcut && !knowledge
+            ? "Đang đo trên máy · "
+            : "") +
             "Đang tìm nguồn" +
-            (local ? " · Đang xử lý cục bộ" : cloud && !blind && !card && !shortcut ? " · Đang chuẩn bị lời giải thích" : ""),
+            (local
+              ? " · Đang xử lý cục bộ"
+              : cloud && !blind && !card && !shortcut
+                ? " · Đang chuẩn bị lời giải thích"
+                : ""),
     );
     const timer = setTimeout(() => {
       if (pending.current !== abort) return;
@@ -317,14 +340,25 @@ export function MixCoach({
     }, 115000);
     try {
       const body = JSON.stringify({
-        question: card?.symbol ? "Nghe ví dụ A/B" : card ? "ôn kiến thức" : prompt,
-        apply_preview: shortcut === "Áp dụng bản thử" && answer?.preview_revision ?
-          {revision: answer.preview_revision, prompt: previewPrompt.current} : undefined,
+        question: card?.symbol
+          ? "Nghe ví dụ A/B"
+          : card
+            ? "ôn kiến thức"
+            : prompt,
+        apply_preview:
+          shortcut === "Áp dụng bản thử" && answer?.preview_revision
+            ? {
+                revision: answer.preview_revision,
+                prompt: previewPrompt.current,
+              }
+            : undefined,
         goal: prefs.goal || prefs.longTerm,
         level: prefs.level,
         daw: ear ? "" : daw,
         editor_choice: editor,
-        ...(card ? { previous: card.topic, symbol: card.symbol, marker: [] } : session.current),
+        ...(card
+          ? { previous: card.topic, symbol: card.symbol, marker: [] }
+          : session.current),
         ...Object.fromEntries(
           Object.entries(meter)
             .filter(([, v]) => v !== "")
@@ -332,8 +366,14 @@ export function MixCoach({
         ),
         genre: genre || prefs.genre,
         aligned: !!b && aligned,
-        local: local && !demo, model, device, guided: true,
-        cloud:cloud && !blind && !demo && !shortcut && !card ? action(settings) : undefined,
+        local: local && !demo,
+        model,
+        device,
+        guided: true,
+        cloud:
+          cloud && !blind && !demo && !shortcut && !card
+            ? action(settings)
+            : undefined,
         rerank: !ear && rerank && !demo,
         context: ear ? "ear" : "studio",
       });
@@ -364,7 +404,9 @@ export function MixCoach({
         signal: abort.signal,
         headers: {
           "x-classroom": "1",
-          ...(teacher&&!blind&&!demo&&!card&&!shortcut?studyHeader("chat"):{}),
+          ...(teacher && !blind && !demo && !card && !shortcut
+            ? studyHeader("chat")
+            : {}),
           "x-question": encodeURIComponent(body),
         },
         body: new Blob([...(a ? [a] : []), ...(b ? [b] : [])]),
@@ -379,23 +421,39 @@ export function MixCoach({
         result.sources.some((s) => !s.url.startsWith("https://"))
       )
         throw Error();
-      if (!abort.signal.aborted && card?.chapter &&
-          (result.topic !== card.topic || !result.clips.length ||
-            (card.symbol ? result.symbol !== card.symbol || result.clips.length !== 2
-              : result.review_topic !== card.chapter))) {
-        say("Ví dụ này không còn khớp với bài học. Hãy chọn lại chương trong Tìm bài học.");
+      if (
+        !abort.signal.aborted &&
+        card?.chapter &&
+        (result.topic !== card.topic ||
+          !result.clips.length ||
+          (card.symbol
+            ? result.symbol !== card.symbol || result.clips.length !== 2
+            : result.review_topic !== card.chapter))
+      ) {
+        say(
+          "Ví dụ này không còn khớp với bài học. Hãy chọn lại chương trong Tìm bài học.",
+        );
         setSelection(undefined);
         return;
       }
       if (!abort.signal.aborted) {
-        if(result.routing==="restricted"){
+        if (result.routing === "restricted") {
           show(result);
           say("");
           return;
         }
-        if (keepPlayer && result.keep_playing && answer?.conversation?.revision === result.conversation?.revision) {
-          Object.assign(result, {clips: answer.clips, demo_seconds:answer.demo_seconds,
-            preview_revision:answer.preview_revision, style_focus:answer.style_focus, style_solo:answer.style_solo});
+        if (
+          keepPlayer &&
+          result.keep_playing &&
+          answer?.conversation?.revision === result.conversation?.revision
+        ) {
+          Object.assign(result, {
+            clips: answer.clips,
+            demo_seconds: answer.demo_seconds,
+            preview_revision: answer.preview_revision,
+            style_focus: answer.style_focus,
+            style_solo: answer.style_solo,
+          });
         } else {
           if (keepPlayer) window.dispatchEvent(new Event("stopcoach"));
           previewPrompt.current = result.preview_revision ? prompt : "";
@@ -423,24 +481,35 @@ export function MixCoach({
         );
     } finally {
       clearTimeout(timer);
-      if (pending.current === abort) { pending.current = null; wait(false); }
+      if (pending.current === abort) {
+        pending.current = null;
+        wait(false);
+      }
     }
   }
+
   const [rated, setRated] = useState(false);
   const skill = answer?.review_topic || answer?.topic;
   const comparison = answer && comparisonSteps(answer);
-  // When the listening check is already visible, show only the follow-up.
-  const reflection = answer?.verify && !comparison && !answer.lesson11 &&
+  const reflection =
+    answer?.verify &&
+    !comparison &&
+    !answer.lesson11 &&
     answer.reflection?.startsWith(answer.verify + " ")
-    ? answer.reflection.slice(answer.verify.length).trim()
-    : answer?.reflection;
+      ? answer.reflection.slice(answer.verify.length).trim()
+      : answer?.reflection;
   const guide = answer && practiceGuide(answer);
+
   function record(repeat: boolean) {
     if (!skill || rated) return;
     const ninthKey = "ref-ninth-" + answer?.symbol;
-    const example = savedNinth(skill, ninthKey) ? ninthKey
-      : answer?.review_topic && answer.clips?.length && examplePrompt(skill, answer.topic)
-        ? answer.topic : undefined;
+    const example = savedNinth(skill, ninthKey)
+      ? ninthKey
+      : answer?.review_topic &&
+          answer.clips?.length &&
+          examplePrompt(skill, answer.topic)
+        ? answer.topic
+        : undefined;
     setRated(true);
     setPrefs((p) => ({
       ...p,
@@ -448,10 +517,10 @@ export function MixCoach({
         {
           skill,
           example,
-          title: (comparison
-            ? answer?.summary
-            : reviewTitle(answer)
-          )?.slice(0, 64),
+          title: (comparison ? answer?.summary : reviewTitle(answer))?.slice(
+            0,
+            64,
+          ),
           date: Date.now(),
           repeat,
         },
@@ -459,45 +528,250 @@ export function MixCoach({
       ].slice(0, 32),
     }));
   }
-  const [lab,openLab]=useState<string|undefined>(()=> !ear && new URLSearchParams(location.search).get("workshops")==="1" ? "" : undefined);
-  const activeLabs=usePublishedLabs(prefs.attempts.some(a=>a.skill.startsWith("ref-lab-")));
-  const stats = reviewSchedule(prefs.attempts.filter(a=>!a.skill.startsWith("ref-lab-") || activeLabs.includes(a.skill)));
+
+  const [lab, openLab] = useState<string | undefined>(() =>
+    !ear && new URLSearchParams(location.search).get("workshops") === "1"
+      ? ""
+      : undefined,
+  );
+  const activeLabs = usePublishedLabs(
+    prefs.attempts.some((a) => a.skill.startsWith("ref-lab-")),
+  );
+  const stats = reviewSchedule(
+    prefs.attempts.filter(
+      (a) => !a.skill.startsWith("ref-lab-") || activeLabs.includes(a.skill),
+    ),
+  );
   const currentReview = reviewKey && stats.find((s) => s.topic === reviewKey);
-  const openKey=lab ?? (currentReview && currentReview.topic?.startsWith("ref-lab-") ? currentReview.topic.slice(8) : undefined);
+  const openKey =
+    lab ??
+    (currentReview && currentReview.topic?.startsWith("ref-lab-")
+      ? currentReview.topic.slice(8)
+      : undefined);
+
   function chooseCard(card: ReviewCard) {
     removeB();
     void submit(undefined, undefined, card);
   }
+
+  const composerForm = (
+    <form
+      className={"askDesk" + (ear ? "" : " calmDockComposer")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        void submit();
+      }}
+    >
+      {cloud && (
+        <small className="calmCloudNote">
+          Gửi câu hỏi đã lọc tới {settings.model} · ~{settings.estimate}{" "}
+          USD/lượt. <Link to="/profile">Cài đặt</Link>
+        </small>
+      )}
+      {!ear && (
+        <div className="calmModePillsRow">
+          <div className="calmSegPair" role="group" aria-label="Chế độ hỏi">
+            <button
+              type="button"
+              aria-pressed={!knowledge}
+              onClick={() => {
+                reset();
+                setSelection(undefined);
+                readOnly(false);
+              }}
+            >
+              Phân tích bài
+            </button>
+            <button
+              type="button"
+              aria-pressed={knowledge}
+              onClick={() => {
+                removeB();
+                readOnly(true);
+              }}
+            >
+              Hỏi kiến thức
+            </button>
+          </div>
+          <button
+            type="button"
+            className="calmOptionsToggle"
+            aria-expanded={showOptions}
+            onClick={() => setShowOptions((v) => !v)}
+          >
+            {daw === "other" ? "DAW khác" : daw} · Tùy chọn ▾
+          </button>
+        </div>
+      )}
+
+      {!ear && showOptions && (
+        <div className="proMicroConsole calmOptionsTray">
+          <div className="tools microRow">
+            <label className="microField">
+              DAW chính
+              <select
+                value={daw}
+                onChange={(e) => {
+                  reset();
+                  setSelection(undefined);
+                  setTurns([]);
+                  session.current = { previous: "", marker: [] };
+                  setPrefs({ ...prefs, daw: e.target.value });
+                }}
+              >
+                <option>FL Studio</option>
+                <option>Ableton Live</option>
+                <option>Audacity</option>
+                <option value="other">Phần mềm khác</option>
+              </select>
+            </label>
+            {daw === "other" && (
+              <label className="microField">
+                Tên DAW
+                <input
+                  maxLength={120}
+                  value={prefs.daw === "other" ? "" : prefs.daw}
+                  placeholder="Tên trên hồ sơ"
+                  onFocus={() => setEditingDaw(true)}
+                  onBlur={() => setEditingDaw(false)}
+                  onChange={(e) =>
+                    setPrefs({ ...prefs, daw: e.target.value || "other" })
+                  }
+                />
+              </label>
+            )}
+            <label className="microField">
+              Cách giải thích{" "}
+              <select
+                value={prefs.level}
+                onChange={(e) => {
+                  reset();
+                  setPrefs({
+                    ...prefs,
+                    level: e.target.value as Prefs["level"],
+                  });
+                }}
+              >
+                <option value="new">Mới học</option>
+                <option value="basic">Đã biết cơ bản</option>
+                <option value="deep">Đi sâu</option>
+              </select>
+            </label>
+            {!blind && !inCheck() && (
+              <button
+                type="button"
+                aria-pressed={teacher}
+                onClick={() => {
+                  reset();
+                  enable(false);
+                  selectManual(true);
+                  setTeacher(!teacher);
+                }}
+              >
+                Gemini · gia sư
+              </button>
+            )}
+          </div>
+          <div className="tools microRow">
+            <label className="microField growField">
+              Mục tiêu buổi học
+              <input
+                maxLength={120}
+                value={prefs.goal}
+                placeholder="Ví dụ · Giữ bass rõ ở loa mono"
+                onChange={(e) => {
+                  reset();
+                  setPrefs({ ...prefs, goal: e.target.value });
+                }}
+              />
+            </label>
+            <label className="microField">
+              Thể loại (tùy chọn)
+              <input
+                maxLength={60}
+                value={genre}
+                onChange={(e) => {
+                  reset();
+                  session.current.conversation = undefined;
+                  style(e.target.value);
+                }}
+                placeholder={prefs.genre || "Trap / R&B"}
+              />
+            </label>
+          </div>
+        </div>
+      )}
+
+      <div className="proPromptCapsule">
+        <label className="questionBox">
+          <span className="srOnlyFieldLabel">Câu hỏi cho Coach</span>
+          <textarea
+            rows={2}
+            placeholder="Hỏi về mix, EQ hoặc FL Studio… (Enter để gửi)"
+            onKeyDown={(e) => {
+              if (
+                e.key === "Enter" &&
+                !e.shiftKey &&
+                !e.nativeEvent.isComposing
+              ) {
+                e.preventDefault();
+                if (!busy) e.currentTarget.form?.requestSubmit();
+              }
+            }}
+            required
+            maxLength={500}
+            value={question}
+            onChange={(e) => {
+              reset(
+                !!answer?.conversation?.composition && !!answer.clips?.length,
+                teacher,
+              );
+              setSelection(undefined);
+              ask(e.target.value);
+            }}
+          />
+        </label>
+        {busy ? (
+          <button
+            type="button"
+            className="pillCancelBtn"
+            onClick={() => {
+              reset();
+              if (cloud) say("Đã hủy. Lượt đã gửi vẫn có thể tính phí.");
+            }}
+          >
+            Hủy
+          </button>
+        ) : (
+          <button className="proSubmitBtn" type="submit">
+            Hỏi Coach
+          </button>
+        )}
+      </div>
+    </form>
+  );
+
   return (
     <section
       className={
-        "mixCoach studioCoachDesk" +
-        (ear ? "" : " teacherDesk") +
+        "mixCoach calmCoachDock" +
+        (ear ? " isEarCoach" : " teacherDesk") +
         (focus ? " focusMode" : "")
       }
       aria-label="Trợ lý học nhạc"
     >
       <div className="coachTopHeader">
         <div className="coachTitleGroup">
-          <span className="domainPill harmony" aria-hidden="true">
+          <span className="calmDockEyebrow" aria-hidden="true">
             {ear ? "EQ COACH" : "AI MIXCOACH"}
           </span>
-          <h2>{ear ? "Hỏi về bài này" : "AI Coach · Phân tích bài của tôi"}</h2>
-          {!ear && (
-            <span className="coachClipContext">
-              {file
-                ? data
-                  ? `· Đoạn ${data.start.toFixed(3)}s (${data.duration.toFixed(3)}s)`
-                  : `· Bản A: ${file.name.slice(0, 32)}`
-                : "· Sẵn sàng hỏi kiến thức hoặc đo tệp"}
-            </span>
-          )}
+          <h2>{ear ? "Hỏi về bài này" : "AI MixCoach"}</h2>
         </div>
         {!ear && (
           <div className="sessionActions tools">
             <StudyShelf
-              workshops={()=>openLab("")}
-              key={"shelf-"+scope}
+              workshops={() => openLab("")}
+              key={"shelf-" + scope}
               daw={daw === "other" ? "" : daw}
               disabled={busy}
               choose={chooseCard}
@@ -509,7 +783,7 @@ export function MixCoach({
                 ask("");
               }}
             >
-              Cuộc trò chuyện mới
+              Mới
             </button>
             <button
               type="button"
@@ -522,823 +796,224 @@ export function MixCoach({
         )}
       </div>
 
-      {cloud&&<small>Gửi câu hỏi đã lọc và căn cứ tới {settings.model} · dự phòng {settings.estimate} USD/lượt. <Link to="/profile">Cài đặt</Link></small>}
-      <form
-        className="askDesk"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void submit();
-        }}
-      >
-        <div className="proPromptCapsule">
-          <span className="pillWaveGlyph" aria-hidden="true">
-            <svg viewBox="0 0 28 22" fill="none">
-              <line x1="2" y1="10" x2="2" y2="12" stroke="#38bdf8" strokeWidth="1.9" strokeLinecap="round" />
-              <line x1="6" y1="7" x2="6" y2="15" stroke="#38bdf8" strokeWidth="1.9" strokeLinecap="round" />
-              <line x1="10" y1="3" x2="10" y2="19" stroke="#c084fc" strokeWidth="2.1" strokeLinecap="round" />
-              <line x1="14" y1="5" x2="14" y2="17" stroke="#c084fc" strokeWidth="1.9" strokeLinecap="round" />
-              <line x1="18" y1="2" x2="18" y2="20" stroke="#ec4899" strokeWidth="2.1" strokeLinecap="round" />
-              <line x1="22" y1="7" x2="22" y2="15" stroke="#a855f7" strokeWidth="1.9" strokeLinecap="round" />
-              <line x1="26" y1="9.5" x2="26" y2="12.5" stroke="#38bdf8" strokeWidth="1.9" strokeLinecap="round" />
-            </svg>
-          </span>
-          <label className="questionBox">
-            <span className="srOnlyFieldLabel">Câu hỏi cho Coach</span>
-            <textarea
-              rows={2}
-              placeholder="Hỏi về FL Studio · Shift + Enter để xuống dòng"
-              onKeyDown={e=>{
-                if(e.key==="Enter" && !e.shiftKey && !e.nativeEvent.isComposing){
-                  e.preventDefault();
-                  if(!busy)e.currentTarget.form?.requestSubmit();
-                }
-              }}
-              required
-              maxLength={500}
-              value={question}
-              onChange={(e) => {
-                reset(!!answer?.conversation?.composition && !!answer.clips?.length,teacher);
-                setSelection(undefined);
-                ask(e.target.value);
-              }}
-            />
-          </label>
-          {busy ? (
-            <button type="button" className="pillCancelBtn" onClick={()=>{
-              reset();
-              if(cloud)say("Đã hủy. Lượt đã gửi vẫn có thể tính phí.");
-            }}>
-              Hủy
-            </button>
-          ) : (
-            <button className="proSubmitBtn" type="submit">
-              Hỏi Coach
-            </button>
-          )}
-        </div>
+      {ear && composerForm}
 
+      <div className="calmCoachScrollBody">
         {!ear && (
-          <div className="proMicroConsole">
-            <div className="tools microRow">
-              <button
-                type="button"
-                aria-pressed={knowledge}
-                onClick={() => {
-                  removeB();
-                  readOnly(true);
-                }}
-              >
-                Hỏi kiến thức
-              </button>
-              <button
-                type="button"
-                aria-pressed={!knowledge}
-                onClick={() => {
-                  reset();
-                  setSelection(undefined);
-                  readOnly(false);
-                }}
-              >
-                Phân tích bài
-              </button>
-              <label className="microField">
-                DAW chính
-                <select
-                  value={daw}
-                  onChange={(e) => {
-                    reset();
-                    setSelection(undefined);
-                    setTurns([]);
-                    session.current = { previous: "", marker: [] };
-                    setPrefs({ ...prefs, daw: e.target.value });
-                  }}
-                >
-                  <option>FL Studio</option>
-                  <option>Ableton Live</option>
-                  <option>Audacity</option>
-                  <option value="other">Phần mềm khác</option>
-                </select>
-              </label>
-              {daw === "other" && (
-                <label className="microField">
-                  Tên DAW
-                  <input
-                    maxLength={120}
-                    value={prefs.daw === "other" ? "" : prefs.daw}
-                    placeholder="Tên trên hồ sơ"
-                    onFocus={() => setEditingDaw(true)}
-                    onBlur={() => setEditingDaw(false)}
-                    onChange={(e) => setPrefs({ ...prefs, daw: e.target.value || "other" })}
-                  />
-                </label>
-              )}
-              {!blind&&!inCheck()&&<button type="button" aria-pressed={teacher}
-                onClick={()=>{reset();enable(false);selectManual(true);setTeacher(!teacher)}}>Gemini · gia sư</button>}
-              <label className="microField">
-                Cách giải thích{" "}
-                <select
-                  value={prefs.level}
-                  onChange={(e) => {
-                    reset();
-                    setPrefs({
-                      ...prefs,
-                      level: e.target.value as Prefs["level"],
-                    });
-                  }}
-                >
-                  <option value="new">Mới học</option>
-                  <option value="basic">Đã biết cơ bản</option>
-                  <option value="deep">Đi sâu</option>
-                </select>
-              </label>
-            </div>
-
-            <div className="tools microRow">
-              <label className="microField growField">
-                Mục tiêu buổi học
-                <input
-                  maxLength={120}
-                  value={prefs.goal}
-                  placeholder="Ví dụ · Giữ bass rõ ở loa mono"
-                  onChange={(e) => {
-                    reset();
-                    setPrefs({ ...prefs, goal: e.target.value });
-                  }}
-                />
-              </label>
-              <label className="microField">
-                Thể loại (tùy chọn)
-                <input
-                  maxLength={60}
-                  value={genre}
-                  onChange={(e) => {
-                    reset();
-                    session.current.conversation = undefined;
-                    style(e.target.value);
-                  }}
-                  placeholder={prefs.genre || "Trap / R&B"}
-                />
-              </label>
-            </div>
-          </div>
+          <p className="calmDockContextLine studioMono">
+            {file
+              ? data
+                ? `Đang phân tích ${data.start.toFixed(2)}–${(data.start + data.duration).toFixed(2)} s · ${file.name.slice(0, 26)}`
+                : `Tệp: ${file.name.slice(0, 30)} · Sẵn sàng hỏi`
+              : "Chưa nạp tệp · Hỏi kiến thức hoặc kéo WAV vào bên trái"}
+          </p>
         )}
-      </form>
-      {teacher&&!blind&&<TeacherControls stop={()=>{
-        reset();setTeacher(false);
-        void stopDaily().then(()=>say("Đã thu hồi quyền hằng ngày.")).catch(()=>say("Đã dừng tại đây. Chưa xác nhận thu hồi ở máy chủ."));
-      }}/>}
-      {!ear && !file && !focus && daw === "FL Studio" && !turns.length && !busy && !answer && (
-        <div className="flStarters" role="group" aria-label="Bắt đầu với FL Studio">
-          <strong>Bắt đầu với FL Studio</strong>
-          <Link to="/learn/song">Làm bài nhạc đầu tiên →</Link>
-          {flStarters.map(([label, prompt]) => (
-            <button
-              type="button"
-              key={label}
-              onClick={() => {
-                readOnly(true);
-                void submit(undefined, prompt);
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
-      {inCheck()&&<p>Đang tự kiểm tiếng vỗ tay. <Link to="/practice/clap?mode=listen">Quay lại bài nghe hoặc mở hướng dẫn</Link></p>}
-      <span ref={notice} role={status ? "status" : undefined} aria-live="polite" style={{scrollMarginTop: 76}}>
-        {status || (answer && <span className="coachAnnounce">Coach đã trả lời. Xem hướng dẫn bên dưới.</span>)}
-      </span>
-      {!ear && openKey!==undefined && <Workshops key={"workshops-"+scope} initial={openKey} stop={stop}
-        close={()=>{openLab(undefined);review(undefined)}}
-        rate={(lesson,repeat)=>setPrefs(p=>({...p,attempts:[
-          {skill:"ref-lab-"+lesson.id,title:lesson.title,date:Date.now(),repeat},...p.attempts
-        ].slice(0,32)}))}/>}
-      {!ear && openKey===undefined && currentReview && (
-        <RecallPanel key={currentReview.name} item={currentReview} close={() => review(undefined)} choose={(card) => {
-          const example = currentReview.example;
-          const prompt = examplePrompt(card.topic, example);
-          const symbol = savedNinth(card.topic, example);
-          chooseCard(example && prompt
-            ? { ...card, chapter: card.topic, topic: symbol ? card.topic : example, symbol, prompt }
-            : card);
-        }} />
-      )}
-      {answer && (
-        <article
-          ref={responsePanel}
-          className={"auroraCoachReply" + (blind ? " isBlind" : "")}
+
+        {teacher && !blind && (
+          <TeacherControls
+            stop={() => {
+              reset();
+              setTeacher(false);
+              void stopDaily()
+                .then(() => say("Đã thu hồi quyền hằng ngày."))
+                .catch(() =>
+                  say("Đã dừng tại đây. Chưa xác nhận thu hồi ở máy chủ."),
+                );
+            }}
+          />
+        )}
+
+        {inCheck() && (
+          <p className="calmWarnNote">
+            Đang tự kiểm tiếng vỗ tay.{" "}
+            <Link to="/practice/clap?mode=listen">
+              Quay lại bài nghe hoặc mở hướng dẫn
+            </Link>
+          </p>
+        )}
+
+        <span
+          ref={notice}
+          className="calmCoachNotice"
+          role={status ? "status" : undefined}
+          aria-live="polite"
           style={{ scrollMarginTop: 76 }}
         >
-          <div className="coachMetaBar">
-            <span
-              className={
-                "coachScopePill " +
-                (blind
-                  ? "blind"
-                  : (answer.observations ?? []).length > 0
-                    ? "measured"
-                    : answer.scope === "missing"
-                      ? "missing"
-                      : "guided")
-              }
-              aria-hidden="true"
-            >
-              <i className="scopeDot" />
-              {blind
-                ? "CHẾ ĐỘ NGHE MÙ"
-                : (answer.observations ?? []).length > 0
-                  ? "ĐO TRỰC TIẾP TRÊN TỆP"
-                  : answer.scope === "missing"
-                    ? "CẦN THÊM DỮ KIỆN"
-                    : "HƯỚNG DẪN SƯ PHẠM"}
-            </span>
-            <small className="coachModeRightPill">
-              {answer.mode} {answer.model_id}
-              {answer.requested_model && (
-                <small>
-                  {" "}
-                  · Đã chọn {answer.requested_model} · {answer.placement}
-                  {answer.fallback &&
-                    !answer.demo_seconds &&
-                    " · Kiểm tra ollama list, chọn model đã cài hoặc tắt Ollama."}
-                </small>
-              )}
-            </small>
-          </div>
-          {!blind&&!!answer.conversation?.pending?.length&&<p>Còn lại · {answer.conversation.pending.map(t=>({
-            vocal:"độ rõ lời hát",bass:"kick và bass",timing:"độ nhún",section:"chênh lệch giữa các đoạn"
-          })[t]).join(" · ")} <button type="button" disabled={busy} onClick={()=>void submit(undefined,"Còn phần kia thì sao?")}>Tiếp tục ý sau</button></p>}
-          {!blind && answer.lesson11 && <Teaching lesson={answer.lesson11}/>}
-          {prefs.goal && <p>Mục tiêu · {prefs.goal}</p>}
-          {answer.lesson11 ? <details><summary>Hướng dẫn tại máy</summary>{answer.summary}</details> : <h3>{answer.summary}</h3>}
-          {answer.first_song && <Link className="cta" to={"/learn/song"+(answer.song_style?"?style="+answer.song_style:"")}>Làm bài nhạc đầu tiên →</Link>}
-          {answer.lesson11 ? null : comparison ? (
-            <div
-              className="coachComparison"
-              aria-label="So sánh từng công cụ"
-              role="group"
-            >
-              {comparison.map(({ source, explanation, action, check }) => (
-                <div key={source.id}>
-                  <h4>
-                    <a href={source.url} target="_blank" rel="noreferrer">
-                      {source.title} ↗
-                    </a>
-                  </h4>
-                  <p>{explanation}</p>
-                  <small>Thử trong dự án</small>
-                  <p className="firstAction">{action}</p>
-                  <small>Nghe và kiểm tra</small>
-                  <p>{check}</p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <>
-              {answer.scope !== "missing" && (
-                <div className="atelierActionHeader">
-                  <small>
-                    HÀNH ĐỘNG TRONG {daw === "other" ? "DAW" : daw.toUpperCase()}
-                  </small>
-                </div>
-              )}
-              <div className="atelierKeycapActionRow">
-                {!blind && answer.scope !== "missing" && daw === "FL Studio" &&
-                  /\b(?:F[4-9]|Ctrl\+[ADCVX])\b/i.test(answer.next_action) && (
-                  <span className="flKeycapsCol" aria-hidden="true">
-                    {[...new Set(answer.next_action.match(/\b(?:F[4-9]|Ctrl\+[ADCVX])\b/gi))].map(key=>
-                      <kbd key={key}>{key}</kbd>)}
-                  </span>
-                )}
-                <p className="firstAction">
-                  {blind
-                    ? "Nghe lần lượt A, B và X. Chọn mẫu giống X trước khi xem lời giải."
-                    : answer.style_focus
-                      ? answer.mix_prompt
-                      : answer.next_action}
-                </p>
-              </div>
-              {teacher&&!blind&&<Tutor key={answer.teacher15?.id??"none"} ticket={answer.teacher15} chat={chatTicket}/>}
-              {answer.explanation && (
-                <div className="atelierEvidenceBox">
-                  <small className="evidenceEyebrow" aria-hidden="true">
-                    {answer.observations?.length?"BẰNG CHỨNG ĐO & GIỚI HẠN ÂM HỌC":"GIẢI THÍCH"}
-                  </small>
-                  <p>{answer.explanation}</p>
-                  {!!(answer.limitations ?? []).length && (
-                    <small className="evidenceLimitPreview" aria-hidden="true">
-                      Giới hạn: {answer.limitations![0]}
-                    </small>
-                  )}
-                </div>
-              )}
-            </>
-          )}
-          {(answer.listen_window ?? []).length > 0 && (
-            <b>
-              Nghe tại mốc ·{" "}
-              {(answer.listen_window ?? []).map((n) => n.toFixed(3)).join("–")}{" "}
-              s
-            </b>
-          )}
-          {answer.conversation?.subject === "compose" && answer.conversation.composition && (
-            <div className="tools">
-              <strong>{answer.conversation.composition.key}{answer.conversation.composition.mode==="major"?" trưởng":"m"} · {answer.conversation.composition.tempo} BPM · {answer.conversation.composition.bars} ô</strong>
-              {!!answer.preview_revision && !blind && <>
-                <button disabled={busy} type="button" onClick={()=>void submit(undefined,"Áp dụng bản thử")}>Áp dụng bản thử</button>
-                <button disabled={busy} type="button" onClick={()=>void submit(undefined,"Giữ bản hiện tại")}>Bỏ bản thử</button>
-              </>}
-              {!answer.preview_revision && <button type="button" onClick={() => {
-                setPrefs(p=>({...p,loop:answer.conversation?.composition ?? undefined}));
-                say("Đã thêm vòng vào bản nháp. Bấm Lưu mục tiêu và bài ôn trong Ghi nhớ trên máy để giữ cho buổi sau.");
-              }}>Thêm vòng vào bản nháp</button>}
-              {answer.conversation.undo && <button type="button" onClick={() => void submit(undefined,"Hoàn tác")}>Hoàn tác thay đổi</button>}
-              {!blind && answer.clips?.map((clip,i)=>clip.midi && clip.revision===(answer.preview_revision||answer.conversation?.revision) && (
-                <a key={clip.name} download={`loop-${i?"B":"A"}.mid`} href={`data:audio/midi;base64,${clip.midi}`}>
-                  Tải MIDI {i?"B":"A"} · {clip.harmony?.length} ô
-                </a>
-              ))}
-            </div>
-          )}
-          {answer.conversation?.subject==="compose" && answer.conversation.composition?.style &&
-            answer.conversation.composition.bars>=2 && (
-            <div className="tools styleLessons" role="group" aria-label="Chọn cách nghe">
-              <strong>{answer.style_focus ? "Nghe cách phối" : "Nghe hòa âm"}</strong>
-              <button type="button" onClick={()=>void submit(undefined,"Nghe thử")}>Nghe hòa âm</button>
-              {(answer.conversation.composition.style==="Trap" ? ["Cụm hi-hat","Nhấn nhẹ","Khoảng trống"] :
-                ["Modern Pop","Pop Ballad"].includes(answer.conversation.composition.style) ? ["Điểm vào hook","Đón phách","Chừa chỗ"] :
-                ["Xếp bè","Nốt màu","Rải hợp âm"]).map((name,i)=>(
-                <button type="button" key={name} aria-pressed={answer.style_focus===i+1}
-                  onClick={()=>void submit(undefined,"Nghe cách phối "+(i+1))}>{name}</button>))}
-              {!!answer.style_focus && <button type="button" onClick={()=>void submit(undefined,
-                "Nghe cách phối "+answer.style_focus+(answer.style_solo?"":" riêng"))}>
-                {answer.style_solo?"Trở lại bản phối":"Nghe riêng lớp đang học"}</button>}
-            </div>
-          )}
-          {answer.mix_prompt && !answer.demo_seconds && (
-            <div className="tools">
-              <button type="button" onClick={() => void submit(undefined, "Nghe ví dụ A/B")}>
-                Nghe ví dụ A/B
-              </button>
-              <small>Hai mẫu âm tổng hợp trên máy · Không cần plugin</small>
-            </div>
-          )}
-          {answer.demo_seconds && (
-            <b>
-              {answer.mix_prompt
-                ? "So sánh hai âm tổng hợp"
-                : answer.clips?.[0]?.grid
-                  ? "Nghe và gõ theo"
-                  : answer.clips?.[0]?.score
-                    ? "Nghe từng bè"
-                    : "Âm minh họa từ ký hiệu"}
-              {" · "}{Number(answer.demo_seconds?.toFixed(2))} giây mỗi lượt
-            </b>
-          )}
-          {answer.mix_prompt && answer.demo_seconds && answer.clips?.length === 2 ? (
-            <ListeningComparison
-              key={[answer.topic, answer.symbol, answer.preview_revision, answer.conversation?.revision, answer.style_focus, answer.style_solo].join('/')}
-              prompt={answer.style_focus ? "Chuyển A/B tại cùng vị trí. Tự mô tả điểm khác trước khi xem cách làm." : answer.mix_prompt}
-              onBlind={setBlind}
-              revealText={answer.style_focus ? answer.next_action : undefined}
-              clips={answer.clips}
-              range={[0, answer.demo_seconds]}
-              stop={stop}
-              say={say}
-            />
-          ) : !!answer.clips?.length && (
-            <CoachPlayer
-              key={answer.conversation?.revision}
-              clips={answer.clips}
-              range={
-                answer.demo_seconds
-                  ? [0, answer.demo_seconds]
-                  : (answer.listen_window ?? [])
-              }
-              stop={stop}
-              say={say}
-            />
-          )}
-          {!!(answer.observations ?? []).length && (
-            <details
-              open={(answer.observations ?? []).some((o) =>
-                o.id.startsWith("B."),
-              )}
-            >
-              <summary>Vì sao? · Số đo trên tệp</summary>
-              {(answer.observations ?? []).map((o) => {
-                const base = o.id.startsWith("B.")
-                  ? (answer.observations ?? []).find(
-                      (a) => a.id === "A." + o.id.slice(2),
-                    )
-                  : undefined;
-                return (
-                  <p key={o.id}>
-                    {o.metric} ·{" "}
-                    <b>
-                      {o.value == null
-                        ? "Không xác định"
-                        : Number(o.value.toFixed(5)) + " " + o.unit}
-                    </b>{" "}
-                    {base?.value != null && o.value != null
-                      ? " Δ " +
-                        (o.value - base.value).toFixed(5) +
-                        " " +
-                        (o.unit === "%" ? "điểm %" : o.unit)
-                      : ""}{" "}
-                    · {o.start.toFixed(3)}–{o.end.toFixed(3)} s
-                  </p>
-                );
-              })}
-            </details>
-          )}
-          {!ear && answer.scope === "missing" && !!answer.choices?.length && (
-            <div className="tools" role="group" aria-label={answer.topic === "choose-editor"
-              ? "Chọn phần mềm cho câu này"
-              : answer.topic === "transfer-fl" ? "Chọn nội dung muốn chuyển từ FL Studio"
-              : ["choose-editor-fl","choose-trim","export-help"].includes(answer.topic ?? "") ? "Chọn thao tác cần làm"
-              : answer.choices.length === 1 ? "Chọn bài theo công cụ" : "Chọn nội dung cần ghi"}>
-              {answer.choices.map((choice) => (
-                <button
-                  key={choice}
-                  type="button"
-                  onClick={() => {
-                    if (answer.topic !== "choose-editor") return void submit(undefined, choice);
-                    if (choice === "FL Studio" || choice === "Audacity" || choice === "Ableton Live")
-                      void submit(undefined, question, undefined, choice);
-                  }}
-                >
-                  {choice}
-                </button>
-              ))}
-            </div>
-          )}
-          {!!answer.style_focus && !blind && <details>
-            <summary>Đối chiếu với Piano roll sau khi nghe</summary>
-            <p>{answer.next_action}</p>
-          </details>}
-          {!answer.lesson11 && !comparison && answer.verify && (
-            <>
-              {answer.symbol && !answer.demo_seconds && <small>Tự kiểm tra với bài tập gốc trong DAW</small>}
-              <p>{answer.verify}</p>
-            </>
-          )}
-          {!ear && skill && answer.scope !== "missing" && (
-            <div className="tools">
-              {[
-                "Giải thích đơn giản hơn",
-                "Tại sao lại như vậy?",
-                "Ngày mai em nên học gì?",
-              ].map((x) => (
-                <button
-                  type="button"
-                  key={x}
-                  onClick={() => {
-                    reset();
-                    setSelection(undefined);
-                    ask(x);
-                  }}
-                >
-                  {x}
-                </button>
-              ))}
-            </div>
-          )}
-          {!blind && answer.cloud && <Receipt audit={answer.cloud}/>}
-          {!blind && answer.cloud?.status==="fallback" && !version && ["busy","timeout","network","http_429","http_503"].includes(answer.cloud.reason??"") &&
-            <button type="button" disabled={busy} onClick={()=>void submit()}>Thử lại · có thể tính phí</button>}
-          {!blind && !!answer.trace12?.length && <EvidenceDetails steps={answer.trace12}
-            sources={answer.sources} limit={answer.limitations?.[0]} check={answer.verify}/>}
-          {!answer.cloud && answer.inference && <details className="inference">
-            <summary>{{off:"Ollama tắt",rules:"Đã dùng quy tắc",ask:"Cần hỏi lại",applied:"AI đã hỗ trợ",fallback:"Đã quay về ngoại tuyến"}[answer.inference.status ?? 'off']}</summary>
-            <small>{answer.inference.calls} lần suy luận · {answer.inference.elapsed_ms} ms · {answer.inference.input_tokens} token vào · {answer.inference.output_tokens} token ra</small>
-            <p>{answer.inference.received} {answer.inference.device} · {answer.inference.applied_field || answer.inference.reason}</p>
-            <code style={{overflowWrap:"anywhere"}}>{answer.inference.request_id} {answer.inference.digest}</code>
-          </details>}
-          {!answer.cloud && !cloud && !teacher && <small>Gemini tắt · </small>}
-          {answer.retrieval && <small>Tra cứu trên máy · {answer.retrieval === "Agent 12" ? "kiểm tra và tìm bổ sung" : answer.retrieval === "Graph 12" ? "liên kết bài học" : answer.retrieval}</small>}
-          {answer.fallback && <p role="status">{answer.fallback}</p>}
-          {!blind && !answer.first_song && answer.scope==="knowledge" && <StudyLink source={answer.sources?.[0]?.id.split(":")[0]}/>}
-          {!blind && answer.practice13 && <Link to={"/learn/self/"+answer.practice13.id}>Tự luyện · {answer.practice13.goal}</Link>}
-          {reflection && <p className="coachFollowUp"><strong>{reflection}</strong></p>}
-          {!blind && answer.practice && (
-            <details>
-              <summary>Bài tập và lịch ôn</summary>
-              {guide ? (
-                <dl className="practiceGuide">
-                  <dt>Thử trong DAW</dt>
-                  <dd>{guide.task}</dd>
-                  <dt>Tự kiểm tra</dt>
-                  <dd>{guide.check}</dd>
-                  {guide.mistake && (
-                    <>
-                      <dt className="exerciseWarning">Lỗi dễ gặp</dt>
-                      <dd>{guide.mistake}</dd>
-                    </>
-                  )}
-                </dl>
-              ) : (
-                <p>
-                  {answer.scope === "knowledge" && answer.next_action.includes(answer.practice)
-                    ? "Thử lại trên một đoạn khác. Trước khi làm, dự đoán điều sẽ thay đổi rồi so với kết quả."
-                    : answer.practice}
-                </p>
-              )}
-              <button
-                onClick={() => {
-                  const date = new Date();
-                  date.setDate(date.getDate() + 1);
-                  setPrefs({
-                    ...prefs,
-                    review: (
-                      date.toLocaleDateString("vi-VN") +
-                      " · " +
-                      (answer.scope === "knowledge" &&
-                      answer.practice &&
-                      !answer.verify.includes(answer.practice)
-                        ? guide?.task ?? answer.practice
-                        : answer.next_action)
-                    ).slice(0, 220),
-                  });
-                  say("Đã điền bài ôn. Mở Ghi nhớ trên máy để lưu.");
-                }}
-              >
-                Hẹn ôn ngày mai
-              </button>
-            </details>
-          )}
-          {!ear && skill && answer.scope !== "missing" && (
-            <details>
-              <summary>Tự đánh giá sau khi luyện</summary>
-              <p>
-                Chọn sau khi nghe lại. Mỗi lượt chỉ ghi một lần, không cấp XP.
-              </p>
-              <div className="tools">
-                <button disabled={rated} onClick={() => record(true)}>
-                  Cần tập lại
-                </button>
-                <button disabled={rated} onClick={() => record(false)}>
-                  Đã tự kiểm tra
-                </button>
-              </div>
-              {rated && <small>Đã ghi vào lịch ôn trong phiên.</small>}
-            </details>
-          )}
-          {(answer.missing_inputs ?? [])
-            .filter((m) => m !== answer.next_action)
-            .map((m) => (
-              <p key={m}>{m}</p>
+          {status ||
+            (answer && (
+              <span className="coachAnnounce">
+                Coach đã trả lời. Xem hướng dẫn bên dưới.
+              </span>
             ))}
-          <details open>
-            <summary>Nguồn và giới hạn</summary>
-            {(answer.limitations ?? []).map((l) => (
-              <p key={l}>{l}</p>
-            ))}
-            {(answer.sources ?? []).map((s) => {
-              const coverage = sourceCoverage(answer, s.id);
-              const note = additionalNote(answer, s.note);
-              return (
-                <p key={s.id}>
-                  {coverage && <small className="sourceCoverage">{coverage}</small>}
-                  <a href={s.url} target="_blank" rel="noreferrer">
-                    {sourceLabel(s)}
-                  </a>
-                  {s.revision && <small className="sourceRevision">
-                    {s.applicability} · Bản mục {s.revision} · {s.checked ? "Ghi nhận "+s.checked : "Thiếu ngày kiểm"}
-                  </small>}
-                  {note && (
-                    <span className="sourceNote">
-                      {answer.topic?.startsWith("ref-minor-") && "Ví dụ gốc trong bài học · "}
-                      {answer.topic?.startsWith("ref-beats-") && "Thử thêm với cặp tần số khác · "}
-                      {note}
-                    </span>
-                  )}
-                </p>
+        </span>
+
+        {!ear && openKey !== undefined && (
+          <Workshops
+            key={"workshops-" + scope}
+            initial={openKey}
+            stop={stop}
+            close={() => {
+              openLab(undefined);
+              review(undefined);
+            }}
+            rate={(lesson, repeat) =>
+              setPrefs((p) => ({
+                ...p,
+                attempts: [
+                  {
+                    skill: "ref-lab-" + lesson.id,
+                    title: lesson.title,
+                    date: Date.now(),
+                    repeat,
+                  },
+                  ...p.attempts,
+                ].slice(0, 32),
+              }))
+            }
+          />
+        )}
+
+        {!ear && openKey === undefined && currentReview && (
+          <RecallPanel
+            key={currentReview.name}
+            item={currentReview}
+            close={() => review(undefined)}
+            choose={(card) => {
+              const example = currentReview.example;
+              const prompt = examplePrompt(card.topic, example);
+              const symbol = savedNinth(card.topic, example);
+              chooseCard(
+                example && prompt
+                  ? {
+                      ...card,
+                      chapter: card.topic,
+                      topic: symbol ? card.topic : example,
+                      symbol,
+                      prompt,
+                    }
+                  : card,
               );
-            })}
-          </details>
-          {answer.lesson_id && (
-            <Link to={"/learn/" + answer.lesson_id}>Mở bài liên quan →</Link>
-          )}
-        </article>
-      )}
-      {!ear && !blind && !focus && (
-        <div className="coachDrawersGrid">
-          <Inspection14 key={JSON.stringify(["inspection",scope,prefs.goal,prefs.level,genre,epoch])} stop={stop} teacher={teacher}/>
-          <CoachBook14 key={"book"+scope}/>
-          <CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>
-        </div>
-      )}
-      {!ear && !blind && !focus && (
-        <CoachEngineBar
+            }}
+          />
+        )}
+
+        {answer ? (
+          <MixCoachResponse
+            responsePanel={responsePanel}
+            answer={answer}
+            blind={blind}
+            busy={busy}
+            cloud={cloud}
+            teacher={teacher}
+            ear={ear}
+            daw={daw}
+            prefs={prefs}
+            question={question}
+            rated={rated}
+            skill={skill}
+            version={version}
+            comparison={comparison}
+            reflection={reflection}
+            guide={guide}
+            chatTicket={chatTicket}
+            submit={submit}
+            setBlind={setBlind}
+            setPrefs={setPrefs}
+            setSelection={setSelection}
+            reset={reset}
+            ask={ask}
+            say={say}
+            record={record}
+            stop={stop}
+          />
+        ) : (
+          !ear &&
+          !focus &&
+          !busy && (
+            <div className="calmEmptyCoachGuide">
+              <p className="calmGuideLead">
+                {file
+                  ? "Bấm Hỏi Coach bên dưới để kiểm tra pha mono, độ đục Low-Mid hoặc cân bằng kick/bass trên tệp vừa nạp."
+                  : "Đặt câu hỏi trực tiếp về mix, EQ hoặc chọn một tình huống FL Studio nhanh:"}
+              </p>
+              {!file && daw === "FL Studio" && !turns.length && (
+                <div
+                  className="flStarters"
+                  role="group"
+                  aria-label="Bắt đầu với FL Studio"
+                >
+                  {flStarters.map(([label, prompt]) => (
+                    <button
+                      type="button"
+                      key={label}
+                      onClick={() => {
+                        readOnly(true);
+                        void submit(undefined, prompt);
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                  <Link className="calmStarterLink" to="/learn/song">
+                    Làm bài nhạc đầu tiên →
+                  </Link>
+                </div>
+              )}
+            </div>
+          )
+        )}
+
+        <MixCoachDrawers
+          ear={ear}
+          blind={blind}
+          focus={focus}
+          scope={scope}
+          epoch={epoch}
+          busy={busy}
+          file={file}
+          data={data}
+          knowledge={knowledge}
+          genre={genre}
           teacher={teacher}
           local={local}
           rerank={rerank}
           model={model}
           device={device}
-          onToggleLocal={(checked) => {
-            reset();
-            enable(checked);
+          prefs={prefs}
+          openHistory={openHistory}
+          lessons={lessons}
+          turns={turns}
+          stats={stats}
+          meter={meter}
+          expanded={expanded}
+          version={version}
+          aligned={aligned}
+          bInput={bInput}
+          stop={stop}
+          reset={reset}
+          enable={enable}
+          rank={rank}
+          chooseModel={chooseModel}
+          place={place}
+          setPrefs={setPrefs}
+          forget={forget}
+          clearTurn={clearTurn}
+          resumeLoop={(composition) => {
+            clearTurn();
+            session.current.conversation = { subject: "compose", composition };
+            void submit(undefined, "Quay lại hợp âm");
           }}
-          onToggleRerank={(checked) => {
-            reset();
-            rank(checked);
-          }}
-          onChangeModel={(m) => {
-            reset();
-            chooseModel(m);
-          }}
-          onChangeDevice={(d) => {
-            reset();
-            place(d);
-          }}
-          onApplyPreset40={() => {
-            reset();
-            chooseModel("qwen2.5:0.5b");
-            place("cpu");
-            rank(false);
-          }}
+          setMeter={setMeter}
+          review={review}
+          expand={expand}
+          removeB={removeB}
+          chooseB={choose}
+          confirmAligned={confirm}
+          submitB={submit}
         />
-      )}
-      <div hidden={focus} className="coachPanels">
-        {!ear && (
-          <div className="memoryBox">
-            <CoachMemory
-              prefs={prefs}
-              openHistory={openHistory}
-              resumeLoop={(composition) => {
-                clearTurn();
-                session.current.conversation = {subject:"compose",composition};
-                void submit(undefined,"Quay lại hợp âm");
-              }}
-              change={(p) => {
-                reset();
-                setPrefs(p);
-              }}
-              forget={forget}
-            />
-          </div>
-        )}
-        {!ear && (
-          <StudioReview
-            key={"review-"+scope}
-            genre={genre || prefs.genre}
-            stop={stop}
-            history={prefs.submissions}
-            add={(row) =>
-              setPrefs((p) => ({ ...p, submissions: [row, ...p.submissions] }))
-            }
-          />
-        )}
-        {file && !knowledge && (
-          <details key={"meter" + scope}>
-            <summary>Đo theo ô nhịp · tempo cố định</summary>
-            <p>
-              Điền đủ bốn ô khi hỏi theo ô nhịp. Khoảng ô 3 đến 5 bao gồm cả ô
-              5.
-            </p>
-            <div className="tools">
-              {(["tempo", "beats", "beat_unit", "first_beat"] as const).map(
-                (key, i) => (
-                  <label key={key}>
-                    {
-                      [
-                        "BPM nốt đen",
-                        "Tử số nhịp",
-                        "Mẫu số nhịp",
-                        "Đầu ô 1 (giây)",
-                      ][i]
-                    }
-                    <input
-                      type="number"
-                      step={i === 0 || i === 3 ? "any" : 1}
-                      min={i === 3 ? 0 : 1}
-                      value={meter[key]}
-                      onChange={(e) => {
-                        reset();
-                        setMeter({ ...meter, [key]: e.target.value });
-                      }}
-                    />
-                  </label>
-                ),
-              )}
-            </div>
-          </details>
-        )}
       </div>
-      {!ear && !focus && (
-        <div className="studyPlan">
-          {turns.length > 0 && (
-            <details>
-              <summary>Lịch sử phiên · {turns.length}</summary>
-              {turns.map((t, i) => (
-                <div key={i}>
-                  <b>{t.question}</b>
-                  <p>{t.summary}</p>
-                </div>
-              ))}
-            </details>
-          )}
-          {prefs.submissions.length > 0 && (
-            <ReviewBook
-              key={scope}
-              entries={prefs.submissions}
-              lessons={lessons}
-              update={(submissions) => setPrefs((p) => ({ ...p, submissions }))}
-              plan={(review) => setPrefs((p) => ({ ...p, review }))}
-            />
-          )}
-          {stats.length > 0 && (
-            <details>
-              <summary>Lịch ôn · {stats.length} kỹ năng</summary>
-              <p>
-                Tối đa 32 lượt gần nhất. Mỗi ngày lấy lần tự đánh giá cuối cùng
-                để so sánh. Lưu hồ sơ để xem lại sau.
-              </p>
-              {stats.map((s) => (
-                <div className="scheduledLesson" key={s.name}>
-                  <p>{s.label} · cần tập lại {s.repeat}/{s.count} lần · ôn{" "}
-                    {new Date(s.due).toLocaleDateString("vi-VN")}</p>
-                  {s.days.length > 1 && <PracticeComparison key={scope} item={s} />}
-                  {s.topic && <button type="button" disabled={busy}
-                    aria-label={"Ôn ngay · " + s.label}
-                    onClick={() => { reset(); review(s.topic); }}>Ôn ngay</button>}
-                </div>
-              ))}
-              <button
-                type="button"
-                onClick={() => { review(undefined); setPrefs({ ...prefs, attempts: [] }); }}
-              >
-                Xóa lịch ôn trong phiên
-              </button>
-            </details>
-          )}
-        </div>
-      )}
-      {file && !knowledge && (
-        <details
-          key={epoch + "-" + scope}
-          onToggle={(e) => {
-            expand(e.currentTarget.open);
-            if (!e.currentTarget.open) removeB();
-          }}
-        >
-          <summary>Đo lại bản B</summary>
-          <p>
-            So sánh A/B · Xuất cùng vùng Playlist và cùng tempo, giữ khoảng lặng
-            đầu. Chỉ thay một yếu tố.
-          </p>
-          {expanded && (
-            <label>
-              Chọn bản B
-              <input
-                ref={bInput}
-                type="file"
-                accept=".wav,.flac,.mp3"
-                onChange={(e) => {
-                  reset();
-                  choose(e.target.files?.[0]);
-                  confirm(false);
-                }}
-              />
-            </label>
-          )}
-          <label>
-            <input
-              type="checkbox"
-              checked={aligned}
-              onChange={(e) => {
-                reset();
-                confirm(e.target.checked);
-              }}
-            />{" "}
-            Tôi đã căn cùng mốc
-          </label>
-          {version && (
-            <button type="button" onClick={removeB}>
-              Bỏ B · {version.name.slice(0, 32)}
-            </button>
-          )}
-          <button
-            disabled={busy || !expanded || !version || !aligned}
-            onClick={() => submit(version)}
-          >
-            Đối chiếu tại mốc A
-          </button>
-        </details>
-      )}
+
+      {!ear && composerForm}
     </section>
   );
-}
-
-function StudyLink({source}:{source?:string}){
-  const next:Record<string,[string,string]>={
-    "rb-voicing":["rnb","Dẫn bè R&B"],
-    "fl-velocity":["trap","Hi-hat Trap · tách lực và nhịp"],
-    "fl-swing-mix":["trap","Hi-hat Trap · giữ độ nhún"],
-    "pop-verse":["pop","Pop · mốc vào hook"]
-  };
-  const path=source&&next[source];
-  return path?<Link className="studyLink" to={"/learn/song?style="+path[0]}>Thử 4 ô · {path[1]} →</Link>:null;
 }

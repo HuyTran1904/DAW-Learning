@@ -1,10 +1,11 @@
 import { useEffect, useState, useRef } from "react";
-import { Link, useBlocker } from "react-router-dom";
+import { Link, useBlocker, useLocation } from "react-router-dom";
 import { request } from "./http";
 import type {
   PieceData,
   PieceBar,
   PieceTake,
+  PracticeClip,
   Notebook,
   WaveProof,
   WorkLog,
@@ -16,6 +17,8 @@ import { render, usePlayer } from "./audio";
 import { saveBlob } from "./song";
 import { wave24 } from "./pcm10";
 import { answers, idea } from "./work16";
+import { PhraseTools } from "./PhraseTools";
+import { ProjectSteps } from "./ProjectSteps";
 
 function wave(d: PieceData) {
   return wave24([render(arrangePiece(d), 44100)], 44100);
@@ -45,9 +48,16 @@ function Editor({
   const [tab, show] = useState("Lưới"),
     [message, say] = useState("");
   const strip = useRef<HTMLDivElement>(null);
+  const excerpt = useRef({ from: 0, size: 16 });
   const block = useBlocker(busy || dirty);
   const p = usePlayer((id, pos) => {
-    const i = id === "Ô" ? d.cursor : Math.floor(pos * 16);
+    const { from, size } =
+      id === "Ô" || id === "Thử"
+        ? { from: d.cursor, size: 1 }
+        : id === "A" || id === "B" || /^V\d+$/.test(id)
+          ? { from: 0, size: 16 }
+          : excerpt.current;
+    const i = from + Math.min(size - 1, Math.floor(pos * size));
     const current = strip.current?.querySelector("[data-here]");
     if (current !== strip.current?.children[i]) {
       current?.removeAttribute("data-here");
@@ -59,6 +69,15 @@ function Editor({
   const take = rows[view];
   const firstGap = take?.evidence.find((x) => !x.observed);
   const bar = d.bars[d.cursor];
+  const location = useLocation();
+  const incoming = location.state?.transfer as
+    { clip: PracticeClip; book: Notebook } | undefined;
+  const resume = useRef(
+    location.state?.pieceResume as
+      { revision: number; cursor: number; stage: number } | undefined,
+  );
+  const [done, finish] = useState(false);
+  const [undo, remember] = useState<PieceData[]>([]);
   function accept(all: PieceTake[]) {
     setRows(all);
     look(Math.max(0, all.length - 1));
@@ -67,7 +86,28 @@ function Editor({
   }
   useEffect(() => {
     request<PieceTake[]>("foundation/piece", "POST", book)
-      .then(accept)
+      .then((all) => {
+        accept(all);
+        const target = resume.current;
+        if (target && all[target.revision - 1]) {
+          const found = all[target.revision - 1];
+          look(target.revision - 1);
+          set({
+            ...found.data,
+            cursor: target.cursor,
+            milestone: target.stage,
+          });
+          show("Mốc dự án");
+          say(
+            "Mở lại bản " +
+              target.revision +
+              " · ô " +
+              (target.cursor + 1) +
+              ". Lưu sẽ tạo phiên bản mới.",
+          );
+          resume.current = undefined;
+        }
+      })
       .catch(() => warn("Không đọc được sổ. Tải lại trước khi lưu."))
       .finally(() => wait(false));
   }, [book]);
@@ -87,12 +127,21 @@ function Editor({
       fields.tonic !== undefined ||
       fields.minor !== undefined;
     if (sound || fields.cursor !== undefined) p.stop();
-    if (sound) heard(0);
+    if (sound) {
+      heard(0);
+      remember((stack) => [...stack.slice(-29), d]);
+    }
     set({
       ...d,
       ...fields,
       ...(sound
-        ? { wave: null, matches: false, checked: false, compared: false }
+        ? {
+            wave: null,
+            matches: false,
+            checked: false,
+            compared: false,
+            self_listened: false,
+          }
         : {}),
     });
     changed(true);
@@ -262,13 +311,64 @@ function Editor({
           </button>
           <button onClick={() => play("Ô")}>Nghe ô</button>
           <button onClick={p.stop}>Dừng</button>
+          <button
+            disabled={busy || !undo.length}
+            onClick={() => {
+              p.stop();
+              heard(0);
+              set(undo.at(-1)!);
+              remember(undo.slice(0, -1));
+              changed(true);
+              finish(false);
+            }}
+          >
+            Hoàn tác
+          </button>
           <small>
-            {p.playing ? "Đang nghe " + p.playing : "A đã lưu · B đang sửa"}
+            {p.playing
+              ? "Đang nghe " + p.playing
+              : before
+                ? "A đã lưu · B đang sửa"
+                : "Lưu nháp để so A/B"}
           </small>
         </div>
         {error && <p role="alert">{error}</p>}
         {p.deviceError && <p role="alert">{p.deviceError}</p>}
         <fieldset disabled={busy}>
+          {incoming &&
+            !done &&
+            incoming.book.profile === book.profile &&
+            incoming.book.project === book.project && (
+              <div className="fd-row">
+                <strong>
+                  Ô {d.cursor + 1} · {incoming.clip.notes.length} nốt ·{" "}
+                  {bar.clip ? "Thay đoạn đã nhập" : "Thêm lớp riêng"} · giữ
+                  nguyên lưới
+                </strong>
+                <button
+                  onClick={() =>
+                    p.play(
+                      {
+                        ...arrangePiece(d, d.cursor, 1),
+                        notes: incoming.clip.notes,
+                      },
+                      "Thử",
+                      false,
+                    )
+                  }
+                >
+                  Nghe trước
+                </button>
+                <button
+                  onClick={() => {
+                    update({ clip: incoming.clip });
+                    finish(true);
+                  }}
+                >
+                  {bar.clip ? "Xác nhận thay đoạn" : "Đặt vào ô này"}
+                </button>
+              </div>
+            )}
           <div
             ref={strip}
             className={"fd-grid fd-bars" + (p.playing ? " active" : "")}
@@ -283,14 +383,14 @@ function Editor({
                   show("Lưới");
                 }}
               >
-                {i < 8 ? "A" : "B"}
+                {i < (d.transition ?? 9) - 1 ? "A" : "B"}
                 {i + 1}
                 <br />
                 {[
-                  b.kick || b.clap,
+                  b.kick || b.clap || b.clip?.layer === "rhythm",
                   b.bass.some(Boolean),
-                  b.harmony,
-                  b.melody.some(Boolean),
+                  b.harmony || b.clip?.layer === "voicing",
+                  b.melody.some(Boolean) || b.clip?.layer === "line",
                 ]
                   .map((x) => (x ? "▰" : "·"))
                   .join("")}
@@ -298,14 +398,82 @@ function Editor({
             ))}
           </div>
           <div className="fd-row">
-            {["Lưới", "Sửa và xuất", "Bằng chứng"].map((t) => (
-              <button key={t} aria-pressed={tab === t} onClick={() => show(t)}>
-                {t}
-              </button>
-            ))}
+            {["Lưới", "Viết câu", "Mốc dự án", "Sửa và xuất", "Bằng chứng"].map(
+              (t) => (
+                <button
+                  key={t}
+                  aria-pressed={tab === t}
+                  onClick={() => show(t)}
+                >
+                  {t}
+                </button>
+              ),
+            )}
           </div>
+          {tab === "Mốc dự án" && (
+            <ProjectSteps
+              data={d}
+              book={book}
+              take={take}
+              dirty={dirty}
+              patch={patch}
+              show={show}
+              play={(score) => {
+                excerpt.current = { from: 0, size: score.beats / 4 };
+                p.stop();
+                if (score.notes.length) {
+                  warn("");
+                  p.play(score, "Mốc", false);
+                } else warn("Đoạn này còn trống.");
+              }}
+            />
+          )}
+          {tab === "Viết câu" && (
+            <PhraseTools
+              data={d}
+              previous={before?.data}
+              update={update}
+              patch={patch}
+              listen={(score, id) => {
+                excerpt.current = {
+                  from: id.endsWith(" gần")
+                    ? (d.transition ?? 9) - 2
+                    : d.cursor,
+                  size: score.beats / 4,
+                };
+                if (score.notes.length) {
+                  warn("");
+                  p.play(score, id, false);
+                } else {
+                  p.stop();
+                  warn(
+                    "Chưa có nốt ở lớp này. Chọn ô khác hoặc thêm nốt ở Lưới.",
+                  );
+                }
+              }}
+            />
+          )}
           {tab === "Lưới" && (
             <>
+              {bar.clip && (
+                <div className="fd-row">
+                  <small>
+                    Đoạn giữ nguyên ·{" "}
+                    {bar.clip.notes
+                      .map((n) => {
+                        const sound =
+                          n.track === "Clap" ? "Vỗ" : names[n.pitch % 12];
+                        const beat = 1 + Math.floor(n.tick / 480);
+                        return `${sound} MIDI ${n.pitch} · phách ${beat} · xung ${n.tick}`;
+                      })
+                      .join(" / ")}{" "}
+                    · Tính từ đầu ô, 480 xung mỗi phách
+                  </small>
+                  <button onClick={() => update({ clip: null })}>
+                    Bỏ đoạn nhập
+                  </button>
+                </div>
+              )}
               <div className="fd-answers">
                 <label>
                   Chủ âm
@@ -347,7 +515,9 @@ function Editor({
                   Hợp âm · bậc
                   <select
                     value={bar.harmony}
-                    onChange={(e) => update({ harmony: +e.target.value })}
+                    onChange={(e) =>
+                      update({ harmony: +e.target.value, inversion: 0 })
+                    }
                   >
                     {options}
                   </select>
@@ -402,7 +572,13 @@ function Editor({
               <div className="fd-row">
                 <button
                   disabled={!d.cursor}
-                  onClick={() => update(d.bars[d.cursor - 1])}
+                  onClick={() =>
+                    patch({
+                      bars: d.bars.map((x, i) =>
+                        i === d.cursor ? d.bars[i - 1] : x,
+                      ),
+                    })
+                  }
                 >
                   Chép ô trước
                 </button>
@@ -413,6 +589,7 @@ function Editor({
                       .slice(n, n * 2)
                       .some(
                         (b) =>
+                          b.clip ||
                           b.kick ||
                           b.clap ||
                           b.harmony ||
@@ -481,7 +658,7 @@ function Editor({
               >
                 Xuất WAV
               </button>
-              <label>
+              <label className="fd-wave-file">
                 Đo lại WAV trên máy
                 <input
                   type="file"
@@ -538,14 +715,36 @@ function Editor({
                   {take.data.fl ? "tự kiểm" : "chưa kiểm"} · Chưa có đánh giá
                   của người nghe
                 </p>
-                {take.data.rationale && <p>{take.data.rationale}</p>}
-                {take.data.repair && <p>{take.data.repair}</p>}
+                {take.data.rationale && (
+                  <p>Tự giải thích · {take.data.rationale}</p>
+                )}
+                {take.data.repair && <p>Tự nhận xét · {take.data.repair}</p>}
                 {take.evidence.map((x) => (
                   <p key={x.title}>
                     <strong>
                       {x.title} · {x.observed ? "Có bằng chứng" : "Chưa đủ"}
                     </strong>{" "}
-                    · {x.detail}
+                    · {x.detail}{" "}
+                    <button
+                      onClick={() => {
+                        const from = Math.max(0, (x.focus ?? 1) - 1);
+                        const score = arrangePiece(
+                          take.data,
+                          from,
+                          Math.min(4, 16 - from),
+                        );
+                        excerpt.current = { from, size: score.beats / 4 };
+                        if (score.notes.length) {
+                          warn("");
+                          p.play(score, "Trích đoạn " + x.title, false);
+                        } else {
+                          p.stop();
+                          warn("Vùng này đang nghỉ.");
+                        }
+                      }}
+                    >
+                      Nghe từ ô {x.focus ?? 1}
+                    </button>
                   </p>
                 ))}
               </>
@@ -592,7 +791,6 @@ function Editor({
             Lưu nháp
           </button>
           <button
-            className="fd-primary"
             disabled={busy || (!dirty && !!latest?.submitted)}
             onClick={() => save(true)}
           >
@@ -612,7 +810,15 @@ function Editor({
           <>
             {firstGap ? (
               <Link
-                state={{ resumeStudy: true, book }}
+                state={{
+                  resumeStudy: true,
+                  book,
+                  pieceResume: {
+                    revision: take.revision,
+                    cursor: (firstGap.focus ?? 1) - 1,
+                    stage: 4,
+                  },
+                }}
                 to={"/learn/self/" + firstGap.lesson}
               >
                 Ưu tiên · {firstGap.title} → {firstGap.lesson}
@@ -621,6 +827,9 @@ function Editor({
               take.submitted && (
                 <Link to="/learn/demo">Tiếp sang demo 60–90 giây</Link>
               )
+            )}
+            {firstGap && (
+              <Link to="/learn/demo">Mở demo · còn phần chưa kiểm</Link>
             )}
             <p>Chỉ đối chiếu lưới và tệp. Chưa đánh giá tính nghệ thuật.</p>
           </>

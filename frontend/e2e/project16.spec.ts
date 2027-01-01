@@ -33,12 +33,24 @@ test("T02 T07 T08 shared destination and real time @pc", async ({
   await expect(start).toHaveAttribute("href", "/learn/self/A01.10");
   await expect(ui.getByText("A01.01", { exact: true })).toBeVisible();
   await page.goto(server.url + "/learn/self");
+  const filters=page.getByRole("button",{name:/Mục tiêu & Bộ lọc/})
+  await filters.press("Enter")
   await page.getByLabel("Thời gian tối đa").selectOption("15");
   await expect(page.getByText(/Chỉ có 15 phút/)).toBeVisible();
   await page.getByLabel("Thể loại · đổi").selectOption("Trap");
-  await page.getByText("Xóa mọi bộ lọc").click();
+  await page.getByRole("dialog").getByText("Xóa mọi bộ lọc").click();
+  await filters.press("Enter")
   await expect(page.getByLabel("Thời gian tối đa")).toHaveValue("0");
-  await expect(page.locator('[id^="unit-"]')).toHaveCount(350);
+  await filters.press("Enter")
+  const chapters=page.getByRole("navigation",{name:"Danh sách 35 chương"}).getByRole("button")
+  await expect(chapters).toHaveCount(35)
+  const ids=new Set<string>()
+  for(const chapter of await chapters.all()){
+    await chapter.press("Enter")
+    await expect(chapter).toHaveAttribute("aria-current","true")
+    for (const id of await page.locator('[id^="unit-"]').evaluateAll(els=>els.map(x=>x.id)))ids.add(id)
+  }
+  expect(ids.size).toBe(350)
 });
 
 import { wave24 } from "../src/pcm10";

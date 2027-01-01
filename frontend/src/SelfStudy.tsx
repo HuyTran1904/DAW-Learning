@@ -27,6 +27,8 @@ import { Waves, Groove, differentLengths } from "./StudyMedia";
 import { Index, History, participationLabels } from "./StudyCatalog";
 import { last, remember } from "./studyMemory";
 import { jobs, park, type Kind } from "./work16";
+import "./styles/lesson-calm.css";
+import "./styles/selfstudy-calm.css";
 function gallery(value:unknown):Kind|undefined{
   return typeof value==="string"&&Object.hasOwn(jobs,value)?value as Kind:undefined;
 }
@@ -159,34 +161,63 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
     </form>
   );
   return (
-    <div className="self">
-      <div className="snav">
-        {fromWork&&<Link state={{workKey:book&&{...book,kind:fromWork}}} to={jobs[fromWork].url}>← Quay lại dự án · {jobs[fromWork].name}</Link>}
-        <Link state={{resumeStudy:!!book,book,fromWork}} to={{pathname:root,search:id&&typeof navigation.state?.catalogSearch==="string"
-            ? navigation.state.catalogSearch : ""}}>Tự làm nhạc</Link> · FL Studio trên Windows · Ngoại
-        tuyến
-        {book && (
-          <span>
-            {book.profile} / {book.project}{" "}
-            <button
-              onClick={() => {
-                open(undefined);
-                returnTo(undefined);
-                set([]);
-              }}
-              disabled={!!id}
+    <div className={"self" + (!id ? " selfCatalogMode" : "")}>
+      {id && (
+        <div className="snav">
+          {fromWork && (
+            <Link
+              state={{ workKey: book && { ...book, kind: fromWork } }}
+              to={jobs[fromWork].url}
             >
-              Đổi sổ ở mục lục
-            </button>
-          </span>
-        )}
-      </div>
+              ← Quay lại dự án · {jobs[fromWork].name}
+            </Link>
+          )}
+          <Link
+            state={{ resumeStudy: !!book, book, fromWork }}
+            to={{
+              pathname: root,
+              search:
+                id && typeof navigation.state?.catalogSearch === "string"
+                  ? navigation.state.catalogSearch
+                  : "",
+            }}
+          >
+            Tự làm nhạc
+          </Link>{" "}
+          · FL Studio trên Windows · Ngoại tuyến
+          {book && (
+            <span>
+              {book.profile} / {book.project}{" "}
+              <button
+                onClick={() => {
+                  open(undefined);
+                  returnTo(undefined);
+                  set([]);
+                }}
+                disabled={!!id}
+              >
+                Đổi sổ ở mục lục
+              </button>
+            </span>
+          )}
+        </div>
+      )}
       {problem && <p role="alert">{problem}</p>}
-      {!id && !restoring && formNode}
       {restoring ? (
         <p role="status">Đang khôi phục sổ và bước đã lưu…</p>
       ) : !units.length ? null : !id ? (
-        <Index units={units} rows={rows} resume={{resumeStudy:!!book,book,fromWork}} />
+        <Index
+          units={units}
+          rows={rows}
+          resume={{ resumeStudy: !!book, book, fromWork }}
+          book={book}
+          formNode={formNode}
+          onCloseBook={() => {
+            open(undefined);
+            returnTo(undefined);
+            set([]);
+          }}
+        />
       ) : u && detail?.unit.id !== u.id ? (
         <p>Đang mở học liệu…</p>
       ) : u && detail ? (
@@ -486,6 +517,8 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
           ))}{" "}
         {u.prior && <Link to={root + "/" + u.prior}>Bài trước {u.prior}</Link>}
         <PracticeLink unit={u.id} book={book}/>
+        {location.state?.pieceResume&&<Link to="/learn/foundation/piece" state={{foundationBook:book,pieceResume:location.state.pieceResume}}>Về ô đang sửa · bản {location.state.pieceResume.revision}</Link>}
+        {/^F0[23]/.test(u.id)&&<Link state={{foundationBook:book}} to={"/learn/foundation/keys?unit="+u.id}>Phòng phím</Link>}
         {["F03.10","F04.08","F04.10","F05.10"].includes(u.id)&&<Link state={{foundationBook:book}} to="/learn/foundation/piece">Làm bản 16 ô</Link>}
         {["F03.01","F03.02","F03.03"].includes(u.id) && <Link state={{foundationBook:book}} to="/learn/foundation/degree">Chọn hợp âm trong giọng</Link>}
         {["Z02.03","F01.03","F02.04","F02.07","F03.06","F05.08"].includes(u.id) && <Link state={{foundationBook:book}} to={"/learn/foundation/sound?unit="+u.id}>Thử trên phím đàn</Link>}

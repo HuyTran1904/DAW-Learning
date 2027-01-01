@@ -1,0 +1,615 @@
+/* ==========================================================================
+   STUDIO HUB — CALM STUDIO (/studio)
+   Compact Header + 3-Column Tool Cards + Playlist Drafts Table + DAW Workbench
+   ========================================================================== */
+
+.calmStudioHub {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 18px 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--text-primary);
+}
+
+/* Defeat legacy aurora.css section chrome so cards sit cleanly on canvas */
+.calmStudioHub > section.calmToolGridSection,
+.calmStudioHub > section.calmPlaylistSection {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 1. Compact Header */
+.calmStudioHubHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.calmHubEyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  margin-bottom: 4px;
+}
+
+.calmStudioHubHead h1 {
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+}
+
+.calmStudioHubHead p {
+  margin: 4px 0 0 !important;
+  font-size: 12.5px !important;
+  color: var(--text-secondary) !important;
+}
+
+.calmStudioHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmHubBackLink {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--motion-tactile), color var(--motion-tactile);
+}
+
+.calmHubBackLink:hover {
+  border-color: var(--border-active);
+  color: var(--text-primary);
+}
+
+.calmHubPrimaryLink {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary) !important;
+  border: 1px solid var(--accent-primary) !important;
+  color: var(--accent-primary-ink) !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--motion-tactile), transform var(--motion-press);
+}
+
+.calmHubPrimaryLink:hover {
+  background: var(--accent-primary-hover) !important;
+}
+
+.calmHubPrimaryLink:active {
+  transform: scale(0.98);
+}
+
+/* 2. 3-Column Tool Cards Grid */
+.calmToolGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.calmStudioHub .calmToolCard {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  gap: 6px !important;
+  padding: 12px 14px !important;
+  margin: 0 !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  text-decoration: none !important;
+  min-width: 0 !important;
+  box-shadow: none !important;
+  transition:
+    background var(--motion-tactile),
+    border-color var(--motion-tactile),
+    transform var(--motion-press);
+}
+
+.calmStudioHub a.calmToolCard:hover {
+  background: var(--bg-elevated) !important;
+  border-color: var(--border-active) !important;
+}
+
+.calmStudioHub a.calmToolCard:active {
+  transform: scale(0.99);
+}
+
+.calmStudioHub .calmToolCard.isFeatured {
+  border-color: var(--accent-primary-border) !important;
+}
+
+.calmToolCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmToolIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.calmToolCard.isFeatured .calmToolIcon {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary-border);
+  background: var(--accent-primary-soft);
+}
+
+.calmToolIcon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.calmToolTag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.calmToolCard strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.calmToolCard p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.calmToolArrow {
+  margin-top: auto;
+  padding-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.calmSubToolLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 10px;
+  margin-top: 2px;
+}
+
+.calmSubToolLinks a {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--motion-tactile);
+}
+
+.calmSubToolLinks a:hover {
+  color: var(--accent-primary);
+}
+
+/* 3. Playlist-Style Recent Drafts Table */
+.calmPlaylistSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calmSectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calmSectionHead h2,
+.calmWorkbenchHeader h2 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+.calmSectionHead small,
+.calmWorkbenchHeader small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.calmGhostTextLink {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.calmPlaylistTableWrap {
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.calmPlaylistTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.calmPlaylistTable th {
+  text-align: left;
+  padding: 9px 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+}
+
+.calmPlaylistTable td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.calmPlaylistTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.calmPlaylistTable tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.calmPlaylistTable td strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.calmPlaylistTable .colRight {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.draftDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.calmTableOpenBtn,
+.calmTableOpenLink {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--motion-tactile), color var(--motion-tactile);
+}
+
+.calmTableOpenBtn:hover,
+.calmTableOpenLink:hover {
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.calmEmptyRow td {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.calmEmptyRow a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* 4. Compact Interactive DAW Mission Workbench */
+.calmWorkbenchSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmWorkbenchHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.calmMissionSelects {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calmMissionSelects label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.calmMissionSelects select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.calmDawWorkbench {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calmWorkbenchMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calmHintAccordion {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.calmHintAccordion summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.calmHintAccordion p {
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+
+.calmWorkbenchStatus {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.calmDawTransportBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.calmMeterGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmDawRoom {
+  margin: 0 !important;
+  padding: 12px !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-canvas) !important;
+  border: 1px solid var(--border-subtle) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  min-width: 0;
+}
+
+.calmDawModeRow,
+.calmPatternControlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calmPatternControlsRow {
+  justify-content: flex-start;
+}
+
+.calmStudioHub button:not(.calmTableOpenBtn):not(.calmCheckMissionBtn):not(.calmRollPlayPrimary):not(.calmMidiNote) {
+  background: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--motion-tactile), background var(--motion-tactile), transform var(--motion-press);
+}
+
+.calmStudioHub button[aria-pressed="true"]:not(.calmMidiNote) {
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.calmCheckMissionBtn,
+.calmPlayMainBtn {
+  background: var(--accent-primary) !important;
+  border: 1px solid var(--accent-primary) !important;
+  color: var(--accent-primary-ink) !important;
+  font-weight: 700 !important;
+}
+
+.calmDawLowerSplit {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+  gap: 12px;
+}
+
+.calmMixerBox,
+.calmPlaylistBarsBox {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.calmMixerBox h3,
+.calmPlaylistBarsBox h3 {
+  margin: 0 0 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: var(--text-secondary) !important;
+}
+
+.calmMixerList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calmExportRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.calmImportInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.calmStemsExportDetails {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.calmSpecFoot {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.calmOutcomeCard {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.calmOutcomeCard.isPass {
+  border-color: var(--signal-safe-border);
+}
+
+.calmOutcomeCard h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--signal-safe);
+}
+
+.calmOutcomeCard.isRetry h3 {
+  color: var(--accent-primary);
+}
+
+.calmOutcomeCard p {
+  margin: 2px 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1040px) {
+  .calmToolGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .calmDawLowerSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .calmStudioHub {
+    padding: 12px;
+  }
+  .calmToolGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

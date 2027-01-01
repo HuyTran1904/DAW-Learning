@@ -11,7 +11,8 @@ from pydantic import Field
 
 from .classroom import Conflict, Model
 from .song38 import Notebook
-from .foundation_drills import DrillAnswer, DrillFeedback, LESSON, Skill, grade, interval
+from .foundation_drills import (DrillAnswer, DrillFeedback, LESSON, Skill, grade, interval, grid,
+                                rests, target, COUNTS, BASIC, written, chord_goal, TONICS, repair, task)
 
 
 @dataclass(frozen=True)
@@ -24,19 +25,24 @@ class Policy:
 class JournalWrite(Notebook):
     operation: str = Field(pattern=r"^[a-f0-9-]{36}$")
     answer: DrillAnswer
-    action: Literal["check","hint","postpone"]
+    mode: Literal["practice","exam","example"] = "practice"
+    action: Literal["check","hint","postpone","view"]
 
 
 class JournalEvent(Model):
     request: JournalWrite
     lesson: str
-    version: Literal[1]
+    version: Literal[1, 2]
     attempt: int
     at: int
     feedback: DrillFeedback
 
 
 class ReviewPlan(Model):
+    viewed: bool
+    independent: int
+    helped: bool
+    verified: int
     skill: Skill
     stage: str
     due: int
@@ -44,22 +50,53 @@ class ReviewPlan(Model):
     seed: int
     last: JournalEvent | None
     recent: list[JournalEvent]
+    ready: bool
+    confirmation: bool
+    assisted: bool
+    exhausted: bool
+    current: JournalEvent | None
 
 
 PERIOD = dict(ear=16, grid=20, interval=42, scale=14, chord=21, repair=21)
 
 
 def identity(skill: Skill, seed: int) -> tuple[int, ...]:
+    if skill=="ear" and 4000<=seed<4140:
+        section,j=divmod(seed-4000,14)
+        return (-2, section, (j+j//2+section)%2 if section==5 else j)
+    if 3000<=seed<4000:
+        return (-1,(seed-3000)%BASIC[skill])
+    if 2000<=seed<3000:
+        if skill=="chord":
+            return (TONICS[seed%7],*chord_goal(seed))
+        if skill=="scale":
+            return (TONICS[seed%7],seed%2)
+        if skill=="repair":
+            ns,i=repair(seed)
+            return (*ns,i)
     # Two entries in the interval rotation teach the same ascending major third.
+    if skill == "ear":
+        return (*target(seed), *rests(seed))
+    if skill == "grid":
+        return tuple(grid(seed))
     if skill == "interval":
-        return interval(seed)[:2]
+        return (*interval(seed)[:2],*map(ord,written(seed)))
+    if skill == "chord":
+        return (TONICS[seed%7],0,1,(1,0,2)[seed%3],True)
     return (seed % PERIOD[skill],)
 
 
-def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy()) -> ReviewPlan:
+def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy(), *, now: int | None = None,
+         selected: int = 1, project: str = "") -> ReviewPlan:
+    clock = int(time.time()) if now is None else now
     due = level = 0
+    current = None
+    viewed = False
+    confirm = False
+    verified = 0
     success: set[tuple[int, ...]] = set()
     seen: set[tuple[int, ...]] = set()
+    previewed: set[tuple[int, ...]] = set()
     assisted = {identity(skill, 0)}
     used_keys: set[int] = set()
     recent: list[JournalEvent] = []
@@ -70,20 +107,35 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy()) ->
         a = e.request.answer
         if a.skill!=skill:
             continue
+        viewed=True
+        if e.request.action=="view":
+            previewed.add(identity(skill,a.seed))
+            continue
         if e.request.action=="postpone":
             if due and e.at>=due:
                 due = e.at+86400
             continue
+        if a.seed == selected and e.request.project == project and (e.version==2 or a.seed<2000):
+            current = e
         last = e
         recent.append(e)
-        key = identity(skill,a.seed)
+        key = identity(skill, a.seed%PERIOD[skill] if e.version==1 and a.seed>=2000 else a.seed)
         seed = max(seed, a.seed+1)
-        if a.hint or a.seed==0 or e.request.action=="hint":
+        if a.hint or a.seed==0 or e.request.mode=="example" or e.request.action=="hint":
             assisted.add(key)
         if e.request.action=="hint":
-            state = "Đã xem gợi ý"
+            if not level and not success:
+                state = "Đã xem gợi ý"
             continue
         if e.feedback.code=="unheard":
+            continue
+        if 3000<=a.seed<4140 and e.version!=1:
+            if not level and not success:
+                state="Đã nhận biết · thử tự dựng" if e.feedback.code=="ok" else "Nghe lại mốc rồi thử đề khác"
+            if e.feedback.code!="ok":
+                assisted.add(key)
+            else:
+                seen.add(key)
             continue
         if e.feedback.code=="application":
             state="Đúng phần kỹ thuật · cần vận dụng trên bản đệm"
@@ -96,10 +148,13 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy()) ->
             due = level = 0
             continue
         if key in assisted:
-            state = "Đã sửa / có trợ giúp · thử đề mới"
+            if not level:
+                state = "Đã sửa / có trợ giúp · thử đề mới"
             continue
         if key in seen:
             continue
+        if skill == "grid":
+            confirm = e.version == 1
         if skill=="chord" and due and level==1 and a.seed%7 in used_keys:
             state="Hãy chuyển sang một giọng khác để ôn"
             continue
@@ -109,6 +164,7 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy()) ->
         success.add(key)
         if due and e.at>=due:
             level+=1
+            verified=max(verified,level)
             due = e.at+policy.later if level==2 else 0
             state = "Đã kiểm lại sau 48 giờ" if level==2 else "Đã kiểm lại sau 7 ngày"
             if level==3 and skill=="chord":
@@ -119,20 +175,42 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy()) ->
                 level=1
                 due=e.at+policy.first
                 state="Đúng độc lập ở hai đề khác nhau"
-    # Stay within the request bounds even after opening a bookmarked high seed.
-    # One full rotation suffices. Replaying an exhausted set is practice only.
-    if seed + PERIOD[skill] > 1_000_000:
-        seed = 1
-    for candidate in range(seed, seed + PERIOD[skill]):
+    ready = bool(due and clock >= due)
+    # Rotate over unseen content. Keep two variations for later reviews.
+    start = seed if seed < 1000 else 1
+    candidates = list(range(start, start + PERIOD[skill]))
+    if skill in ("grid", "ear"):
+        if all(identity(skill, n) in assisted | seen for n in candidates):
+            state += " · Đã hết đề mới trong bộ cũ, chuyển sang mẫu có khoảng nghỉ"
+        candidates.extend(range(1000, 1192 if skill=="ear" else 1128))
+    if not ready and skill=="ear" and 4000<=selected<4140:
+        start=4000+(selected-4000)//14*14
+        candidates=list(range(selected+1,start+14))+list(range(start,selected))
+    elif not ready and 3000<=selected<4000:
+        candidates=list(range(3000,3000+BASIC[skill]))
+    elif 2000<=selected<3000:
+        candidates=list(range(2000,2000+COUNTS[skill]))+candidates
+    else:
+        candidates.extend(range(2000,2000+COUNTS[skill]))
+    available = []
+    # A preview affects rotation only. It is neither help nor a scored attempt.
+    excluded = seen | assisted | previewed | {identity(skill,selected)}
+    for candidate in candidates:
         if skill == "chord" and level == 1 and candidate % 7 in used_keys:
             continue
         key = identity(skill, candidate)
-        if key not in seen and key not in assisted:
-            seed = candidate
-            break
-    else:
-        state += " · Đã hết đề mới, lượt lặp chỉ để luyện"
-    return ReviewPlan(skill=skill,stage=state,due=due,round=level,seed=seed,last=last,recent=recent[-10:])
+        if key not in excluded:
+            excluded.add(key)
+            available.append(candidate)
+    reserve = (3-level) if due and not ready and not 3000<=selected<4140 else 0
+    exhausted = len(available) <= reserve
+    if exhausted:
+        state += " · " + ("Đang giữ đề mới cho lần ôn" if available else "Hết đề độc lập, hãy thử vận dụng")
+    seed = available[0] if not exhausted else 1
+    return ReviewPlan(skill=skill,stage=state,due=due,round=level,seed=seed,last=last,recent=recent[-10:],
+                      ready=ready, confirmation=confirm, assisted=identity(skill, selected) in assisted,viewed=viewed,
+                      current=current, exhausted=exhausted,
+                      independent=sum(key[0]>=0 for key in seen),helped=bool(len(assisted)>1 or any(e.request.answer.hint for e in recent)),verified=verified)
 
 
 def inspect_journal(db: sqlite3.Connection) -> int:
@@ -140,16 +218,19 @@ def inspect_journal(db: sqlite3.Connection) -> int:
     for profile,operation,body in db.execute("SELECT profile,operation,body FROM foundation_log"):
         event=JournalEvent.model_validate_json(body)
         item=event.request
-        if (item.profile,item.operation,LESSON[item.answer.skill])!=(profile,operation,event.lesson):
+        expected=task(item.answer).lesson if event.version==2 else LESSON[item.answer.skill]
+        if (item.profile,item.operation,expected)!=(profile,operation,event.lesson):
             raise ValueError("Inconsistent practice journal")
         total+=1
     return total
 
 
-def journal(path: Path, item: Notebook, now: int | None=None) -> list[ReviewPlan]:
+def journal(path: Path, item: Notebook, now: int | None=None, selected: int = 1) -> list[ReviewPlan]:
     side=path.with_name(path.name+".songs.sqlite3")
     events: list[JournalEvent]=[]
     writing=isinstance(item,JournalWrite)
+    def plans() -> list[ReviewPlan]:
+        return [plan(k, events, now=now, selected=selected, project=item.project) for k in LESSON]
     if side.exists() or writing:
         with closing(sqlite3.connect(side,timeout=3)) as db,db:
             db.execute("BEGIN IMMEDIATE" if writing else "BEGIN")
@@ -162,37 +243,44 @@ def journal(path: Path, item: Notebook, now: int | None=None) -> list[ReviewPlan
                     "SELECT body FROM foundation_log WHERE profile=? ORDER BY rowid",(item.profile,))]
             if isinstance(item,JournalWrite):
                 a=item.answer
+                selected=a.seed
                 old=next((e for e in events if e.request.operation==item.operation),None)
                 if old and old.request!=item:
                     raise Conflict()
-                prior=[e for e in events if e.request.answer.skill==a.skill and e.request.answer.seed==a.seed]
+                if item.action=="view" and any(
+                    e.request.project==item.project and e.request.answer.skill==a.skill
+                    and identity(a.skill,e.request.answer.seed)==identity(a.skill,a.seed) for e in events
+                ):
+                    return plans()
+                prior=[e for e in events if e.request.answer.skill==a.skill and e.request.answer.seed==a.seed
+                       and e.request.project==item.project and e.request.action!="view"]
                 dup=prior and prior[-1].request.answer==a and prior[-1].request.action==item.action
                 if not old and (not dup or item.action=="postpone"):
                     at=int(time.time()) if now is None else now
                     if item.action=="postpone":
                         due=plan(a.skill,events).due
                         if not due or at<due:
-                            return [plan(k,events) for k in LESSON]
+                            return plans()
                     result=grade(a) if item.action=="check" else DrillFeedback(code=item.action,detail="")
-                    if a.skill=="chord" and result.code=="ok" and not a.application_bar:
+                    if a.skill=="chord" and result.code=="ok" and not a.application_bar and not 3000<=a.seed<4000:
                         current=plan(a.skill,events)
                         if current.round==2 and at>=current.due:
                             result=DrillFeedback(code="application",detail="Đúng phần dựng. Hãy tự thử nối hai hợp âm trên bản đệm và ghi ô đã dùng.")
                     count=sum(e.request.action=="check" for e in prior)
                     event=JournalEvent(request=item,at=at,attempt=count+int(item.action=="check"),
-                                       lesson=LESSON[a.skill],version=1,feedback=result)
+                                       lesson=task(a).lesson,version=2,feedback=result)
                     db.execute("INSERT INTO foundation_log VALUES(?,?,?)",
                                (item.profile,item.operation,event.model_dump_json()))
                     events.append(event)
-    return [plan(k,events) for k in LESSON]
+    return plans()
 
 
 def journal_router(path: Path) -> APIRouter:
     router=APIRouter(prefix="/foundation")
 
     @router.post("/reviews")
-    def read(item: Notebook) -> list[ReviewPlan]:
-        return journal(path,item)
+    def read(item: Notebook, seed: int = 1) -> list[ReviewPlan]:
+        return journal(path,item,selected=seed)
 
     @router.put("/record")
     def record(item: JournalWrite) -> list[ReviewPlan]:

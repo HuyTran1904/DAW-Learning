@@ -1,17 +1,13 @@
 .fd {
-  --line: rgba(255, 255, 255, 0.15);
-  --pitch: #38bdf8;
+  --line: var(--border-active);
+  --pitch: var(--accent-harmony);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
   max-height: calc(100dvh - 96px);
-  color: #f3f5f8;
-  background: #0b0d11;
-  font:
-    14px/1.55 "Be Vietnam Pro",
-    Inter,
-    system-ui,
-    sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  font: 14px/1.55 var(--font-ui);
   font-variant-numeric: tabular-nums;
 }
 .fd nav,
@@ -22,22 +18,22 @@
   flex-wrap: wrap;
 }
 .fd nav {
-  padding: 8px 14px;
+  padding: 5px 14px;
   border-bottom: 1px solid var(--line);
   gap: 16px;
-  background: #13161c;
+  background: var(--bg-panel);
 }
 .fd a {
-  color: #89d9ff;
+  color: var(--text-primary, #f3f5f8);
   text-underline-offset: 4px;
 }
 .fd a.active,
 .fd summary {
-  color: #fbbf53;
+  color: var(--accent-primary);
 }
 .fd-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 31%);
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 340px);
   gap: 10px;
   padding: 10px;
   min-height: 0;
@@ -48,7 +44,7 @@
 .fd aside {
   margin: 0;
   padding: 16px;
-  background: #13161c;
+  background: var(--bg-panel);
   border: 1px solid var(--line);
   border-radius: 9px;
   min-width: 0;
@@ -73,7 +69,8 @@
 .fd select,
 .fd textarea {
   font: inherit;
-  background: #242936;
+  background: var(--bg-control);
+  transition: transform var(--motion-press);
   color: inherit;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -88,12 +85,28 @@
   opacity: 0.55;
   cursor: default;
 }
-.fd button:hover:not(:disabled),
+@media (prefers-reduced-motion: no-preference) {
+  .fd button:active:not(:disabled) {
+    transform: scale(.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fd button {transition: none}
+}
+.fd button:hover:not(:disabled) {
+  background: var(--bg-control-hover);
+  border-color: var(--border-active);
+}
 .fd button[aria-pressed="true"],
 .fd .fd-primary {
-  border-color: var(--pitch);
-  background: #17374b;
-  color: #e1f6ff;
+  border-color: var(--accent-primary-border);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+.fd .fd-primary:hover:not(:disabled),
+.fd button[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary-hover);
 }
 .fd label select,
 .fd label input,
@@ -102,22 +115,45 @@
   width: 100%;
   margin-top: 4px;
 }
+.fd .fd-wave-file {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-active);
+  background: var(--bg-control);
+}
+.fd .fd-wave-file:focus-within {
+  outline: 2px solid rgba(229, 193, 122, 0.65);
+  outline-offset: 2px;
+}
+.fd .fd-wave-file:hover {
+  background: var(--bg-control-hover);
+}
+.fd .fd-wave-file input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
 .fd :focus-visible {
-  outline: 2px solid #f59e0b;
+  outline: 2px solid rgba(229, 193, 122, 0.65);
   outline-offset: 2px;
 }
 .fd small,
 .fd output {
-  font:
-    13px/1.6 "JetBrains Mono",
-    monospace;
+  font: 13px/1.6 var(--font-mono);
+  font-variant-numeric: tabular-nums;
   color: #abb8cd;
 }
 .fd [role="alert"] {
   color: #ffaba6;
 }
-.fd [role="status"] {
-  color: #99e6c2;
+.fd [role="status"][data-passed="true"] {
+  color: var(--signal-safe);
 }
 .fd-keys {
   display: grid;
@@ -147,8 +183,8 @@
   background: #242936;
 }
 .fd .fd-keys button:is([aria-pressed="true"], :hover, :focus-visible) {
-  background: #38bdf8;
-  color: #13161c;
+  background: var(--pitch);
+  color: var(--bg-panel);
   box-shadow: inset 0 -5px #16638a;
 }
 .fd .fd-row + h2 {
@@ -168,8 +204,8 @@
     .fd-black,
     :not(.fd-black)
   ) {
-  background: #38bdf8 !important;
-  color: #13161c !important;
+  background: var(--pitch) !important;
+  color: var(--bg-panel) !important;
 }
 .fd .fd-grid {
   display: grid;
@@ -184,7 +220,7 @@
     monospace;
 }
 .fd .fd-grid button:nth-child(4n + 1) {
-  border-left: 3px solid #f59e0b;
+  border-left: 3px solid var(--accent-rhythm);
 }
 .fd .fd-grid button[aria-pressed="true"] {
   background: #644115 !important;
@@ -216,7 +252,7 @@
   background: #49321a !important;
 }
 .fd-bars.active [data-here] {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid var(--pitch);
 }
 .fd .fd-bars button,
 .fd .fd-matrix :is(button, select) {
@@ -230,10 +266,19 @@
   align-items: start;
 }
 .fd .fd-stage > aside {
-  position: sticky;
-  top: 0;
-  max-height: calc(100dvh - 194px);
-  overflow: auto;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.fd .fd-stage > aside > a {
+  display: block;
+  padding: 6px 0;
+}
+.fd .fd-stage > aside > p:empty {
+  margin: 0;
+}
+.fd .fd-stage :is(input[type="number"], select, .fd-grid button, .fd-matrix button) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 .fd .fd-stage .fd-row button,
 .fd .fd-stage .fd-row a {
@@ -258,8 +303,8 @@
   display: block;
 }
 .fd .fd-stage option {
-  background: #13161c;
-  color: #f3f5f8;
+  background: var(--bg-panel);
+  color: var(--text-primary);
 }
 .fd .fd-stage .fd-keys button {
   min-width: 0;
@@ -281,4 +326,30 @@
   font:
     13px "JetBrains Mono",
     monospace;
+}
+
+.fd .fd-roll {
+  position: relative;
+  height: 114px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bg-elevated) 0 calc(25% - 1px),
+    var(--border-active) calc(25% - 1px) 25%
+  );
+}
+.fd .fd-roll button {
+  position: absolute;
+  left: 0;
+  width: 46%;
+  background: var(--pitch) !important;
+  height: 4px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+.fd .fd-row + .fd-row,
+.fd .fd-row + .fd-answers {
+  margin-top: 8px;
 }

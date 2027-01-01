@@ -92,6 +92,8 @@ def create_app(path: Path) -> FastAPI:
         origin = request.headers.get("origin")
         if origin and origin not in {f"http://{request.headers.get('host')}", "http://127.0.0.1:5173"}:
             return error(403, "origin")
+        if request.url.path.startswith("/assets/") and not (BUILD/"assets").is_dir():
+            return error(503, "build_required")
         if request.method not in {"GET", "HEAD"}:
             if request.headers.get("x-classroom") != "1":
                 return error(403, "local_only")
@@ -485,14 +487,14 @@ def create_app(path: Path) -> FastAPI:
     api.include_router(practice_router)
     api.include_router(studies_router)
     app.include_router(api)
-    if BUILD.is_dir():
-        app.mount("/assets", StaticFiles(directory=BUILD/"assets"), name="assets")
+    # Vite can leave dist temporarily empty while rebuilding the PC client.
+    app.mount("/assets", StaticFiles(directory=BUILD/"assets", check_dir=False), name="assets")
 
     @app.get("/{route:path}", include_in_schema=False)
     def spa(route: str):
         if route.split("/")[0] == "api":
             return error(404, "missing")
-        if not (BUILD/"index.html").is_file():
+        if not (BUILD/"index.html").is_file() or not (BUILD/"assets").is_dir():
             return error(503, "build_required")
         return FileResponse(BUILD/"index.html")
 

@@ -7,142 +7,101 @@ Keep DSP independent of Streamlit. Use typed functions and deterministic fixture
 
 ## Anti-Bloat & Module Hygiene
 - **No versioned/turn-numbered backend files:** Do not create new backend `.py` modules with version or chat-turn numeric suffixes (such as `*17.py`, `turn37.py`, `review18.py`). Update or extend the appropriate domain module directly.
-- **No unbounded CSS appending:** Do not append ad-hoc rules directly to the end of `frontend/src/aurora.css`; organize styles by design tokens and scoped feature CSS modules.
+- **No unbounded CSS appending:** Do not append ad-hoc rules directly to the end of `frontend/src/aurora.css`; organize styles by design tokens (`frontend/src/styles/tokens.css`) and scoped feature CSS files.
 
-AGENTS.md — DAW-Learning Studio UI/UX & Motion Contract
+---
 
-You are building DAW-Learning, an interactive music production and ear-training web application.
-This is NOT a SaaS dashboard, blog, or marketing landing page. It must look, feel, and respond like a modern Pro-Audio workstation (inspired by Ableton Learning Music, SoundGym, Melodics, and FabFilter Pro-Q).
+# AGENTS.md — DAW-Learning **Calm Studio** Design System & Motion Contract
 
-1. Core UX Philosophy (Non-Negotiable)
+**Calm Studio** (minimalist, eye-friendly, generous breathing room in the spirit of Linear + Apple Music + Ableton Learning Music) is the **single Design System** for the entire V2 application (`frontend/`).
 
-Sound First, Text Second: Every musical concept must be tied to an interactive control (slider, knob, sequencer, EQ node, A/B toggle). Never write explanatory paragraphs longer than 3 lines on the main stage.
+This is NOT a flashy SaaS dashboard or neon game UI. It must feel calm, precise, tactile, and comfortable for 60–90 minute ear-training and music production sessions.
 
-Zero Dead Space: Avoid oversized padding, floating marketing cards, or long vertical scrolling on practice/studio screens. Pack information with clean, hardware-like density.
+## 1. Core UX Philosophy (Non-Negotiable)
 
-Instant Tactile Feedback: Audio triggers, pad hits, and A/B switches must feel instantaneous. Never block user input with slow decorative animations.
+- **Sound First, Text Second:** Every musical concept must be tied to an interactive control (play trigger, A/B/X switcher, EQ curve, 16-step grid, piano roll). Never write explanatory paragraphs longer than 3 lines on the main stage.
+- **92% Calm Neutral, Zero Visual Noise:** Let typography, spacing, and crisp `1px` hairlines create hierarchy. Reserve saturated color strictly for primary focus, completion state, and real audio signal data.
+- **Instant Tactile Feedback:** Audio triggers, pad hits, and A/B switches must respond immediately without blocking animations or continuous flashing indicators.
+- **Preserve Backend Separation:** Keep all audio analysis, curriculum, and AI coaching logic in `/api` and `coach/`. The frontend is a low-latency interactive studio layer consuming `/api`.
 
-Preserve Backend Separation: Keep all audio analysis, curriculum, and AI coaching logic in /api. The frontend is a low-latency interactive studio layer consuming /api.
+## 2. Design Tokens (**Calm Studio** — Single Source of Truth in `frontend/src/styles/tokens.css`)
 
-2. Design Tokens (Pro-Audio Dark Surface System)
+Never use pure `#000000` backgrounds, rainbow card borders, ambient background glow blobs, or generic neon purple/blue SaaS gradients.
 
-Never use pure #000000 backgrounds or generic neon purple/blue SaaS gradients.
+### Neutral Surfaces & Hairline Borders (92% of Viewport)
+- `--bg-canvas: #0A0C10` (App outer frame / deep recess)
+- `--bg-panel: #101319` (Primary panels, sidebars, transport bar, cards)
+- `--bg-elevated: #151922` (Interactive modules, active/hovered cards, modals, popovers)
+- `--bg-control: #1C212D` (Secondary controls, buttons, inputs)
+- `--border-subtle: rgba(255, 255, 255, 0.06)` (1px crisp hairline dividers)
+- `--border-active: rgba(255, 255, 255, 0.14)` (Hovered or focused controls)
 
-Surfaces & Borders
+### Text Hierarchy
+- `--text-primary: #F3F5F8` (Headings, active values)
+- `--text-secondary: #9CA6B8` (Labels, concise instructions)
+- `--text-muted: #667085` (Grid markers, metadata, disabled states, shortcut hints)
 
---bg-canvas: #0B0D11 (App outer frame / deep recess)
+### Single Primary Accent & Completion State
+- **Primary Accent — Champagne (`#E5C17A`):** Used strictly for the primary action CTA and active/selected states.
+- **Completed / Pass — Calm Emerald (`#34D399`):** Used strictly for completed steps, passed checks, and safe targets.
 
---bg-panel: #13161C (Primary panels, sidebars, transport bar)
+### Semantic Audio Accents (Strictly for Real Signal Data Only)
+Use Cyan (`#38BDF8`), Amber (`#F59E0B`), Violet (`#A78BFA`), and Red (`#EF4444`) **only** inside real audio signal data (EQ curves, spectrum analyzers, dB/LUFS meters, 16-step rhythm grids, active signal patch cables). **NEVER** paint rainbow borders or colored sidebars onto text cards, navigation rails, or lists.
 
---bg-elevated: #1B1F28 (Interactive modules, active cards, modals)
+### Typography
+- **UI & Vietnamese Copy:** `'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, sans-serif` (Must render Vietnamese diacritics cleanly with relaxed line-height).
+- **Numeric Readouts & Telemetry:** `'JetBrains Mono', ui-monospace, monospace` with `font-variant-numeric: tabular-nums;` REQUIRED on all BPM, Hz, dB, LUFS, percentages, durations, counts, and timecodes (`00:12.4`) so numbers never jitter.
 
---bg-control: #242936 (Buttons, inactive pads, inputs)
+## 3. Single-Viewport Workspace Layout (`100vh`)
 
---border-subtle: rgba(255, 255, 255, 0.08) (1px crisp hardware dividers)
+All core desktop workspaces MUST use a locked `100vh` CSS Grid (`68px` Left Rail + `54px` Top Bar + Internal Scroll Stage + `34px` Bottom Shortcut Strip) with no outer horizontal or nested scrollbars:
 
---border-active: rgba(255, 255, 255, 0.22) (Focused or hovered controls)
-
-Text Hierarchy
-
---text-primary: #F3F5F8 (Headings, active values)
-
---text-secondary: #9AA3B2 (Labels, short instructions)
-
---text-muted: #636C7E (Grid markers, disabled states, shortcut hints)
-
-Semantic Audio Accents (Use strictly by domain)
-
-Rhythm / Drums / Tempo: #F59E0B (Amber)
-
-Harmony / MIDI / Pitch: #38BDF8 (Cyan)
-
-Mixing / EQ / Spectrum: #A78BFA (Violet)
-
-Signal / Metering / Feedback:
-
-Safe / Correct: #22C55E (Emerald)
-
-Warning / Headroom: #EAB308 (Yellow)
-
-Clipping / Error: #EF4444 (Red)
-
-Typography
-
-UI & Vietnamese Copy: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif (Must render Vietnamese diacritics cleanly).
-
-Numeric Readouts & Telemetry: 'JetBrains Mono', 'Geist Mono', monospace with font-variant-numeric: tabular-nums; REQUIRED on all BPM, Hz, dB, LUFS, percentages, and timecodes (00:12.4) so numbers never jitter during playback.
-
-3. Single-Viewport Workspace Layout (100vh)
-
-All core learning screens (Practice Lab, Mix Studio, Skill Map) MUST use a locked 100vh CSS Grid with internal scrolling only where necessary:
-
+```text
 +------+---------------------------------------------------+------------------+
-| Rail | Top Transport Bar (52px): Play, Loop, BPM, Key    | Session Progress |
-| 64px +---------------------------------------------------+------------------+
+| Rail | Top Session Bar (54px): Route Context, Search, XP | Primary Action   |
+| 68px +---------------------------------------------------+------------------+
 |      |                                                   |                  |
 | 5    |         Center Interactive Stage (65-70%)         | Right Mentor /   |
-| Core |   (Waveform / Spectrum / Piano Roll / ABX Pad)    | Inspector Dock   |
-| Nav  |                                                   | (300px - 340px)  |
+| Core |   (Patch Bay / Waveform / Spectrum / ABX Console) | Inspector Dock   |
+| Nav  |                                                   | (320px - 340px)  |
 | Icons|                                                   |                  |
 |      +---------------------------------------------------+------------------+
-|      | Bottom Utility & Shortcut Strip (34px): [Space] Play  [1/2] A/B  [L] |
+|      | Bottom Utility & Shortcut Strip (34px): Context-Aware Shortcuts      |
 +------+---------------------------------------------------+------------------+
+```
 
+Navigation Architecture (Max 5 Top-Level Items in Left Rail):
+1. `Hôm nay` (`/today` — Daily practice, streaks, quick start)
+2. `Học tập` (`/learn` — 65-skill Patch Bay & Tier Grid)
+3. `Luyện tập` (`/practice` — ABX, ear training, drum/MIDI drills)
+4. `Studio` (`/studio` — Mix Studio, audio analyzer, AI MixCoach)
+5. `Tiến độ` (`/progress` — Saved projects, calendar, history)
 
-Navigation Architecture (Max 5 Top-Level Items in Left Rail)
+## 4. Calm Tactile Motion Budget (60fps GPU)
 
-Today (Daily practice, streaks, quick start)
+- **Shared Easing:** `cubic-bezier(0.22, 1, 0.36, 1)` on GPU-composited properties only (`transform`, `opacity`, `stroke-dashoffset`).
+- **Tactile Press Feedback (`45ms`):** Interactive buttons and toggles respond immediately with `transform: scale(0.98)` in `45ms`.
+- **UI Hover & Panel Transitions (`140ms – 160ms`):** Subtle border/surface elevation and smooth view crossfades (`150ms – 180ms`).
+- **Signal-Driven Motion (60fps):** Playheads, VU/Peak meters, waveforms, and spectrum analyzers render via HTML5 Canvas + `requestAnimationFrame` driven by Web Audio API.
+- **FORBIDDEN Animations:** No continuously blinking/pulsing LEDs, no heavy neon outer glows, no bouncing cards, no scroll-reveal text, no slow page fades (`> 250ms`), no decorative background blobs.
+- **Accessibility:** Always provide crisp `:focus-visible` outlines (`2px solid rgba(229, 193, 122, 0.65)`) and `@media (prefers-reduced-motion: reduce)`.
 
-Skill Map (Curriculum tree & diagnostics)
+## 5. Audio Component Standards
 
-Practice Lab (ABX, ear training, beat lab, cadence/MIDI drills)
+- NEVER use raw browser `<audio>` elements or unstyled `<input type="range">` sliders on V2 upgraded screens.
+- Always wire keyboard shortcuts (`Space`, `1/2/3`, `↑↓←→`, `/`, `Enter`, `Ctrl+K`, `Esc`) and display only shortcuts that work on the active route.
 
-Mix Studio (Audio upload, spectrum analyzer, AI MixCoach, grading)
+## 6. Anti-Patterns (Strict Prohibitions)
 
-Vault (Saved projects, history, coach notes)
+- Do NOT generate walls of text or duplicate competing Champagne CTAs on the same screen.
+- Do NOT paint rainbow borders/stripes onto text cards or unselected curriculum nodes.
+- Do NOT hardcode fake audio metrics (`-14.2 LUFS`, `-1.1 dB`) as real measurements; show `—` or explicitly label reference presets when no measurement is saved.
+- Do NOT expose raw backend filenames, internal IDs, or developer debug dumps in the UI.
 
-4. Motion & Animation Budget
+## 7. Mandatory Visual Review Loop
 
-Signal-Driven Motion (60fps): Playheads, VU/Peak meters, waveforms, and spectrum analyzers MUST render via HTML5 Canvas + requestAnimationFrame driven by Web Audio API / Tone.js. Never animate audio meters with React state re-renders.
-
-Tactile Instrument Feedback (0ms – 50ms): Drum pads, MIDI keys, A/B toggles, and Play/Stop buttons must respond immediately on pointerdown / keydown.
-
-UI Transitions (150ms – 200ms ease-out): Use subtle opacity/transform transitions only for drawer toggles, tab switches, or grading feedback badges.
-
-FORBIDDEN Animations: No scroll-reveal text, no bouncing cards, no slow page fades (>250ms), no decorative background blobs.
-
-5. Audio Component Standards
-
-NEVER use raw browser <audio> elements or unstyled <input type="range"> sliders.
-
-Custom Controls Required:
-
-Transport Bar: Play/Pause, Stop, Loop region toggle, BPM stepper, and Monospace timecode.
-
-Rotary Knobs / Faders: Support vertical mouse-drag adjustment, double-click to reset to default, and live numeric tooltip.
-
-A/B/X Switcher: Hardware-style illuminated buttons with keyboard shortcuts (1, 2, 3 or A, B, X).
-
-Meters: Segmented or smooth Peak/LUFS meters with clear -6 dB and 0 dB markers.
-
-6. Anti-Patterns (Strict Prohibitions)
-
-Do NOT generate walls of text or multi-paragraph tutorials inside the workspace.
-
-Do NOT leave empty whitespace gaps or uneven card heights.
-
-Do NOT expose raw backend filenames, internal IDs, or developer debug dumps in the UI.
-
-Do NOT require mouse-only interaction for repetitive drills—always wire keyboard shortcuts (Space, L, 1/2, Enter).
-
-7. Mandatory Visual Review Loop
-
-After implementing or modifying any UI screen, verify against this checklist (ideally by inspecting a rendered desktop screenshot at 1440x900 and 1280x720):
-
-Does the entire primary workspace fit cleanly in 100vh without awkward outer scrollbars?
-
-Can a user identify the Play button and the main interactive audio stage within 2 seconds?
-
-Are all numeric values (BPM, dB, Hz, time) aligned with tabular-nums?
-
-Is every border, label, and active state clearly legible against #13161C / #1B1F28 surfaces?
+After implementing or modifying any UI screen, verify against this checklist via desktop screenshots at `1440x900` (and `1280x720` when applicable):
+- Does the entire primary workspace fit cleanly in `100vh` without outer scrollbars or bottom clipping?
+- Is 92% of the UI calm neutral (`#0A0C10` / `#101319` / `#151922`) with `#E5C17A` Champagne reserved for primary focus?
+- Are all numeric values (`BPM`, `dB`, `Hz`, `LUFS`, time, counts) aligned with `tabular-nums`?
+- Are all borders, labels, meters, and active states crisp and legible with zero console errors?

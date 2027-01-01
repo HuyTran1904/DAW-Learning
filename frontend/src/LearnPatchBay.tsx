@@ -4,6 +4,7 @@ import { ArrowUpRight, Crosshair } from "lucide-react";
 import type { Lesson } from "./models";
 import {
   buildPatchBayGraph,
+  DOMAIN_META,
   GENRE_FILTERS,
   PATCH_CARD_H,
   PATCH_CARD_W,
@@ -156,7 +157,7 @@ export function LearnPatchBay({
               <i className="legendDot done" /> Đủ 3/3
             </span>
             <span>
-              <i className="legendDot due learnPulseLed" /> Đến hạn ôn
+              <i className="legendDot due" /> Đến hạn ôn
             </span>
           </div>
 
@@ -276,13 +277,18 @@ export function LearnPatchBay({
                   }}
                 >
                   <div className="skillCardTop">
-                    <span className="skillCodeBadge studioMono">
-                      {node.code}
+                    <span className="skillCodeGroup">
+                      <span className="skillCodeBadge studioMono">
+                        {node.code}
+                      </span>
+                      <span className="skillDomainMicro">
+                        {DOMAIN_META[node.domain].shortLabel}
+                      </span>
                     </span>
                     <div className="skillCardMetaRight">
                       {lesson.due ? (
                         <i
-                          className="skillStatusDot due learnPulseLed"
+                          className="skillStatusDot due"
                           title="Đến hạn ôn"
                         />
                       ) : lesson.confirmed || lesson.steps >= 3 ? (

@@ -158,17 +158,19 @@ test("Self study every unit via index and keyboard @pc", async ({
     await page.request.get(server.url + "/api/v1/self/units")
   ).json();
   const ui = page.locator(".self");
+  const chapters=ui.getByRole("navigation",{name:"Danh sách 35 chương"}).getByRole("button")
+  await expect(chapters).toHaveCount(35)
+  expect(units).toHaveLength(350)
+  let selected=""
   for (const x of units) {
+    if (selected!==x.module){
+      await chapters.filter({hasText:x.module}).first().press("Enter")
+      selected=x.module
+    }
     const link = ui
       .locator('a[href="/learn/self/' + x.id + '"]')
       .filter({ hasText: x.id })
       .first();
-    const d = link.locator("xpath=ancestor::details[1]");
-    // A restored group is already expanded. Verify the keyboard target both
-    // when opening a new group and when resuming within the previous one.
-    if (!(await d.evaluate(element => (element as HTMLDetailsElement).open))) {
-      await d.locator("summary").first().click();
-    }
     await expect(link).toBeVisible();
     await link.press("Enter");
     await expect(ui.getByRole("heading", { level: 1 })).toHaveText(x.goal);

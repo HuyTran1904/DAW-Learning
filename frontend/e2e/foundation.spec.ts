@@ -127,7 +127,7 @@ test("16 bars draft export submit and return @pc", async ({
   await w.getByLabel("Ô 16", { exact: true }).click();
   await w.getByLabel("Vỗ tay 4", { exact: true }).click();
   await w.getByLabel("Ô 9", { exact: true }).click();
-  await w.getByText("Lưu nháp").click();
+  await w.getByRole("button", { name: "Lưu nháp", exact: true }).click();
   await expect(w.getByText(/Đã lưu nháp/)).toBeVisible();
   await page.reload();
   await expect(w.getByLabel("Ô 9", { exact: true })).toHaveAttribute(
@@ -327,7 +327,7 @@ test("Four to sixteen, full listening and export @pc", async ({
   await expect(page.locator(".studioTelemetryBar")).toHaveCount(0);
   await w.getByText("Nhân 4 → 8 ô").click();
   await w.getByText("Nhân 8 → 16 ô").click();
-  await w.getByText("Lưu nháp").click();
+  await w.getByRole("button", { name: "Lưu nháp", exact: true }).click();
   await expect(w.getByText(/Đã lưu nháp/)).toBeVisible();
   await page.goto(server.url + "/today");
   const resume = page.locator(".study10 a.action10");
@@ -394,3 +394,21 @@ test("Self study passes the open book to practice and back @pc", async ({
   await w.getByText("Về bài · F03.02").click();
   await expect(ui.locator(".snav").first()).toContainText("Đàn / Vòng mới");
 });
+
+test("T02 challenge keeps assistance and hides the answer @pc",async({page,server}, info)=>{
+ await page.goto(server.url+"/learn/foundation/practice?skill=grid&seed=1&mode=exam")
+ const w=page.locator(".fd")
+ await expect(w.getByText(/Đang kiểm tra/)).toBeVisible()
+ await expect(w).not.toContainText("1 dài 2")
+ await expect(w.getByLabel("Bước 1 dài 0",{exact:true})).toHaveAttribute("aria-pressed","false")
+ await page.screenshot({path:info.outputPath("exam.png")})
+ await w.getByText("Gợi ý 0/2").click()
+ await expect(w.getByText(/Luyện có hỗ trợ/)).toBeVisible()
+ await page.reload()
+ await expect(w.getByText(/Luyện có hỗ trợ/)).toBeVisible()
+ await w.getByText("Gợi ý 1/2").click()
+ await expect(w).toContainText("1 dài 2")
+ await w.getByText("Đề mới",{exact:true}).click()
+ await expect(w.getByText(/Đang kiểm tra/)).toBeVisible()
+ await expect(w).not.toContainText("1 dài 2")
+})
