@@ -1,0 +1,104 @@
+.fd .daw {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.fd .daw :is(fieldset, details) {
+  min-width: 0;
+}
+.fd .daw :is(h2, h3) {
+  margin: 6px 0 10px;
+}
+.fd .daw :is(label, small, output) {
+  display: block;
+  line-height: 1.55;
+  margin-block: 6px;
+}
+.fd .daw :is(output, small, input[type="number"]) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.fd .daw .fd-row {
+  row-gap: 5px;
+  margin: 5px 0;
+}
+.fd .daw button {
+  white-space: normal;
+}
+.fd .daw :focus-visible {
+  outline: 2px solid rgba(229, 193, 122, 0.65);
+  outline-offset: 2px;
+}
+.fd .daw button:active {
+  transform: scale(0.98);
+  transition: transform 45ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fd .daw button:active {
+    transform: none;
+    transition: none;
+  }
+}
+
+.fd .daw label:has(input[type="checkbox"]) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.fd .daw input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  accent-color: #e5c17a;
+}
+.fd .daw fieldset {
+  margin: 8px 0;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.fd .daw button + button {
+  margin: 3px;
+}
+.fd .daw :is(select, input) {
+  max-width: 100%;
+}
+.fd .daw summary {
+  cursor: pointer;
+}
+
+.dawLedger dialog {
+  margin: auto;
+  width: min(700px, 85vw);
+  max-height: 75vh;
+  padding: 22px;
+  background: var(--bg-panel, #101319);
+  color: var(--text-primary, #f3f5f8);
+  border: 1px solid var(--border-active);
+  border-radius: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.dawLedger dialog::backdrop {
+  background: rgba(10, 12, 16, 0.8);
+}
+.dawLedger summary,
+.dawLedger button,
+.dawLedger select {
+  cursor: pointer;
+  background: var(--bg-control, #1c212d);
+  padding: 7px 12px;
+  color: inherit;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+}
+.dawLedger a {
+  color: var(--accent-champagne, #e5c17a);
+}
+.dawLedger :focus-visible {
+  outline: 2px solid rgba(229, 193, 122, 0.65);
+}
+.dawLedger article {
+  margin: 12px 0;
+}

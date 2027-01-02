@@ -17,6 +17,7 @@ interface ProgressWorkspaceProps {
   refresh: () => void;
 }
 
+import {DawLedger} from "./DawLedger"
 export function ProgressWorkspace({ data, refresh }: ProgressWorkspaceProps) {
   const [calendar, setCalendar] = useState<CalendarData>();
   const [activeTab, setActiveTab] = useState<ProgressLogTab>("clap");
@@ -145,6 +146,7 @@ export function ProgressWorkspace({ data, refresh }: ProgressWorkspaceProps) {
         onAddMinutes={() => void handleAddMinutes()}
       />
 
+      <DawLedger/>
       <div className="prSplitWorkspace">
         {/* Left Column (~63%) — 3 Balanced Tiers */}
         <div className="prLeftColumn">

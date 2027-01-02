@@ -703,6 +703,15 @@ export type MetricPair = {
   target?: number | null;
   upper?: number | null;
 };
+export type MidiRegion = {
+  ppq: number;
+  end: number;
+  notes: Array<ReturnedNote>;
+  tempo: Array<TempoPoint>;
+  implicit: boolean;
+  overlapping: boolean;
+  controls: boolean;
+};
 export type Milestone = {
   mark: "new" | "read" | "tried" | "submitted" | "checked" | "skipped";
   note: string;
@@ -768,6 +777,13 @@ export type PageRow = {
   revision: number;
   saved: string;
   payload: string;
+};
+export type PageTransfer = {
+  profile: string;
+  project: string;
+  lane: string;
+  pages: Array<string>;
+  saved?: Array<string>;
 };
 export type PageWrite = {
   profile: string;
@@ -947,6 +963,14 @@ export type PracticeMemory = {
   reasons: Array<string>;
   resume: boolean;
 };
+export type PracticeNote = {
+  pitch: number;
+  tick: number;
+  length: number;
+  velocity: number;
+  track: "Kick" | "Clap" | "HiHat" | "Bass" | "Piano";
+  layer: "Kick" | "Clap" | "HiHat" | "Bass" | "Keys" | "Lead";
+};
 export type PracticePreview = {
   scene: string;
   level: string;
@@ -958,6 +982,12 @@ export type PracticeQuery = {
   kind: "beat" | "demo" | "brief" | "free" | "paid";
   revision: number;
   data: WorkData;
+};
+export type PracticeScore = {
+  notes: Array<PracticeNote>;
+  bpm: number;
+  start: number;
+  bars: number;
 };
 export type PracticeStep = {
   action: string;
@@ -1058,6 +1088,15 @@ export type Result = {
   saved: string;
   attempt_id: string;
 };
+export type ReturnedNote = {
+  lane: number;
+  name: string;
+  channel: number;
+  pitch: number;
+  tick: number;
+  length: number;
+  velocity: number;
+};
 export type ReviewContext = {
   kind: "groove" | "reference" | "melody" | "voicing" | "lowend" | "vocal" | "arrangement";
   genre?: string;
@@ -1072,6 +1111,9 @@ export type ReviewMetric = {
   extra?: number;
 };
 export type ReviewPlan = {
+  recurring?: string;
+  correction?: string;
+  challenge?: number;
   formulas: number;
   recognized: number;
   legacy_scale: boolean;
@@ -1392,6 +1434,10 @@ export type TeachingPlan = {
   check: string;
   followup: string;
 };
+export type TempoPoint = {
+  tick: number;
+  micros: number;
+};
 export type Ticket = {
   id: string;
 };
@@ -1408,6 +1454,12 @@ export type Trial = {
   actual: Array<"A" | "B">;
   choices: Array<"A" | "B">;
   metric: "rms" | "crest" | "bass" | "side";
+};
+export type TrialReview = {
+  skill: string;
+  distinct: number;
+  due: number;
+  round: number;
 };
 export type Unit = {
   durations?: Array<number>;

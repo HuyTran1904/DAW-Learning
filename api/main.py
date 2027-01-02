@@ -6,6 +6,7 @@ from pathlib import Path
 import sqlite3
 from urllib.parse import unquote
 from starlette.concurrency import run_in_threadpool
+from starlette.requests import ClientDisconnect
 from coach.audio import MAX_UPLOAD_BYTES
 
 from fastapi import APIRouter, FastAPI, Request, Response, HTTPException
@@ -122,6 +123,10 @@ def create_app(path: Path) -> FastAPI:
                 limit=MAX_UPLOAD_BYTES
             if request.url.path in {"/api/v1/production/save", "/api/v1/songs", "/api/v1/self/save", "/api/v1/projects16/save", "/api/v1/projects16/guide"}:
                 limit=256*1024
+            if request.url.path.startswith("/api/v1/midi/region"):
+                limit=1024*1024
+            if request.url.path in {"/api/v1/production/import","/api/v1/production/validate"}:
+                limit=8*1024**2
             if request.url.path=="/api/v1/recover":
                 limit=128*1024**2
             if request.url.path=="/api/v1/delivery":
@@ -135,6 +140,11 @@ def create_app(path: Path) -> FastAPI:
             response.headers["Content-Security-Policy"] = "connect-src 'self'; media-src 'self' blob:; font-src 'self'; img-src 'self' data: blob:"
         response.headers["Cache-Control"] = "no-store"
         return response
+
+    @app.exception_handler(ClientDisconnect)
+    async def cancelled_upload(_: Request, exc: ClientDisconnect) -> JSONResponse:
+        # Leaving a workspace may cancel the body stream before validation.
+        return error(499, "client_disconnected")
 
     @app.exception_handler(sqlite3.Error)
     async def storage(_: Request, exc: Exception) -> JSONResponse:
@@ -252,6 +262,14 @@ def create_app(path: Path) -> FastAPI:
     @api.post("/midi")
     async def read_midi(request: Request) -> service.Score:
         return await run_in_threadpool(midi.decode, await request.body())
+
+    @api.post("/midi/region")
+    async def read_region(request: Request) -> midi.MidiRegion:
+        return await run_in_threadpool(midi.read_region, await request.body())
+
+    @api.post("/midi/region/export")
+    def write_region(score: midi.PracticeScore) -> Response:
+        return Response(midi.write_region(score),media_type="audio/midi")
 
     @api.post("/midi/export")
     def write_midi(score: service.Score) -> Response:

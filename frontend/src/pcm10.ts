@@ -58,8 +58,14 @@ export function wave24(channels: Float32Array[], rate: number) {
   return pcmWave(channels,rate,24)
 }
 export function pcmWave(channels: Float32Array[], rate: number, bits:16|24) {
+  if (![44100, 48000].includes(rate)) throw new RangeError("Định dạng WAV");
+  return sourcePcmWave(channels, rate, bits);
+}
+
+// Audio excerpts keep the decoded sample clock. Delivery presets stay restricted above.
+export function sourcePcmWave(channels: Float32Array[], rate: number, bits:16|24) {
   const size=bits/8
-  if (![44100, 48000].includes(rate) || ![1, 2].includes(channels.length))
+  if (!Number.isInteger(rate) || rate < 8000 || rate > 384000 || ![1, 2].includes(channels.length))
     throw new RangeError("Định dạng WAV");
   const frames = channels[0].length;
   for (const c of channels) {

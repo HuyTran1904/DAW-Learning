@@ -283,8 +283,8 @@ export function mixdown(
   solo = "Tất cả",
   linear = false,
   rate = 44100,
+  notes = sequence(m, start, count, linear),
 ): AudioPair {
-  const notes = sequence(m, start, count, linear);
   const frames = Math.round((count * 240 * rate) / m.piece.bpm);
   if (frames < 1 || frames > rate * 300)
     throw Error("Chọn đoạn từ một ô tới năm phút.");

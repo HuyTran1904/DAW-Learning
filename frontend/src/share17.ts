@@ -119,7 +119,7 @@ export function packFiles(files:[string,ArrayBuffer][]) {
     offset += head.length + data.byteLength;
   }
   for(const [name,data] of files){
-    if(!/^[a-z0-9_-]+\.(?:html|wav|json)$/i.test(name))throw Error("Tên tệp không hợp lệ.")
+    if(!/^[a-z0-9_-]+\.(?:html|wav|json|mid)$/i.test(name))throw Error("Tên tệp không hợp lệ.")
     add(name,new Uint8Array(data))
   }
   const end = new DataView(new ArrayBuffer(22));

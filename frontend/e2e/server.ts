@@ -11,6 +11,7 @@ export const test = base.extend<{
   simulateTeacher: boolean | "scope" | "usage" | "repeat";
   server: {
     url: string;
+    libraryRoot: string;
     restart: () => Promise<void>;
     stop: () => Promise<void>;
   };
@@ -58,6 +59,7 @@ export const test = base.extend<{
     try {
       await use({
         url: "http://127.0.0.1:" + port,
+        libraryRoot: root,
         stop: () => stop(),
         restart: async () => {
           await stop();

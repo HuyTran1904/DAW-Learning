@@ -1,3 +1,9 @@
+import { VideoBrief } from "./VideoBrief";
+import { ProductionFeedback } from "./ProductionFeedback";
+import { ProjectPack } from "./ProjectPack";
+import { sourceAudio } from "./productionMedia";
+import { ProjectTrial } from "./SkillTrials";
+import { SessionTools, recordPoint, type ReturnPoint } from "./SessionFocus";
 import { useEffect, useState, useRef } from "react";
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { type BookSession, SwitchBook } from "./FoundationBook";
@@ -29,6 +35,8 @@ import {
   type ProductionData,
 } from "./productionDelivery";
 import { Delivery, scenarios } from "./ProductionDeliveryPanel";
+import {DawPractice} from "./DawPractice"
+import {route as practiceRoute} from "./dawExchange"
 export const lanes = ["pop", "rap", "house", "final"];
 const initial: ProductionData = {
   mix: initMix(),
@@ -43,6 +51,7 @@ export function ProductionRoom(session: BookSession) {
   const [params] = useSearchParams(),
     requested = params.get("lane") ?? "pop";
   const lane = lanes.includes(requested) ? requested : "pop";
+  if(params.get("practice")==="fl")return <DawPractice {...session} key={JSON.stringify([session.book,lane,params.toString()])} lane={lane}/>
   return (
     <ProductionStudio
       {...session}
@@ -56,6 +65,11 @@ function ProductionStudio({
   open,
   lane,
 }: BookSession & { lane: string }) {
+  const trial = useLocation().state ?? {};
+  const resumePoint = useRef(
+    useLocation().state?.returnPoint as ReturnPoint | undefined,
+  );
+  const [completed, listened] = useState("");
   const endings = useLocation().state?.circleDrafts as
     ListeningExample[] | undefined;
   const [, setParams] = useSearchParams();
@@ -93,6 +107,61 @@ function ProductionStudio({
   const start = linear
     ? cue - 1
     : Math.floor((times[mark] * m.piece.bpm) / 240);
+  useEffect(() => {
+    if (!s.loaded || !lesson) return;
+    const x = resumePoint.current;
+    if (x?.lane === lane && JSON.stringify(book) === JSON.stringify(x.book)) {
+      resumePoint.current = undefined;
+      const saved = s.rows[x.revision - 1];
+      if (!x.draft && !saved && x.revision) {
+        say("Không tìm thấy bản đã lưu.");
+        return;
+      }
+      load({
+        ...((x.draft as ProductionData) ??
+          (saved ? JSON.parse(saved.payload) : initial)),
+        step: x.step,
+      });
+      seek(x.cursor + 1);
+      select(x.mark ?? 0);
+      hide(x.hint === "Tự làm");
+      view(x.compare ?? 0);
+      listened(x.heard);
+      if (x.revision !== s.rows.length)
+        say("Sổ đã có phiên bản khác. Lưu sẽ tạo bản mới.");
+      return;
+    }
+    if (
+      !recordPoint({
+        book,
+        kind: "production",
+        lane,
+        revision: s.rows.length,
+        compare: revision,
+        cursor: cue - 1,
+        step: stage,
+        mark,
+        tab: lesson.title,
+        hint: hidden ? "Tự làm" : "Mở hướng dẫn",
+        heard: completed,
+        draft: d,
+      })
+    )
+      say("Không lưu được vị trí. Hãy lưu phiên bản.");
+  }, [
+    s.loaded,
+    lesson,
+    book,
+    lane,
+    s.rows,
+    d,
+    stage,
+    cue,
+    mark,
+    hidden,
+    completed,
+    revision,
+  ]);
   function stop() {
     run.current++;
     p.stop();
@@ -120,10 +189,12 @@ function ProductionStudio({
   }, [book]);
   function update(patch: Partial<Mix>, capture = false) {
     stop();
+    listened("");
     undo.current = [...undo.current.slice(-19), m];
     s.change({
       check: undefined,
       mix: { ...m, ...patch },
+      ...(d.feedback?.length ? { text: { ...t, recheck: "yes" } } : {}),
       ...(capture ? { capture: structuredClone(m) } : {}),
     });
   }
@@ -145,6 +216,7 @@ function ProductionStudio({
       return copy;
     }
     stop();
+    listened("");
     undo.current = [...undo.current.slice(-19), m];
     s.change({
       mix: draft(endings[1]),
@@ -176,7 +248,13 @@ function ProductionStudio({
       </label>
     );
   }
-  function playAudio(a: AudioPair, title: string, from = 0, seconds = 0) {
+  function playAudio(
+    a: AudioPair,
+    title: string,
+    from = 0,
+    seconds = 0,
+    repeatClip = loop,
+  ) {
     const first = Math.round(from * a.rate);
     if (first < 0 || first >= a.channels[0].length)
       throw Error("Mốc ngoài bản. Đặt lại mốc.");
@@ -192,7 +270,9 @@ function ProductionStudio({
     const peak = Math.max(...clip.channels.map((x) => inspectPcm(x).peak));
     if (!peak)
       throw Error("Đoạn đang im. Kiểm tra ô nguồn hoặc chọn lớp có tiếng.");
-    p.playPcm(monitor(clip), a.rate, title, loop);
+    p.playPcm(monitor(clip), a.rate, title, repeatClip, () =>
+      listened("Đã nghe " + title + " · mốc " + (mark + 1)),
+    );
     say(
       title +
         " · " +
@@ -216,7 +296,12 @@ function ProductionStudio({
       const from = markers(selected)[mark];
       if (!whole && !linear && from >= duration(selected))
         throw Error("Mốc ngoài bản. Đặt lại mốc.");
-      if (selected.external || whole || (pinned && which === "B")) {
+      if (
+        selected.external ||
+        selected.cut ||
+        whole ||
+        (pinned && which === "B")
+      ) {
         wait(true);
         const a = await bounce(selected);
         if (run.current === token)
@@ -273,12 +358,17 @@ function ProductionStudio({
   function load(x: ProductionData) {
     stop();
     reference(undefined);
+    listened("");
     undo.current = [];
     part("Tất cả");
     seek(1);
     s.change({
       ...x,
       external: x.external,
+      reference: x.reference,
+      cut: x.cut,
+      projectId: d.projectId ?? x.projectId,
+      feedback: d.feedback ?? x.feedback,
       capture: x.capture,
       bits: x.bits,
       check: x.check,
@@ -297,16 +387,22 @@ function ProductionStudio({
         load({
           ...initial,
           mix: initMix(),
-          text: { ...t, origin: "", quietOK: "" },
+          text: { ...t, origin: "", quietOK: "", recheck: "yes" },
           external: read.proof,
+          reference: d.reference,
           bits: read.proof.subtype === "PCM_16" ? 16 : 24,
           rate: read.proof.rate === 48000 ? 48000 : 44100,
           unit: "Giây",
           marks: [0, Number((read.proof.seconds / 2).toFixed(2))],
         });
       } else {
+        await mediaFile(mediaKey(read.proof), file);
+        if (token !== run.current) return;
         reference(read.audio);
-        s.change({ text: { ...t, reference: report(read) } });
+        s.change({
+          reference: read.proof,
+          text: { ...t, reference: report(read) },
+        });
       }
       say(report(read));
     } catch (e) {
@@ -448,6 +544,32 @@ function ProductionStudio({
         </output>
         <fieldset disabled={waiting || s.busy}>
           {stage === 0 && (
+            <VideoBrief
+              {...{
+                d,
+                rows: s.rows,
+                change: s.change,
+                save: s.save,
+                perform,
+                play: playAudio,
+                stop,
+              }}
+            />
+          )}
+          <ProjectTrial
+            heard={completed}
+            book={{ ...book, lane }}
+            rows={s.rows}
+            save={s.save}
+            d={d}
+            start={trial}
+            load={load}
+            change={s.change}
+            play={(a, label) =>
+              perform(async () => () => playAudio(a, label, 0, 0, false))
+            }
+          />
+          {stage === 0 && (
             <>
               <div className="fd-row">
                 <button onClick={() => load({ ...initial, mix: initMix() })}>
@@ -462,7 +584,12 @@ function ProductionStudio({
                       if (r)
                         load({
                           ...initial,
-                          text: { ...t, origin: "", quietOK: "" },
+                          text: {
+                            ...t,
+                            origin: "",
+                            quietOK: "",
+                            recheck: "yes",
+                          },
                           mix: initMix(structuredClone(r.data)),
                           source: r.revision,
                         });
@@ -500,12 +627,13 @@ function ProductionStudio({
                     }}
                   />
                 </label>
-                {ref && (
+                {(ref || d.reference) && (
                   <button
                     onClick={() =>
-                      perform(
-                        async () => () => playAudio(ref, "Tham khảo", 0, 8),
-                      )
+                      perform(async () => {
+                        const audio = ref ?? (await sourceAudio(d.reference!));
+                        return () => playAudio(audio, "Tham khảo", 0, 8);
+                      })
                     }
                   >
                     Nghe tham khảo
@@ -592,6 +720,20 @@ function ProductionStudio({
                 }}
               />
             ))}
+          {stage === 8 && s.rows.length > 0 && (
+            <ProductionFeedback
+              rows={s.rows}
+              d={d}
+              change={s.change}
+              stop={stop}
+              listen={(v, label, from, seconds, repeat = false) =>
+                perform(async () => {
+                  const audio = await bounce(v);
+                  return () => playAudio(audio, label, from, seconds, repeat);
+                })
+              }
+            />
+          )}
           {(stage === 0 || stage >= 7) && (
             <Delivery
               {...{ d, scenario, update, field, stop, perform }}
@@ -619,6 +761,7 @@ function ProductionStudio({
           {lesson.title} · {book.project}
         </h2>
         <SwitchBook book={book} open={open} />
+        <Link to={practiceRoute(lane)+(s.rows.length?"&source=mix-"+(revision||s.rows.length)+"&bar="+(linear?cue:Math.max(1,start+1)):"")} state={{foundationBook:book}}>Thực hành trong FL Studio</Link>
         <label>
           Dự án sản xuất
           <select
@@ -651,7 +794,12 @@ function ProductionStudio({
           <button
             disabled={s.busy || waiting}
             onClick={async () => {
-              if (await s.save()) {
+              if (
+                await s.save({
+                  ...d,
+                  projectId: d.projectId ?? crypto.randomUUID(),
+                })
+              ) {
                 say("Đã lưu bản " + (s.rows.length + 1));
                 view(0);
               }
@@ -698,6 +846,36 @@ function ProductionStudio({
             </button>
           </>
         )}
+        <ProjectPack
+          book={{ ...book, lane }}
+          d={d}
+          rows={s.rows}
+          play={(a) => perform(async () => () => playAudio(a, "Thử WAV", 0, 8))}
+          replace={(f) => void importAudio(f, "source")}
+        />
+        {t.recheck === "yes" && (
+          <small>
+            Đã đổi nguồn hoặc mix. Đo và đối chiếu lại, nhận xét cũ vẫn thuộc
+            bản gốc.
+          </small>
+        )}
+        {t.importDraft === "yes" && (
+          <small>Khôi phục từ nháp · chưa xác nhận giao.</small>
+        )}
+        <SessionTools
+          book={book}
+          skill={
+            stage === 1
+              ? "grid"
+              : stage === 2
+                ? "chord"
+                : stage === 3
+                  ? "scale"
+                  : stage === 6
+                    ? "ear"
+                    : undefined
+          }
+        />
         <p>{lesson.independent}</p>
         <button aria-pressed={hidden} onClick={() => hide(!hidden)}>
           {hidden ? "Xem hướng dẫn" : "Tự làm"}

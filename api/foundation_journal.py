@@ -40,6 +40,9 @@ class JournalEvent(Model):
 
 
 class ReviewPlan(Model):
+    recurring: str = ""
+    correction: str = ""
+    challenge: int = 0
     formulas: int
     recognized: int
     legacy_scale: bool
@@ -239,7 +242,24 @@ def plan(skill: Skill, events: list[JournalEvent], policy: Policy = Policy(), *,
     if exhausted:
         state += " · " + ("Đang giữ đề mới cho lần ôn" if available else "Hết đề độc lập, hãy thử vận dụng")
     seed = available[0] if not exhausted else 1
-    return ReviewPlan(formulas=len(formulas), recognized=sum(k[0]==-1 for k in seen),
+    errors: dict[str,set[tuple[int,...]]] = {}
+    messages: dict[str,str] = {}
+    for event in recent[-16:]:
+        answer=event.request.answer
+        if (event.request.action!="check" or answer.listening!="heard" or not answer.seed
+                or event.request.mode=="example" or answer.hint):
+            continue
+        code=event.feedback.code
+        if code in {"ok","application","missing","unheard"}:
+            continue
+        errors.setdefault(code,set()).add(identity(skill,answer.seed))
+        messages[code]=event.feedback.detail.split(" Đáp án")[0][:144]
+    recurring=next((k for k in reversed(errors) if len(errors[k])>=2),"")
+    attempted=seen | assisted | previewed | {identity(skill,e.request.answer.seed) for e in recent}
+    fresh=[n for n in range(2000,2000+COUNTS[skill]) if identity(skill,n) not in attempted
+           and (skill!="chord" or (chord_goal(n)[2] and chord_goal(n)[3]))]
+    challenge=fresh[0] if len(fresh)>reserve else 0
+    return ReviewPlan(recurring=recurring,correction=messages.get(recurring,""),challenge=challenge,formulas=len(formulas), recognized=sum(k[0]==-1 for k in seen),
                       legacy_scale=legacy_scale, retry=retry,skill=skill,stage=state,due=due,round=level,seed=seed,last=last,recent=recent[-10:],
                       ready=ready, confirmation=confirm, assisted=identity(skill, selected) in assisted,viewed=viewed,
                       current=current, exhausted=exhausted,

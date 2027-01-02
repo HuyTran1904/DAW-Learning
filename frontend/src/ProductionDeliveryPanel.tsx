@@ -1,3 +1,4 @@
+import { unresolved } from "./productionReview";
 import { useState, type ReactNode } from "react";
 import type { PageRow } from "./models";
 import { Numeric, Choice } from "./ProductionControls";
@@ -127,7 +128,16 @@ export function Delivery({
   const verify = (file?: File) =>
     perform(async () => {
       const check = await measure(d, file);
-      return () => change({ check, text: { ...t, origin: "", quietOK: "" } });
+      return () =>
+        change({
+          check,
+          text: {
+            ...t,
+            reloaded: file ? check.proof.digest : "",
+            origin: "",
+            quietOK: "",
+          },
+        });
     });
   const selected = rows.find((r) => r.revision === Number(t.chosen));
   const x: ProductionData | undefined =
@@ -254,7 +264,7 @@ export function Delivery({
                     return () =>
                       change({
                         check: { ...c, stems },
-                        text: { ...t, origin: "" },
+                        text: { ...t, origin: "", recheck: "yes" },
                       });
                   }),
                 )}
@@ -304,7 +314,8 @@ export function Delivery({
   const notes = Object.fromEntries(
     publicFields.map(([k]) => [k, t[key + k] || ""]),
   );
-  const signature = JSON.stringify([t.chosen, notes, rows.length]);
+  const open = unresolved(d.feedback, Number(t.chosen));
+  const signature = JSON.stringify([t.chosen, notes, rows.length, open]);
   const issues = x ? problems(x) : [];
   return (
     <>
@@ -335,6 +346,12 @@ export function Delivery({
       {x && selected && (
         <>
           <h3>Hồ sơ riêng · Bản {selected.revision}</h3>
+          {open > 0 && (
+            <p role="status">
+              Chỉ giao nháp · còn {open} ý kiến mở trên bản này. Nội dung riêng
+              không đi kèm.
+            </p>
+          )}
           <p>
             {x.text.goal} · {x.text.reply}
           </p>
@@ -440,6 +457,7 @@ export function Delivery({
                   selected.revision,
                   rows.map((r) => r.revision),
                   notes,
+                  open,
                 );
                 return () => saveBlob(zip, "ban-giao.zip");
               })

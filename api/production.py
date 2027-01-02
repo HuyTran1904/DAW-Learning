@@ -1,7 +1,13 @@
 """Versioned production notebook. No media or absolute paths are stored."""
 from contextlib import closing
 from pathlib import Path
+from datetime import datetime
+from .foundation_journal import Policy
 import sqlite3
+import math
+from uuid import uuid4
+from .foundation_piece import PieceData
+from .selfstudy import WaveProof
 import json
 from fastapi import APIRouter
 from pydantic import Field, field_validator
@@ -11,7 +17,7 @@ from .foundation import ListeningExample, line, stack, note
 
 
 class PageKey(Notebook):
-    lane: str = Field(pattern=r"^(theory-[0-5]|pop|rap|house|final)$")
+    lane: str = Field(pattern=r"^(theory-[0-5]|(daw-)?(pop|rap|house|final))$")
 
 
 class PageWrite(PageKey):
@@ -25,6 +31,74 @@ class PageWrite(PageKey):
         if not isinstance(json.loads(value), dict):
             raise ValueError('page')
         return value
+
+
+def validate_transfer_page(body: str) -> None:
+    # Imported notebooks are untrusted. Bound work before rendering any audio.
+    d = json.loads(body)
+    if not isinstance(d, dict) or not 2 <= len(body) <= 120000:
+        raise ValueError("page")
+    if d["step"] not in range(10) or d["rate"] not in (44100, 48000) or d.get("bits",24) not in (16,24):
+        raise ValueError("settings")
+    if d["unit"] not in ("Ô","Giây") or len(d["marks"]) != 2 or not all(
+            math.isfinite(x) and 0 <= x <= 1800 for x in d["marks"]):
+        raise ValueError("markers")
+    if not all(isinstance(x,str) for x in d["text"].values()):
+        raise ValueError("notes")
+    for mix in [d["mix"]] + ([d["capture"]] if "capture" in d else []):
+        piece = PieceData.model_validate(mix["piece"])
+        sections = mix["sections"]
+        if not 1 <= len(sections) <= 64 or any(
+                type(s["bars"]) is not int or not 1 <= s["bars"] <= 128
+                or type(s["from"]) is not int or not 1 <= s["from"] <= 16
+                or s["shape"] not in ("full","thin","lift","break") for s in sections):
+            raise ValueError("sections")
+        if sum(s["bars"] for s in sections)*240 > piece.bpm*300:
+            raise ValueError("duration")
+        for name in ("gain","pan"):
+            if len(mix[name]) != 6 or any(not -100 <= n <= 100 for n in mix[name]):
+                raise ValueError(name)
+        if not isinstance(mix["synth"],dict):
+            raise ValueError("synth")
+    for name in ("external", "reference"):
+        if name in d:
+            WaveProof.model_validate(d[name])
+    if "cut" in d:
+        cut = d["cut"]
+        if not (0 <= cut.get("voice",0) <= 300 and -12 <= cut.get("duck",0) <= 0 and 0 <= cut.get("fade",0) <= 2):
+            raise ValueError("voice")
+        if not (0 <= cut["from"] <= 300 and 0 < cut["seconds"] <= 300):
+            raise ValueError("cut")
+    if "check" in d:
+        c = d["check"]
+        WaveProof.model_validate(c["proof"])
+        if not set(c["stems"]) <= {"drums.wav","bass.wav","music.wav","voice.wav"}:
+            raise ValueError("stem")
+        for proof in c["stems"].values():
+            WaveProof.model_validate(proof)
+
+
+class PageTransfer(PageKey):
+    pages: list[str] = Field(min_length=1,max_length=128)
+
+    saved: list[str] = Field(default_factory=list,max_length=128)
+
+    @field_validator("saved")
+    @classmethod
+    def timestamps(cls, dates: list[str]) -> list[str]:
+        for date in dates:
+            datetime.strptime(date,"%Y-%m-%d %H:%M:%SZ")
+        return dates
+
+    @field_validator("pages")
+    @classmethod
+    def validate_pages(cls, pages: list[str]) -> list[str]:
+        try:
+            for page in pages:
+                validate_transfer_page(page)
+        except (ValueError, AttributeError, IndexError, TypeError, KeyError, OverflowError, RecursionError) as exc:
+            raise ValueError("invalid production notebook") from exc
+        return pages
 
 
 class PageRow(Model):
@@ -42,6 +116,30 @@ def inspect_work(db: sqlite3.Connection) -> int:
     return count
 
 
+def create_work(db: sqlite3.Connection) -> None:
+    db.execute("""CREATE TABLE IF NOT EXISTS production_work(
+                profile TEXT,project TEXT,lane TEXT,revision INTEGER,operation TEXT,body TEXT,
+                saved TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(profile,project,lane,revision),
+                UNIQUE(profile,project,lane,operation))""")
+
+
+def import_work(path: Path, item: PageTransfer) -> PageKey:
+    if item.lane.startswith(("theory","daw-")) or len(item.saved)>len(item.pages):
+        raise Conflict()
+    file = path.with_name(path.name + ".songs.sqlite3")
+    with closing(sqlite3.connect(file, timeout=4)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        create_work(db)
+        # A new name also isolates unsaved browser drafts and other notebook tables.
+        key = PageKey(profile=item.profile, project=f"{item.project[:38]} · sao {uuid4().hex[:12]}", lane=item.lane)
+        db.executemany("""INSERT INTO production_work(profile,project,lane,revision,operation,body,saved)
+                          VALUES(?,?,?,?,?,?,coalesce(?,CURRENT_TIMESTAMP))""",
+                       [(key.profile,key.project,key.lane,i,str(uuid4()),body,
+                         item.saved[i-1][:-1] if i<=len(item.saved) else None)
+                        for i,body in enumerate(item.pages,1)])
+    return key
+
+
 def revisions(path: Path,key: PageKey) -> list[PageRow]:
     file=path.with_name(path.name+".songs.sqlite3")
     writing=isinstance(key,PageWrite)
@@ -51,10 +149,7 @@ def revisions(path: Path,key: PageKey) -> list[PageRow]:
     with closing(sqlite3.connect(file,timeout=4)) as db,db:
         db.execute("BEGIN IMMEDIATE" if writing else "BEGIN")
         if isinstance(key,PageWrite):
-            db.execute("""CREATE TABLE IF NOT EXISTS production_work(
-                profile TEXT,project TEXT,lane TEXT,revision INTEGER,operation TEXT,body TEXT,
-                saved TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(profile,project,lane,revision),
-                UNIQUE(profile,project,lane,operation))""")
+            create_work(db)
             prior=db.execute("SELECT revision,body FROM production_work WHERE profile=? AND project=? AND lane=? AND operation=?",
                              (*where,key.operation)).fetchone()
             if prior:
@@ -179,15 +274,73 @@ def explore(q: DeepTask) -> DeepResponse:
                         feedback=feedback,correct=bool(feedback) and all(x.endswith("· đúng") for x in feedback))
 
 
+class TrialReview(Model):
+    skill: str
+    distinct: int
+    due: int
+    round: int
+
+
+def trial_reviews(rows: list[PageRow], policy: Policy = Policy()) -> list[TrialReview]:
+    """Self-practice reminders only. Derive them from saved pages, never award mastery."""
+    result = []
+    pages = [(row, json.loads(row.payload)) for row in rows]
+    daw = any(page.get("kind") in ("out", "web", "return") and "plan" in page for _, page in pages)
+    skills = [str(i) for i in range(1, 7)] if daw else ["line", "form", "mix"]
+    for skill in skills:
+        seen: set[str] = set()
+        due = level = 0
+        for row, page in pages:
+            text = page.get("text")
+            if daw:
+                plan = page.get("plan")
+                if not isinstance(plan, dict) or page.get("kind") not in ("web", "return"):
+                    continue
+                if page.get("drill") or page.get("job") or page.get("decision") in ("Thử lại","Tôi muốn thử lại","Chưa xác định"):
+                    continue
+                text = dict(selfTrial=str(plan.get("lesson")), trialHelp="yes" if plan.get("help") or plan.get("mode") == "Có hướng dẫn" else "no",
+                            material=plan.get("source"), reflection=page.get("reason"))
+            if not isinstance(text,dict) or text.get("selfTrial") != skill or text.get("trialHelp") != "no":
+                continue
+            key = text.get("material")
+            if not isinstance(key,str) or not key or key in seen or not text.get("reflection"):
+                continue
+            if skill == "mix" and not page.get("check"):
+                continue
+            at = int(datetime.fromisoformat(row.saved.replace("Z","+00:00")).timestamp())
+            seen.add(key)
+            if due and at >= due:
+                level += 1
+                due = at + policy.later if level == 2 else 0
+            elif not level and len(seen) >= policy.distinct:
+                due, level = at + policy.first, 1
+        result.append(TrialReview(skill=skill,distinct=len(seen),due=due,round=level))
+    return result
+
+
 def production_router(path: Path) -> APIRouter:
     router=APIRouter(prefix="/production")
     @router.post("/read")
     def read(item:PageKey)->list[PageRow]:
         return revisions(path,item)
 
+    @router.post("/trials")
+    def reviews(item: PageKey) -> list[TrialReview]:
+        return trial_reviews(revisions(path,item))
+
     @router.put("/save")
     def save(item:PageWrite)->list[PageRow]:
         return revisions(path,item)
+
+    @router.post("/validate")
+    def validate(item: PageTransfer) -> bool:
+        if item.lane.startswith(("theory","daw-")) or len(item.saved)>len(item.pages):
+            raise Conflict()
+        return True
+
+    @router.put("/import")
+    def transfer(item: PageTransfer) -> PageKey:
+        return import_work(path, item)
 
     router.post("/explore")(explore)
     router.get("/lessons")(production_lessons)

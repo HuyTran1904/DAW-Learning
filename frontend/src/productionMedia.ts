@@ -28,13 +28,84 @@ export async function readMedia(file: File) {
     audio: { channels: pcm, rate: proof.rate },
   };
 }
-export async function mediaFile(digest: string, input?: File): Promise<File> {
-  const db = await new Promise<IDBDatabase>((resolve, reject) => {
+function openMedia() {
+  return new Promise<IDBDatabase>((resolve, reject) => {
     const q = indexedDB.open("local-production-media", 1);
     q.onupgradeneeded = () => q.result.createObjectStore("wave");
     q.onsuccess = () => resolve(q.result);
     q.onerror = () => reject(q.error);
   });
+}
+
+export async function cacheMedia(
+  files: Map<string, File>,
+  signal: AbortSignal,
+) {
+  const db = await openMedia();
+  const added: string[] = [];
+  try {
+    signal.throwIfAborted();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction("wave", "readwrite"),
+        store = tx.objectStore("wave");
+      const abort = () => {
+        try {
+          tx.abort();
+        } catch {
+          /* already completed */
+        }
+      };
+      signal.addEventListener("abort", abort, { once: true });
+      tx.oncomplete = () => {
+        signal.removeEventListener("abort", abort);
+        resolve();
+      };
+      tx.onabort = () => {
+        signal.removeEventListener("abort", abort);
+        reject(Error("Không đủ chỗ lưu WAV hoặc đã hủy nhập."));
+      };
+      files.forEach((file, key) => {
+        const q = store.count(key);
+        q.onsuccess = () => {
+          if (!q.result) {
+            store.add(file, key);
+            added.push(key);
+          }
+        };
+      });
+    });
+  } finally {
+    db.close();
+  }
+  return added;
+}
+// Called only for new cache entries from a rejected batch. Old keys are never deleted.
+export async function discardBatch(keys: string[], stamp: number) {
+  if (!keys.length) return;
+  const db = await openMedia();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction("wave", "readwrite"),
+        store = tx.objectStore("wave");
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(Error("Không dọn được bộ đệm âm thanh."));
+      for (const key of keys) {
+        const file = store.get(key);
+        file.onsuccess = () => {
+          if (
+            file.result?.lastModified === stamp &&
+            file.result?.name === "nguon.wav"
+          )
+            store.delete(key);
+        };
+      }
+    });
+  } finally {
+    db.close();
+  }
+}
+export async function mediaFile(digest: string, input?: File): Promise<File> {
+  const db = await openMedia();
   try {
     return await new Promise<File>((resolve, reject) => {
       const t = db.transaction("wave", input ? "readwrite" : "readonly");

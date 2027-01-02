@@ -79,3 +79,23 @@ Phát bản được phép chia sẻ, kiểm âm lượng dễ chịu, nghe toà
 |---|---|---|---|---|
 | Mốc 1 | | | | |
 | Mốc 2 | | | | |
+
+### Buổi đầu và bàn giao · phiếu riêng trên PC
+
+Sao chép bảng vào sổ cục bộ nếu người tham gia đồng ý. Không ghi tên, đường dẫn, WAV hoặc định danh. Không có thu thập từ xa. Để trống điều chưa quan sát. Ghi thời gian từ lúc mở Hôm nay đến thao tác thay đổi đầu tiên có thể nghe lại. Nếu có gợi ý, ghi thao tác cụ thể đã được giúp.
+
+| Mã buổi | Phút đến thay đổi đầu tiên | Nơi cần giúp | Trở lại đúng sổ, ô và bước | Tự làm đề khác sau khi tắt hướng dẫn | Mở đúng WAV khi đổi thư mục | Điều nghe thấy ở mốc gốc và đối chứng |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+Cho người học tự chọn một phiên bản để giao sau khi đã tạo ba bản. Hỏi vì sao giữ phiên bản đó và cách kiểm tra bản 15 giây. Ghi riêng lời người học, thông số đo và ý kiến người nghe. Không dùng một lần thử làm chứng nhận kỹ năng.
+
+
+### Thực hành DAW và nhận việc
+
+Mỗi nhóm dùng một sổ thử riêng và âm thanh có quyền. Đề nghị giữ bản A, làm rõ điểm chuyển, nghe đối chứng rồi giao bản tự chọn với lời đọc dời sớm một giây. Người quan sát không làm thay. Đánh dấu riêng thao tác được giúp, lỗi thiết bị và điều chưa thể xác minh. Chỉ ghi sự kiện đã quan sát, không lưu tên hoặc tệp của người tham gia vào bảng.
+
+| Nhóm | Tự xuất đúng vùng | Nhập lại đúng phiên bản | Tìm lớp và mốc khác | Tự sửa và kiểm đối chứng | Chọn đúng 30/15 s, xử lý thiếu stem | Mở gói sạch | Cần hỗ trợ ở đâu | Vận dụng sau 48 giờ và 7 ngày |
+|---|---|---|---|---|---|---|---|---|
+| Chưa học nhạc | | | | | | | | |
+| Đã biết DAW | | | | | | | | |

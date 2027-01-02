@@ -1,3 +1,4 @@
+import {SessionFocus} from "./SessionFocus"
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Play, Settings2 } from "lucide-react";
@@ -61,6 +62,7 @@ function readPrefs() {
 }
 
 export function TodayHeroCard({ data }: { data: Library }) {
+  const [chosenMinutes,setChosenMinutes]=useState<number>()
   const [material, pick] = useState(situation);
   const [project] = useState(() => selected());
   const [work, setWork] = useState<WorkLog>();
@@ -315,7 +317,7 @@ export function TodayHeroCard({ data }: { data: Library }) {
             </>
           )}
 
-          {/* Compact Configuration Pill Bar */}
+          <SessionFocus prefs={settings} piece={piece} onBudget={setChosenMinutes} primary={!focus && !active && !alternate && !explicit && !draft && !settings?.length}/>
           <div className="heroConfigPillBar">
             <span className="cfgPill amber studioMono">{pillStyleLabel}</span>
             <span className="cfgPill">{pillGoalLabel}</span>
@@ -491,7 +493,7 @@ export function TodayHeroCard({ data }: { data: Library }) {
 
         {/* Right Column: Interactive Mini Studio Preview (Real 108 BPM Groove + 60fps Canvas) */}
         <TodayMiniStudio
-          sessionMinutes={sessionMins}
+          sessionMinutes={chosenMinutes??sessionMins}
           dueCount={dues.length}
           dueUnit={due?.unit}
           dueLabel={due?.label}

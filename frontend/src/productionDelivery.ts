@@ -22,6 +22,16 @@ export type ProductionData = {
   mix: Mix;
   source: number;
   external?: WaveProof;
+  reference?: WaveProof;
+  projectId?: string;
+  feedback?: import("./productionReview").Feedback[];
+  cut?: {
+    from: number;
+    seconds: number;
+    voice?: number;
+    duck?: number;
+    fade?: number;
+  };
   marks: number[];
   unit: "Ô" | "Giây";
   text: Record<string, string>;
@@ -31,20 +41,64 @@ export type ProductionData = {
   bits?: 16 | 24;
   check?: Check;
 };
-export const duration = (d: ProductionData) =>
+export const sourceDuration = (d: ProductionData) =>
   d.external?.seconds ?? lengthOf(d.mix);
+export const duration = (d: ProductionData) =>
+  d.cut?.seconds ?? sourceDuration(d);
 export function markers(d: ProductionData) {
   return d.marks.map((n) =>
     d.unit === "Ô" ? ((n - 1) * 240) / d.mix.piece.bpm : n,
   );
 }
-export async function bounce(d: ProductionData): Promise<AudioPair> {
+async function uncut(d: ProductionData): Promise<AudioPair> {
   if (!d.external)
     return mixdown(d.mix, 0, bars(d.mix), "Tất cả", false, d.rate);
   const original = await sourceAudio(d.external);
   return d.mix.master || d.mix.mono || d.mix.drive
     ? master(original, d.mix)
     : original;
+}
+export function crop(a: AudioPair, cut: NonNullable<ProductionData["cut"]>) {
+  const start = Math.round(cut.from * a.rate),
+    length = Math.round(cut.seconds * a.rate);
+  if (
+    !Number.isSafeInteger(start) ||
+    !Number.isSafeInteger(length) ||
+    start < 0 ||
+    length <= 0 ||
+    start + length > a.channels[0].length
+  )
+    throw Error(
+      "Vùng cắt vượt nguồn. Rút đoạn hoặc viết lại đuôi trước khi thử.",
+    );
+  const voice = (cut.voice ?? 0) * a.rate,
+    fade = (cut.fade ?? 0) * a.rate;
+  const gain = 10 ** ((cut.duck ?? 0) / 20);
+  return {
+    rate: a.rate,
+    channels: a.channels.map((c) => {
+      const clip = c.slice(start, start + length);
+      for (let i = 0; i < length; i++) {
+        // A three-second voice window, with 100 ms ramps, independent of the ending.
+        const env = Math.max(
+          0,
+          Math.min(
+            1,
+            (i - voice) / (0.1 * a.rate),
+            (voice + 3 * a.rate - i) / (0.1 * a.rate),
+          ),
+        );
+        clip[i] *=
+          (1 + (gain - 1) * env) *
+          (fade > 0 ? Math.min(1, (length - 1 - i) / fade) : 1);
+      }
+      return clip;
+    }),
+  };
+}
+export async function bounce(d: ProductionData): Promise<AudioPair> {
+  const a = await uncut(d);
+  return d.cut ? crop(a, d.cut) : a;
 }
 export async function renderFile(d: ProductionData) {
   const a = await bounce(d);
@@ -82,6 +136,7 @@ export async function measure(
 export async function attachMedia(d: ProductionData, files: File[]) {
   const expected = [
     ...(d.external ? [d.external] : []),
+    ...(d.reference ? [d.reference] : []),
     ...(d.check ? [d.check.proof, ...Object.values(d.check.stems)] : []),
   ].map(mediaKey);
   for (const f of files) {
@@ -190,6 +245,7 @@ export async function deliveryZip(
   revision: number,
   versions: number[],
   fields: Record<string, string>,
+  open = 0,
 ) {
   if (!d.check || problems(d).length) throw Error("Kiểm bản giao trước.");
   const json = Object.fromEntries(
@@ -203,6 +259,7 @@ export async function deliveryZip(
   const list = included(d);
   const catalog = {
     selected: revision,
+    ...(open ? { draft: true, unresolved: open } : {}),
     versions,
     cues,
     notes: json,
@@ -214,6 +271,7 @@ export async function deliveryZip(
     '<meta charset="utf-8"><title>Hồ sơ sản phẩm</title><style>body{font:1rem/1.65 system-ui;max-width:42rem;margin:5vh auto;background:#101319;color:#f3f5f8}a{color:#e5c17a}</style>' +
     "<h1>Bản " +
     revision +
+    (open ? " · Nháp · còn " + open + " ý kiến mở" : "") +
     '</h1><a href="master.wav">Mở bản nghe</a><p>' +
     cues.join(" · ") +
     "</p>" +
