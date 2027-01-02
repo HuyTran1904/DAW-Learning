@@ -1,0 +1,1153 @@
+/* ==========================================================================
+   PRACTICE TRIAD / PIANO ROLL — SILKY CALM STUDIO (/practice/triad)
+   Zero dead black void below VEL, spacious tabular-nums inputs, Vietnamese
+   solfège keybed + Chord Formula HUD, out-of-scale soft coral alerts,
+   single gradient Champagne CTA, and 60fps GPU Playhead.
+   ========================================================================== */
+
+main.studioMain.lockedStage > .studioScrollViewport:has(> .trdWorkstation) {
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  background: #090b10 !important;
+}
+
+.trdWorkstation {
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(580px 200px at 18% 0%, rgba(229, 193, 122, 0.036), transparent 72%),
+    #090b10;
+  color: #eef1f6;
+  font-family: var(--font-ui);
+}
+
+.trdWorkstation header,
+.trdWorkstation section,
+.trdWorkstation fieldset {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   1. Task Header Bar + Live Chord Formula HUD (flex-shrink: 0)
+   -------------------------------------------------------------------------- */
+.trdHeaderBar {
+  flex: 0 0 auto;
+  min-height: 50px;
+  padding: 7px 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(11, 14, 20, 0.85) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055) !important;
+}
+
+.trdHeaderLeft,
+.trdHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.trdBackPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd3e0;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdBackPill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.trdBackPill:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #eef1f6;
+}
+
+.trdHeaderTitle {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #eef1f6;
+  white-space: nowrap;
+}
+
+.trdHeaderDesc {
+  font-size: 12px;
+  color: #8f98a8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Compact Live Chord Formula HUD */
+.trdChordHud {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: rgba(9, 11, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.trdHudPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #8f98a8;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdHudPill small {
+  opacity: 0.75;
+  font-size: 10px;
+}
+
+.trdHudPill.isAlmost {
+  background: rgba(229, 193, 122, 0.1);
+  border-color: rgba(229, 193, 122, 0.3);
+  color: #eed194;
+}
+
+.trdHudPill.isMatched {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.38);
+  color: #34d399;
+  animation: trdCheckPop 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdHudCheck {
+  width: 11.5px;
+  height: 11.5px;
+  stroke-width: 2.6;
+}
+
+@keyframes trdCheckPop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.trdSavePill {
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(9, 11, 16, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  font-size: 11px;
+  color: #34d399;
+  white-space: nowrap;
+}
+
+.trdHintPop {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.trdHintPop summary {
+  list-style: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 30px !important;
+  padding: 0 11px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  color: #cbd3e0 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+
+.trdHintPop summary::-webkit-details-marker {
+  display: none;
+}
+
+.trdHintPop p {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  z-index: 60;
+  width: 340px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(20, 25, 36, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd3e0;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
+}
+
+/* Single Primary Solid Gradient Champagne CTA (Kiểm tra bài) */
+.trdWorkstation .trdPrimaryCta {
+  appearance: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 0 !important;
+  height: 32px !important;
+  padding: 0 15px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(244, 220, 168, 0.45) !important;
+  background: linear-gradient(180deg, #f0d498 0%, #d9ae5f 100%) !important;
+  color: #14110a !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 8px 18px -10px rgba(229, 193, 122, 0.52);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdWorkstation .trdPrimaryCta:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.trdWorkstation .trdPrimaryCta:active:not(:disabled) {
+  transform: scale(0.98);
+  transition-duration: 45ms;
+}
+
+.trdWorkstation .trdPrimaryCta:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Result Banner */
+.trdResultStrip {
+  flex: 0 0 auto;
+  padding: 9px 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(
+    90deg,
+    rgba(52, 211, 153, 0.1) 0%,
+    rgba(15, 19, 27, 0.94) 65%
+  ) !important;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.28) !important;
+}
+
+.trdResultStrip.isRetry {
+  background: linear-gradient(
+    90deg,
+    rgba(229, 193, 122, 0.1) 0%,
+    rgba(15, 19, 27, 0.94) 65%
+  ) !important;
+  border-bottom-color: rgba(229, 193, 122, 0.28) !important;
+}
+
+.trdResultText {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Strict Vertical Flex Body (Top Strip + Full-Height Grid + VEL + Footer)
+   -------------------------------------------------------------------------- */
+.trdRollModule,
+.trdFieldset {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.trdTopStrip {
+  flex: 0 0 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 16px !important;
+  gap: 10px !important;
+  background: rgba(15, 19, 27, 0.88) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055) !important;
+}
+
+/* Quiet Hardware Buttons & Bản của tôi Dark-Rim Hardware Play Button */
+.trdWorkstation .trdQuietBtn,
+.trdWorkstation .trdPlayMineBtn {
+  appearance: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 0 !important;
+  height: 30px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  box-shadow: none !important;
+  color: #dbe1ec !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdWorkstation .trdPlayMineBtn {
+  border-color: rgba(229, 193, 122, 0.32) !important;
+  background: rgba(229, 193, 122, 0.06) !important;
+  color: #f3e0b5 !important;
+  font-weight: 600 !important;
+}
+
+.trdWorkstation .trdPlayMineBtn:hover:not(:disabled),
+.trdWorkstation .trdPlayMineBtn.isPlaying {
+  border-color: rgba(229, 193, 122, 0.62) !important;
+  background: rgba(229, 193, 122, 0.14) !important;
+  color: #f7e6bf !important;
+}
+
+.trdWorkstation .trdQuietBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.075) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #eef1f6 !important;
+}
+
+.trdWorkstation .trdQuietBtn:active:not(:disabled),
+.trdWorkstation .trdPlayMineBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.trdWorkstation .trdQuietBtn:disabled {
+  opacity: 0.38 !important;
+  cursor: not-allowed !important;
+}
+
+.trdWorkstation .trdQuietBtn.isActive,
+.trdWorkstation .trdQuietBtn[aria-pressed="true"],
+.trdWorkstation .trdQuietBtn.isPlaying {
+  background: rgba(229, 193, 122, 0.12) !important;
+  border-color: rgba(229, 193, 122, 0.38) !important;
+  color: #eed194 !important;
+}
+
+.trdMiniEq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.trdMiniEq i {
+  width: 2.2px;
+  border-radius: 999px;
+  background: #e5c17a;
+  animation: trdEqBounce 620ms ease-in-out infinite alternate;
+}
+
+.trdMiniEq i:nth-child(1) {
+  height: 5px;
+  animation-delay: 0ms;
+}
+.trdMiniEq i:nth-child(2) {
+  height: 11px;
+  animation-delay: 140ms;
+}
+.trdMiniEq i:nth-child(3) {
+  height: 7px;
+  animation-delay: 260ms;
+}
+
+@keyframes trdEqBounce {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Spacious Monospace Numeric Controls (BPM, Scale, MIDI, Bắt đầu, Độ dài, Velocity) */
+.trdNumPill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 30px !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  background: rgba(9, 11, 16, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  font-size: 11px !important;
+  color: #8f98a8 !important;
+  white-space: nowrap !important;
+  transition: border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdNumPill:focus-within {
+  border-color: rgba(229, 193, 122, 0.45) !important;
+}
+
+.trdWorkstation .trdNumPill input,
+.trdWorkstation .trdNumPill select {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 4px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #eef1f6 !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.trdNumPill.isBpm input {
+  min-width: 58px !important;
+  width: 60px !important;
+}
+
+.trdNumPill.isMidi input,
+.trdNumPill.isVel input {
+  min-width: 56px !important;
+  width: 58px !important;
+}
+
+.trdNumPill.isTick input {
+  min-width: 68px !important;
+  width: 72px !important;
+}
+
+.trdNumPill.isBeatLen input {
+  min-width: 56px !important;
+  width: 58px !important;
+}
+
+.trdUnitTag {
+  font-size: 11px;
+  color: #6e7787;
+  margin-left: -2px;
+}
+
+.trdNumPill.isNoteSelect select {
+  font-family: var(--font-ui) !important;
+  max-width: 170px;
+}
+
+.trdSnapSeg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(9, 11, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.trdWorkstation .trdSnapSeg button,
+.trdWorkstation .trdSnapSeg button[aria-pressed="true"] {
+  appearance: none;
+  min-height: 0 !important;
+  height: 24px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #8f98a8 !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trdWorkstation .trdSnapSeg button.isActive {
+  background: rgba(229, 193, 122, 0.14) !important;
+  color: #eed194 !important;
+}
+
+.trdZoomCompact {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(9, 11, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  font-size: 11px;
+  color: #9ca6b8;
+}
+
+.trdWorkstation .trdZoomCompact button {
+  appearance: none;
+  min-height: 0 !important;
+  width: 21px !important;
+  height: 21px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #eef1f6 !important;
+  cursor: pointer;
+}
+
+.trdHarmonyChip {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(229, 193, 122, 0.09);
+  border: 1px solid rgba(229, 193, 122, 0.25);
+  color: #eed194;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trdHarmonyChip.isPass {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.38);
+  color: #34d399;
+}
+
+/* --------------------------------------------------------------------------
+   3. Full-Height Piano Roll Grid (flex: 1; min-height: 0 — Zero Dead Void!)
+   -------------------------------------------------------------------------- */
+.trdGridScroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  background: #090b10;
+  position: relative;
+}
+
+.trdKeysCanvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.trdRuler {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: 30px;
+  padding-left: 96px;
+  background: #0f131b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+  position: sticky;
+  top: 0;
+  z-index: 12;
+}
+
+.trdRuler .rulerBeatBlock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #9ca6b8;
+}
+
+.trdRuler .rulerSubRow {
+  display: inline-flex;
+  gap: 16px;
+  font-size: 9.5px;
+  color: #636c7c;
+}
+
+/* Dynamic-height Pitch Rows */
+.trdKeysCanvas .pitch {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.032);
+}
+
+.trdKeysCanvas .pitch.octaveRow {
+  border-bottom-color: rgba(255, 255, 255, 0.095);
+}
+
+.trdKeysCanvas .pitch.whiteRow .strip {
+  background-color: #0c0f15;
+}
+
+.trdKeysCanvas .pitch.blackRow .strip {
+  background-color: #080a0f;
+}
+
+.trdKeysCanvas .pitch.inScaleRow .strip {
+  background-color: rgba(229, 193, 122, 0.032);
+}
+
+.trdKeysCanvas .strip {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  cursor: crosshair;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.07) 0,
+      rgba(255, 255, 255, 0.07) 1px,
+      transparent 1px,
+      transparent 25%
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.028) 0,
+      rgba(255, 255, 255, 0.028) 1px,
+      transparent 1px,
+      transparent 6.25%
+    );
+}
+
+.trdKeysCanvas .strip:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Left Piano Keybed (96px) with Crisp Vietnamese Solfège */
+.trdRollModule .trdKeysCanvas .key {
+  position: sticky !important;
+  left: 0 !important;
+  z-index: 8 !important;
+  width: 96px !important;
+  min-width: 96px !important;
+  height: 100% !important;
+  min-height: 26px !important;
+  padding: 0 9px 0 6px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background 45ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdRollModule .trdKeysCanvas .key.whiteKey {
+  background: #171c26 !important;
+  color: #cbd3e0 !important;
+}
+
+.trdRollModule .trdKeysCanvas .key.blackKey {
+  background: #0d1017 !important;
+  color: #6e7787 !important;
+}
+
+.trdRollModule .trdKeysCanvas .key.rootC {
+  background: #1f2634 !important;
+  color: #eef1f6 !important;
+  font-weight: 700 !important;
+  border-bottom-color: rgba(229, 193, 122, 0.28) !important;
+}
+
+.trdRollModule .trdKeysCanvas .key.keyHasNote {
+  background: rgba(229, 193, 122, 0.13) !important;
+  color: #eed194 !important;
+  border-right-color: rgba(229, 193, 122, 0.35) !important;
+}
+
+.trdRollModule .trdKeysCanvas .key.keyHasNote .keySolfege {
+  color: #d9be83 !important;
+}
+
+.trdRollModule .trdKeysCanvas .key.soundingKey,
+.trdRollModule .trdKeysCanvas .key:active {
+  background: rgba(229, 193, 122, 0.24) !important;
+  color: #fff6e0 !important;
+}
+
+.trdRollModule .trdKeysCanvas .ebonyKeyCap {
+  position: absolute !important;
+  left: 0 !important;
+  top: 2px !important;
+  bottom: 2px !important;
+  width: 44px !important;
+  border-radius: 0 3px 3px 0 !important;
+  background: #07090d !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.trdRollModule .trdKeysCanvas .keyLabelText {
+  position: relative !important;
+  z-index: 2 !important;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 10.5px !important;
+  color: inherit !important;
+}
+
+.keySolfege {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  color: #7c879a;
+}
+
+.key.rootC .keySolfege {
+  color: #b4bece;
+}
+
+.key.keyHasNote .keySolfege,
+.key.soundingKey .keySolfege {
+  color: #e5c17a;
+}
+
+/* MIDI Note Bars: Champagne In-Scale / Emerald Triad Complete / Soft Coral Out-Of-Scale */
+.trdRollModule .trdKeysCanvas button.note.trdMidiNote {
+  position: absolute !important;
+  z-index: 6 !important;
+  padding: 0 10px 0 8px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  background: linear-gradient(180deg, #ebd094 0%, #dab366 100%) !important;
+  border: 1px solid #f4dda9 !important;
+  color: #14110a !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 12px -6px rgba(0, 0, 0, 0.65) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  cursor: grab !important;
+  overflow: hidden !important;
+  transition:
+    transform 45ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdRollModule .trdKeysCanvas button.note.trdMidiNote:active {
+  cursor: grabbing !important;
+  transform: scale(0.99) !important;
+}
+
+.trdRollModule .trdKeysCanvas button.note.trdMidiNote[aria-pressed="true"] {
+  outline: 1.5px solid #ffffff !important;
+  outline-offset: 1px !important;
+  z-index: 7 !important;
+}
+
+/* Complete C-Major Triad Lock Rim (Subtle Emerald) */
+.trdRollModule .trdKeysCanvas button.note.trdMidiNote.isTriadComplete {
+  border-color: #34d399 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(52, 211, 153, 0.42),
+    0 4px 14px -6px rgba(52, 211, 153, 0.35) !important;
+}
+
+/* Out-Of-Scale Note Warning (Soft Coral-Red — instantly distinguishable from Champagne!) */
+.trdRollModule .trdKeysCanvas button.note.trdMidiNote.isOutOfScale {
+  background: rgba(248, 113, 113, 0.2) !important;
+  border: 1px solid rgba(248, 113, 113, 0.68) !important;
+  color: #fecaca !important;
+  box-shadow:
+    inset 0 1px 0 rgba(254, 202, 202, 0.16),
+    0 4px 14px -6px rgba(248, 113, 113, 0.3) !important;
+}
+
+.trdRollModule .trdKeysCanvas button.note.trdMidiNote.isSounding {
+  filter: brightness(1.14) !important;
+}
+
+.trdNoteName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trdNoteTag {
+  font-style: normal !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  background: rgba(20, 17, 10, 0.16) !important;
+  color: #14110a !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trdNoteTag.isAlert {
+  background: rgba(248, 113, 113, 0.24) !important;
+  color: #fca5a5 !important;
+}
+
+.trdResizeGrip {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  bottom: 3px;
+  width: 5px;
+  border-radius: 2px;
+  cursor: ew-resize;
+  background: rgba(20, 17, 10, 0.18);
+}
+
+.trdMidiNote.isOutOfScale .trdResizeGrip {
+  background: rgba(254, 202, 202, 0.3);
+}
+
+/* 60fps GPU Playhead */
+.trdPlayhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: #e5c17a;
+  box-shadow: 0 0 8px rgba(229, 193, 122, 0.55);
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   4. Docked Velocity Lane (82px, flex-shrink: 0 — directly above Footer!)
+   -------------------------------------------------------------------------- */
+.trdVelocityLane {
+  flex: 0 0 82px;
+  height: 82px;
+  display: flex;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0e121a;
+  overflow: hidden;
+}
+
+.trdVelocityLane .velLabel {
+  flex: 0 0 96px;
+  width: 96px;
+  padding: 6px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  background: #10141d;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: #6e7787;
+}
+
+.trdVelViewport {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.trdVelocityLane .velTrack {
+  position: relative;
+  height: 100%;
+  cursor: ns-resize;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.05) 0,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 25%
+  );
+}
+
+.trdVelocityLane .velStem {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  background: rgba(229, 193, 122, 0.52);
+  pointer-events: none;
+}
+
+.trdVelocityLane .velStem.selected {
+  background: #eed194;
+}
+
+.trdVelocityLane .velStem.isOutOfScale {
+  background: rgba(248, 113, 113, 0.72);
+}
+
+.trdVelocityLane .velCap {
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #e5c17a;
+}
+
+.trdVelocityLane .velStem.isOutOfScale .velCap {
+  background: #f87171;
+}
+
+.trdVelocityLane .velValue {
+  position: absolute;
+  top: -16px;
+  left: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #8f98a8;
+}
+
+/* --------------------------------------------------------------------------
+   5. Clean Bottom Inspector & Utility Footer + Upward MIDI Popover
+   -------------------------------------------------------------------------- */
+.trdFooterBar {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 7px 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(13, 17, 24, 0.96) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.065) !important;
+  overflow: visible;
+  z-index: 25;
+}
+
+.trdInspectorRow,
+.trdFooterActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+}
+
+.trdPosBadge {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  font-size: 11px;
+  color: #9ca6b8;
+  white-space: nowrap;
+}
+
+.trdPosBadge.isAlert {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #fca5a5;
+}
+
+/* MIDI Popover (Upward, PopIn 140ms, zero browser Choose File) */
+.trdMidiPopWrap {
+  position: relative;
+}
+
+.trdMidiChevron {
+  width: 13px;
+  height: 13px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdMidiTrigger.isActive .trdMidiChevron {
+  transform: rotate(180deg);
+}
+
+.trdMidiPopover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 210px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    180deg,
+    rgba(22, 27, 38, 0.98) 0%,
+    rgba(13, 17, 24, 0.99) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 40px -10px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  z-index: 70;
+  animation: trdPopUp 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes trdPopUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.trdMidiPopEyebrow {
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  color: #6e7787;
+  padding: 0 2px;
+}
+
+.trdWorkstation .trdMidiActionBtn,
+.trdWorkstation .trdMidiDropBtn {
+  appearance: none;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: 33px !important;
+  padding: 0 11px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition:
+    background 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trdWorkstation .trdMidiActionBtn svg,
+.trdWorkstation .trdMidiDropBtn svg {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+.trdWorkstation .trdMidiActionBtn {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #eef1f6 !important;
+}
+
+.trdWorkstation .trdMidiActionBtn:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+.trdWorkstation .trdMidiDropBtn {
+  border: 1px dashed rgba(229, 193, 122, 0.38) !important;
+  background: rgba(229, 193, 122, 0.06) !important;
+  color: #eed194 !important;
+}
+
+.trdWorkstation .trdMidiDropBtn:hover {
+  background: rgba(229, 193, 122, 0.12) !important;
+  border-color: rgba(229, 193, 122, 0.58) !important;
+}
+
+.trdAlertLine {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 5px 16px;
+  font-size: 11.5px;
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.08);
+  border-top: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+.trdWorkstation button:focus-visible,
+.trdWorkstation select:focus-visible,
+.trdWorkstation input:focus-visible,
+.trdWorkstation a:focus-visible {
+  outline: 2px solid rgba(229, 193, 122, 0.65);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trdHudPill.isMatched,
+  .trdMiniEq i,
+  .trdMidiPopover,
+  .trdPrimaryCta,
+  .trdMidiNote {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  .trdHeaderBar,
+  .trdTopStrip,
+  .trdFooterBar {
+    height: auto !important;
+    flex-wrap: wrap !important;
+  }
+  .trdHeaderDesc {
+    display: none;
+  }
+}

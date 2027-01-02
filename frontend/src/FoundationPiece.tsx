@@ -1,3 +1,4 @@
+import { SessionTools, recordPoint, type ReturnPoint } from "./SessionFocus";
 import { useEffect, useState, useRef } from "react";
 import { Link, useBlocker, useLocation } from "react-router-dom";
 import { request } from "./http";
@@ -70,6 +71,10 @@ function Editor({
   const firstGap = take?.evidence.find((x) => !x.observed);
   const bar = d.bars[d.cursor];
   const location = useLocation();
+  const returning = useRef(
+    location.state?.returnPoint as ReturnPoint | undefined,
+  );
+  const [storageError, failedStorage] = useState(false);
   const incoming = location.state?.transfer as
     { clip: PracticeClip; book: Notebook } | undefined;
   const resume = useRef(
@@ -93,6 +98,35 @@ function Editor({
     request<PieceTake[]>("foundation/piece", "POST", book)
       .then((all) => {
         accept(all);
+        const checkpoint = returning.current;
+        if (
+          checkpoint?.kind === "piece" &&
+          JSON.stringify(checkpoint.book) === JSON.stringify(book)
+        ) {
+          const old = all[checkpoint.revision - 1];
+          if (old || checkpoint.draft || !checkpoint.revision) {
+            set({
+              ...((checkpoint.draft as PieceData) ?? old?.data ?? emptyPiece()),
+              cursor: checkpoint.cursor,
+              milestone: checkpoint.step,
+            });
+            noteHeard(checkpoint.heard);
+            look(Math.max(0, checkpoint.revision - 1));
+            show(checkpoint.tab);
+            changed(!!checkpoint.draft || all.length !== checkpoint.revision);
+            say(
+              "Tiếp tục bản " +
+                checkpoint.revision +
+                " · ô " +
+                (checkpoint.cursor + 1) +
+                (all.length !== checkpoint.revision
+                  ? " · sổ đã đổi, lưu sẽ tạo bản mới."
+                  : ""),
+            );
+          } else warn("Không tìm thấy phiên bản đã lưu trong sổ này.");
+          returning.current = undefined;
+          return;
+        }
         const target = resume.current;
         if (target && all[target.revision - 1]) {
           const found = all[target.revision - 1];
@@ -134,6 +168,7 @@ function Editor({
     if (sound || fields.cursor !== undefined) p.stop();
     if (sound) {
       heard(0);
+      noteHeard("");
       remember((stack) => [...stack.slice(-29), d]);
     }
     set({
@@ -171,6 +206,11 @@ function Editor({
         submitted,
       });
       accept(all);
+      if (listened)
+        noteHeard(
+          "Đã nghe trước khi lưu · " +
+            (listened === 3 ? "A và B" : listened === 1 ? "A" : "B"),
+        );
       heard(0);
       say((submitted ? "Đã nộp" : "Đã lưu nháp") + " · bản " + all.length);
       if (submitted) show("Bằng chứng");
@@ -244,6 +284,28 @@ function Editor({
     }
   }
   const [listened, heard] = useState(0);
+  const [lastHeard, noteHeard] = useState("");
+  useEffect(() => {
+    if (busy || error) return;
+    const rev = rows[view]?.revision ?? 0;
+    if (
+      !recordPoint({
+        book,
+        kind: "piece",
+        revision: rev,
+        step: d.milestone ?? 0,
+        cursor: d.cursor,
+        tab,
+        hint: support[d.support],
+        heard: listened
+          ? "Đã nghe trọn " +
+            (listened === 3 ? "A và B" : listened === 1 ? "A" : "B")
+          : lastHeard,
+        draft: dirty ? d : undefined,
+      })
+    )
+      failedStorage(true);
+  }, [book, busy, d, dirty, tab, listened, lastHeard, rows, view, error]);
   function play(id: string) {
     const score = arrangePiece(
       id === "A" && before ? before.data : d,
@@ -301,9 +363,24 @@ function Editor({
       <section>
         <div className="fd-row">
           <strong>16 ô · 4/4</strong>
+          {storageError && <small>Hãy lưu nháp trước khi rời trang.</small>}
           <small>
             {d.bpm} BPM · {names[d.tonic]} {d.minor ? "thứ" : "trưởng"}
           </small>
+          <button
+            disabled={busy}
+            onClick={() => {
+              const score = arrangePiece(d, 0, 4);
+              if (score.notes.length) {
+                excerpt.current = { from: 0, size: 4 };
+                p.play(score, "Bốn ô", false, undefined, false, () =>
+                  noteHeard("Đã nghe bốn ô đầu"),
+                );
+              } else warn("Đặt kick ở phách đầu rồi thử thêm tiếng vỗ ở ô 4.");
+            }}
+          >
+            Nghe bốn ô đầu
+          </button>
           <button disabled={!before || busy} onClick={() => play("A")}>
             1 · A {before && "v" + before.revision}
           </button>
@@ -366,7 +443,7 @@ function Editor({
                 </button>
                 <button
                   onClick={() => {
-                    update({ clip: incoming.clip, interpretation:"" });
+                    update({ clip: incoming.clip, interpretation: "" });
                     finish(true);
                   }}
                 >
@@ -474,11 +551,24 @@ function Editor({
                       .join(" / ")}{" "}
                     · Tính từ đầu ô, 480 xung mỗi phách
                   </small>
-                  {bar.clip.layer==="voicing" && <label>Cách hiểu hợp âm · tự khai
-                    <input maxLength={200} value={bar.interpretation??""} onChange={e=>update({interpretation:e.target.value})}/>
-                  </label>}
-                  {!dirty && latest?.reports[d.cursor] && <p>{latest.reports[d.cursor]}</p>}
-                  <button onClick={() => update({ clip: null, interpretation:"" })}>
+                  {bar.clip.layer === "voicing" && (
+                    <label>
+                      Cách hiểu hợp âm · tự khai
+                      <input
+                        maxLength={200}
+                        value={bar.interpretation ?? ""}
+                        onChange={(e) =>
+                          update({ interpretation: e.target.value })
+                        }
+                      />
+                    </label>
+                  )}
+                  {!dirty && latest?.reports[d.cursor] && (
+                    <p>{latest.reports[d.cursor]}</p>
+                  )}
+                  <button
+                    onClick={() => update({ clip: null, interpretation: "" })}
+                  >
                     Bỏ đoạn nhập
                   </button>
                 </div>
@@ -764,6 +854,7 @@ function Editor({
       </section>
       <aside>
         <h2>Bản nhạc của tôi</h2>
+        <SessionTools book={book} skill={tab === "Lưới" ? "grid" : "chord"} />
         {!dirty && !busy ? (
           <SwitchBook book={book} open={open} />
         ) : (
@@ -807,7 +898,14 @@ function Editor({
           </button>
         </div>
         <p role="status">{message}</p>
-        {latest&&<Link to="/learn/foundation/production" state={{foundationBook:book}}>Dùng bản đã lưu để sản xuất</Link>}
+        {latest && (
+          <Link
+            to="/learn/foundation/production"
+            state={{ foundationBook: book }}
+          >
+            Dùng bản đã lưu để sản xuất
+          </Link>
+        )}
         {block.state === "blocked" && (
           <div role="alert">
             Đang sửa bài. <button onClick={block.reset}>Ở lại</button>

@@ -124,7 +124,7 @@ def task(item: DrillSpec) -> DrillPrompt:
         pattern = grid(s)
         goal = "Đặt ba nốt trên 16 bước. Mỗi lần bấm đổi nghỉ → 1 → 2 → nghỉ. Số là độ dài tính bằng bước."
         hints = ["Mỗi cụm bốn bước là một phách. Chừa trống phần đuôi.", "Vị trí và độ dài · "+", ".join(f"{i+1} dài {n}" for i,n in enumerate(pattern) if n)]
-        sounds = [ListeningExample(label="Mẫu",beats=4,bpm=74,notes=[note(60,i/4,n/4) for i,n in enumerate(pattern) if n])]
+        sounds = [ListeningExample(label="Mẫu",beats=4,bpm=(84+4*(s%6) if advanced else 74),notes=[note(60,i/4,n/4) for i,n in enumerate(pattern) if n])]
         if not s:
             goal += " " + hints[1]
     elif k=="interval":

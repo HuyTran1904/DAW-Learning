@@ -769,6 +769,13 @@ export type PageRow = {
   saved: string;
   payload: string;
 };
+export type PageTransfer = {
+  profile: string;
+  project: string;
+  lane: string;
+  pages: Array<string>;
+  saved?: Array<string>;
+};
 export type PageWrite = {
   profile: string;
   project: string;
@@ -1072,6 +1079,9 @@ export type ReviewMetric = {
   extra?: number;
 };
 export type ReviewPlan = {
+  recurring?: string;
+  correction?: string;
+  challenge?: number;
   formulas: number;
   recognized: number;
   legacy_scale: boolean;
@@ -1408,6 +1418,12 @@ export type Trial = {
   actual: Array<"A" | "B">;
   choices: Array<"A" | "B">;
   metric: "rms" | "crest" | "bass" | "side";
+};
+export type TrialReview = {
+  skill: string;
+  distinct: number;
+  due: number;
+  round: number;
 };
 export type Unit = {
   durations?: Array<number>;

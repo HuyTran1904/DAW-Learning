@@ -1,3 +1,5 @@
+import { SkillTrials, Diagnose } from "./SkillTrials";
+import { BackToSession, useRoundPoint } from "./SessionFocus";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { request } from "./http";
@@ -166,6 +168,7 @@ function PracticeRound({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   });
+  useRoundPoint(book, k, seed, hint, heard, exam, !!t);
   if (!t) return <p role="status">{error || "Đang mở đề…"}</p>;
   const recognition = !!t.choices?.length;
   const scaleKeys = !!t.keyboard_scale;
@@ -245,7 +248,7 @@ function PracticeRound({
     return {
       ...keys([]),
       beats: 4,
-      bpm: 74,
+      bpm: t!.sounds[0].bpm ?? 74,
       notes: v.flatMap((length, i) =>
         length
           ? [{ ...keys([60]).notes[0], tick: i * 120, length: length * 120 }]
@@ -594,13 +597,49 @@ function PracticeRound({
       </section>
       <aside>
         <h2>Thử lại có chủ đích</h2>
-        {k==="scale" && plan && <details open>
-          <summary>Âm giai · tự dựng đúng {plan.independent} đề phím</summary>
-          <p>Công thức nhớ đúng {plan.formulas}/2 · nhận biết bằng tai {plan.recognized} đề.</p>
-          {plan.legacy_scale && <p>Sổ cũ giữ mốc ôn. Phần dựng phím cần xác nhận riêng.</p>}
-          <button onClick={()=>go(k,plan.seed>=2000 && plan.seed<3000?plan.seed:2000)}>Dựng bằng phím</button>
-          <Link to="/learn/foundation/piece">Dùng trong câu nhạc · xem Mốc dự án</Link>
-        </details>}
+        <BackToSession book={book} />
+        <SkillTrials book={book} plans={plans} />
+        {plan?.recurring && (
+          <details>
+            <summary>Vì sao mình học bài này?</summary>
+            <p>Hai đề đã nghe có cùng lỗi. {plan.correction}</p>
+            {!!plan.challenge && (
+              <button onClick={() => go(k, plan.challenge!, "exam")}>
+                Xác nhận với đề mới
+              </button>
+            )}
+          </details>
+        )}
+        {k === "scale" && plan && (
+          <details open>
+            <summary>Âm giai · tự dựng đúng {plan.independent} đề phím</summary>
+            <p>
+              Công thức nhớ đúng {plan.formulas}/2 · nhận biết bằng tai{" "}
+              {plan.recognized} đề.
+            </p>
+            {plan.legacy_scale && (
+              <p>Sổ cũ giữ mốc ôn. Phần dựng phím cần xác nhận riêng.</p>
+            )}
+            <button
+              onClick={() =>
+                go(k, plan.seed >= 2000 && plan.seed < 3000 ? plan.seed : 2000)
+              }
+            >
+              Dựng bằng phím
+            </button>
+            <Link to="/learn/foundation/piece">
+              Dùng trong câu nhạc · xem Mốc dự án
+            </Link>
+          </details>
+        )}
+        <Diagnose
+          skill={k}
+          seed={seed}
+          values={v}
+          prompt={t}
+          result={result}
+          play={(score) => p.play(score, "So bậc", false)}
+        />
         {result && (
           <p role="status" data-passed={result.code === "ok"}>
             {result.detail}
@@ -796,12 +835,19 @@ function PracticeRound({
             {plan.due > 0 && (
               <>
                 <small>
-                  Ôn {plan.retry ? "củng cố sau 24 giờ" : plan.round === 1 ? "sau 48 giờ" : "sau 7 ngày"} ·{" "}
-                  {new Date(plan.due * 1000).toLocaleString("vi-VN")}
+                  Ôn{" "}
+                  {plan.retry
+                    ? "củng cố sau 24 giờ"
+                    : plan.round === 1
+                      ? "sau 48 giờ"
+                      : "sau 7 ngày"}{" "}
+                  · {new Date(plan.due * 1000).toLocaleString("vi-VN")}
                 </small>
                 {plan.ready && (
                   <div className="fd-row">
-                    <button onClick={() => go(k, plan.seed,"exam")}>Ôn đề khác</button>
+                    <button onClick={() => go(k, plan.seed, "exam")}>
+                      Ôn đề khác
+                    </button>
                     <button
                       disabled={busy}
                       onClick={() => submit("pending", "postpone")}

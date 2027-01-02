@@ -79,3 +79,13 @@ Phát bản được phép chia sẻ, kiểm âm lượng dễ chịu, nghe toà
 |---|---|---|---|---|
 | Mốc 1 | | | | |
 | Mốc 2 | | | | |
+
+### Buổi đầu và bàn giao · phiếu riêng trên PC
+
+Sao chép bảng vào sổ cục bộ nếu người tham gia đồng ý. Không ghi tên, đường dẫn, WAV hoặc định danh. Không có thu thập từ xa. Để trống điều chưa quan sát. Ghi thời gian từ lúc mở Hôm nay đến thao tác thay đổi đầu tiên có thể nghe lại. Nếu có gợi ý, ghi thao tác cụ thể đã được giúp.
+
+| Mã buổi | Phút đến thay đổi đầu tiên | Nơi cần giúp | Trở lại đúng sổ, ô và bước | Tự làm đề khác sau khi tắt hướng dẫn | Mở đúng WAV khi đổi thư mục | Điều nghe thấy ở mốc gốc và đối chứng |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+Cho người học tự chọn một phiên bản để giao sau khi đã tạo ba bản. Hỏi vì sao giữ phiên bản đó và cách kiểm tra bản 15 giây. Ghi riêng lời người học, thông số đo và ý kiến người nghe. Không dùng một lần thử làm chứng nhận kỹ năng.

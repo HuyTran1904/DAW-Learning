@@ -1,0 +1,88 @@
+.sessionFocus {
+  padding: 8px 0;
+  border-block: 1px solid var(--border-active);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.sessionFocus .sessionLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sessionFocus select,
+.sessionFocus a {
+  font: inherit;
+  background: var(--bg-control);
+  color: var(--text-primary);
+  border: 1px solid var(--border-active);
+  border-radius: 6px;
+  padding: 5px 9px;
+  display: inline-block;
+}
+.sessionFocus a:hover,
+.sessionFocus summary:hover {
+  color: var(--accent, #e5c17a);
+}
+.sessionFocus p {
+  margin: 5px 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.sessionFocus summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.sessionFocus :focus-visible {
+  outline: 2px solid rgba(229, 193, 122, 0.65);
+  outline-offset: 2px;
+}
+.sessionFocus select:first-child {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.todayHeroLeft .sessionFocus .sessionLine select {
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  flex: 0 1 auto;
+  height: 34px;
+  font-size: 13px;
+}
+.todayHeroLeft .sessionFocus details {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.todayHeroLeft .sessionFocus summary {
+  padding: 2px !important;
+  min-height: 24px;
+}
+.todayHeroLeft .sessionFocus .sessionLine a {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.todayHeroLeft .sessionFocus p {
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.study10.todayHeroCard .sessionFocus[data-primary="true"] .sessionStart {
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  font-weight: 700;
+}
+.study10.todayHeroCard .sessionFocus[data-primary="true"] .sessionStart:hover {
+  background: var(--accent-primary-hover);
+}
+.study10.todayHeroCard .sessionFocus[data-primary="true"] ~ .heroCtaRow a.action10.heroPrimaryCta {
+  background: var(--bg-control) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+.study10.todayHeroCard .sessionFocus[data-primary="true"] ~ .heroCtaRow a.action10.heroPrimaryCta:hover {
+  border-color: var(--border-active) !important;
+}

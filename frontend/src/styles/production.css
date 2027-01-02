@@ -107,3 +107,75 @@
   outline: 2px solid rgba(229, 193, 122, 0.65);
   outline-offset: 2px;
 }
+
+.fd .study-pack fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.fd .study-pack :is(input, button, output, a) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.fd .study-pack label,
+.fd .study-pack output {
+  display: block;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.fd .study-pack input[type="checkbox"] {
+  display: inline-block;
+  min-height: 16px;
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  accent-color: var(--accent-primary);
+}
+.fd .study-pack input[type="file"] {
+  display: block;
+  font-size: 12px;
+}
+.fd .study-pack input::file-selector-button {
+  background: var(--bg-control);
+  color: var(--text-primary);
+  border: 1px solid var(--border-active);
+  padding: 6px;
+  border-radius: 4px;
+}
+.fd .study-pack small {
+  font-variant-numeric: tabular-nums;
+}
+
+.fd .prod :is(.video-brief, .feedback-work) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.fd .prod .video-brief summary {
+  font-weight: 600;
+}
+.fd .prod .video-brief :is(output, small) {
+  display: block;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.fd .prod :is(.video-brief, .feedback-work) h3 {
+  margin: 14px 0 8px;
+  font-size: 1rem;
+}
+.fd .prod .video-brief button {
+  margin-block: 3px;
+}
+.fd .prod .feedback-work > button {
+  margin: 3px;
+  white-space: normal;
+  text-align: left;
+}
+.fd .prod :is(.video-brief, .feedback-work) input[type="number"] {
+  font-family: "JetBrains Mono", monospace;
+}
+.fd .prod :is(.video-brief, .feedback-work) button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
