@@ -95,6 +95,7 @@ export function StudioShell({
   const isStudioWorkstation = pathname === "/studio";
   const isCompare = pathname === "/studio/compare";
   const isProgress = pathname === "/progress";
+  const isCalendar = pathname === "/progress/calendar";
   const isLockedStage =
     isLearn ||
     isSelfCatalog ||
@@ -104,6 +105,7 @@ export function StudioShell({
     isStudioWorkstation ||
     isCompare ||
     isProgress ||
+    isCalendar ||
     pathname === "/studio/analyze" ||
     pathname === "/practice/triad" ||
     pathname === "/practice/bass";
@@ -131,11 +133,13 @@ export function StudioShell({
                       ? "MIX COACH"
                       : pathname.startsWith("/studio")
                         ? "MIX STUDIO"
-                        : pathname.startsWith("/progress")
-                          ? "TIẾN ĐỘ"
-                          : pathname.startsWith("/profile")
-                            ? "HỒ SƠ"
-                            : "STUDIO";
+                        : isCalendar
+                          ? "LỊCH HỌC"
+                          : pathname.startsWith("/progress")
+                            ? "TIẾN ĐỘ"
+                            : pathname.startsWith("/profile")
+                              ? "HỒ SƠ"
+                              : "STUDIO";
 
   return (
     <>
@@ -565,6 +569,26 @@ export function StudioShell({
                   </span>
                 </>
               )
+            ) : isCalendar ? (
+              <>
+                <span className="shortcutItem">
+                  <kbd>←</kbd>
+                  <kbd>→</kbd> Đổi ngày
+                </span>
+                <span className="shortcutItem">
+                  <kbd>T</kbd> Về hôm nay
+                </span>
+                <span className="shortcutItem">
+                  <kbd>1</kbd>
+                  <kbd>2</kbd> Kế hoạch / Chỉ tiêu
+                </span>
+                <span className="shortcutItem">
+                  <kbd>8</kbd> Tổng kết 8 tuần
+                </span>
+                <span className="shortcutItem">
+                  <kbd>Ctrl+K</kbd> Tìm nhanh
+                </span>
+              </>
             ) : isProgress ? (
               <>
                 <span className="shortcutItem">

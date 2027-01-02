@@ -203,3 +203,6 @@ MOCK chỉ có kiểm tra hợp đồng giáo viên cũ trong hồi quy project1
 DawReturn.tsx tách việc đọc từng MIDI, WAV và đối chứng. Mở lịch sử → Nối lại tệp của lần này. Chọn tệp gốc đã giải nén và bản đã nộp, có thể chọn từng phần. Kiểm theo nội dung, từ chối tệp không khớp. Không tạo lần nộp khác. Cần giữ bản sao tệp ngoài trình duyệt.
 
 Ca mới trong daw-practice.spec.ts trượt trên bản cũ, đạt trên bản sửa. Edge kiểm bằng hồ sơ sạch với hai MIDI trùng tên, chọn sai, nối từng phần, tải lại và kiểm số bản. Kiểm ảnh 1440×900. Build, lint, Vitest 306/306, Edge daw-practice 8/8 đạt. Log relinkBefore.log, relinked.log và linkUnit.log. T15 vẫn chưa chạy trong FL Studio 26.2.1.5875.
+
+## Tích hợp Calm Studio và Project Learning vào main
+Nền main 1778e6f, học tập 6645277, Calm Studio 3ce505a. Giữ nghiệp vụ v21.19 ở 8 tệp xung đột, nhận 12 tệp giao diện lịch và Piano Roll. Điều chỉnh Playwright theo menu MIDI, Bài tập khác và vị trí hiển thị của playhead. Build, lint, 174 pytest, 306 Vitest và 24 ca Edge PC khác nhau đạt sau sửa, gồm 20 vòng lặp và 20 lần chuyển bài. Log .local-grading/dawPractice/mergeMain.log và roll4.log. Ngoài phạm vi PC, ca Piano Roll 390 px quá thời gian trong nhóm kiểm tra cũ.

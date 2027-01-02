@@ -9,11 +9,11 @@ test("20 loops of one beat", { tag: "@pc" }, async ({ server, page }) => {
   await page.evaluate(
     () =>
       new Promise<void>((resolve) => {
-        const line = document.querySelector<HTMLElement>(".keys i")!;
+        const line = document.querySelector<HTMLElement>(".trdPlayhead")!;
         let prev = 0,
           wraps = 0;
         function update() {
-          const x = parseFloat(line.style.left);
+          const x = line.getBoundingClientRect().left;
           if (x < prev - 50) wraps++;
           if (wraps === 20) {
             resolve();
@@ -26,7 +26,7 @@ test("20 loops of one beat", { tag: "@pc" }, async ({ server, page }) => {
       }),
   );
   await page.getByText("Dừng", { exact: true }).click();
-  await expect(page.locator(".keys i")).toHaveCount(0);
+  await expect(page.locator(".trdPlayhead")).toHaveCount(0);
 });
 test(
   "20 changes of lesson close all audio contexts",
@@ -47,12 +47,13 @@ test(
     });
     await page.goto(server.url + "/practice");
     for (let i = 0; i < 20; i++) {
+      await page.getByRole("button", {name:"Bài tập khác"}).click();
       await page
-        .getByText(i % 2 ? "Dựng hợp âm Đô trưởng" : "Rút ngắn nốt bass")
+        .getByRole("menuitem", {name:i % 2 ? /Dựng hợp âm Đô trưởng/ : /Rút ngắn nốt bass/})
         .click();
       await page.getByText("▶ Nghe mẫu").click();
       await expect(page.locator("body")).toHaveAttribute("data-contexts", "1");
-      await page.getByText("← Luyện tập").click();
+      await page.locator(".trdBackPill").getByText("Luyện tập").click();
       await expect(page.locator("body")).toHaveAttribute("data-contexts", "0");
     }
   },

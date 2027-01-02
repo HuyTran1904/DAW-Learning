@@ -34,6 +34,7 @@ for (const width of [1366, 390])
           path: "../.local-grading/" + kind + "-" + width + ".png",
           fullPage: true,
         });
+        await page.getByRole("button",{name:"MIDI",exact:true}).click();
         const download = page.waitForEvent("download");
         await page.getByText("Xuất MIDI").click();
         const file = await (await download).path();

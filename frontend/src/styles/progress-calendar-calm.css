@@ -1,0 +1,1891 @@
+/* ============================================================================
+   /progress/calendar — Silky Calm Studio Master–Detail Workstation (100vh)
+   Inherits design tokens from ./tokens.css. Never appends to aurora.css.
+   ============================================================================ */
+
+.calmCalendarWorkstation {
+  --cal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cal-champagne: #e5c17a;
+  --cal-champagne-soft: rgba(229, 193, 122, 0.14);
+  --cal-champagne-rim: rgba(229, 193, 122, 0.42);
+  --cal-emerald: #34d399;
+  --cal-emerald-soft: rgba(52, 211, 153, 0.14);
+  --cal-text-1: #eef1f6;
+  --cal-text-2: #929ba9;
+  --cal-text-3: #636c7c;
+  --cal-muted-dot: #475062;
+  --cal-hairline: rgba(255, 255, 255, 0.06);
+  --cal-hairline-hover: rgba(255, 255, 255, 0.13);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--cal-text-1);
+  font-family: var(--font-ui, "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif);
+  background:
+    radial-gradient(640px 260px at 14% 0%, rgba(229, 193, 122, 0.042), transparent 68%),
+    radial-gradient(640px 280px at 88% 0%, rgba(148, 163, 184, 0.038), transparent 70%),
+    #090b10;
+}
+
+.calmCalendarWorkstation.isLoading {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.calmCalendarWorkstation .calLoadCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 28px;
+}
+
+/* Reset legacy aurora.css leaks inside workstation */
+.calmCalendarWorkstation section,
+.calmCalendarWorkstation article,
+.calmCalendarWorkstation header,
+.calmCalendarWorkstation footer,
+.calmCalendarWorkstation aside,
+.calmCalendarWorkstation form {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.calmCalendarWorkstation h1,
+.calmCalendarWorkstation h2,
+.calmCalendarWorkstation h3,
+.calmCalendarWorkstation p,
+.calmCalendarWorkstation ul {
+  margin: 0;
+  padding: 0;
+  max-width: none !important;
+}
+
+.calmCalendarWorkstation a {
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  min-height: 0;
+}
+
+.calmCalendarWorkstation button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.calmCalendarWorkstation :focus-visible {
+  outline: 2px solid rgba(229, 193, 122, 0.65);
+  outline-offset: 2px;
+}
+
+/* Shared Silky Layered Surfaces */
+.calmCalendarWorkstation .calmCard {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 30, 42, 0.52) 0%,
+    rgba(15, 19, 27, 0.94) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 15px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 10px 30px -16px rgba(0, 0, 0, 0.72);
+}
+
+.calmCalendarWorkstation .calmSubpanel {
+  background: rgba(9, 11, 16, 0.54);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+/* ============================================================================
+   1. Sub-Header Bar (54px frosted single-row)
+   ============================================================================ */
+.calmCalendarWorkstation .calHeaderBar {
+  flex-shrink: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  background: rgba(9, 11, 16, 0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cal-hairline);
+}
+
+.calmCalendarWorkstation .calHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.calmCalendarWorkstation .calBackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cal-text-2);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--cal-hairline);
+  transition:
+    color 150ms var(--cal-ease),
+    border-color 150ms var(--cal-ease),
+    background-color 150ms var(--cal-ease),
+    transform 45ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calBackLink:hover {
+  color: var(--cal-text-1);
+  border-color: var(--cal-hairline-hover);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.calmCalendarWorkstation .calBackLink:active {
+  transform: scale(0.98);
+}
+
+.calmCalendarWorkstation .calTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--cal-text-1);
+  white-space: nowrap;
+}
+
+.calmCalendarWorkstation .calWeekPill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--cal-text-2);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--cal-hairline);
+  white-space: nowrap;
+}
+
+.calmCalendarWorkstation .calHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.calmCalendarWorkstation .calMonthNav {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgba(16, 20, 28, 0.85);
+  border: 1px solid var(--cal-hairline);
+}
+
+.calmCalendarWorkstation .calMonthArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--cal-text-2);
+  transition:
+    color 140ms var(--cal-ease),
+    background-color 140ms var(--cal-ease),
+    transform 45ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calMonthArrow:hover:not(:disabled) {
+  color: var(--cal-text-1);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.calmCalendarWorkstation .calMonthArrow:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.calmCalendarWorkstation .calMonthPickerWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.calmCalendarWorkstation .calMonthTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cal-text-1);
+  transition:
+    background-color 140ms var(--cal-ease),
+    color 140ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calMonthTrigger svg {
+  color: var(--cal-champagne);
+}
+
+.calmCalendarWorkstation .calMonthTrigger:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.calmCalendarWorkstation .calHiddenDateInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.calmCalendarWorkstation .calGhostBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cal-text-1);
+  background: rgba(21, 25, 34, 0.72);
+  border: 1px solid var(--cal-hairline);
+  transition:
+    border-color 150ms var(--cal-ease),
+    background-color 150ms var(--cal-ease),
+    color 150ms var(--cal-ease),
+    transform 45ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calGhostBtn:hover:not(:disabled) {
+  border-color: var(--cal-hairline-hover);
+  background: rgba(28, 33, 45, 0.88);
+}
+
+.calmCalendarWorkstation .calGhostBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.calmCalendarWorkstation .calGhostBtn.isMuted {
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calGhostBtn.isActive {
+  color: var(--cal-champagne);
+  border-color: var(--cal-champagne-rim);
+  background: rgba(229, 193, 122, 0.09);
+}
+
+.calmCalendarWorkstation .calGhostBtn kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 5px;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--cal-text-3);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.calmCalendarWorkstation .calGhostBtn.isActive kbd {
+  color: var(--cal-champagne);
+  border-color: rgba(229, 193, 122, 0.3);
+}
+
+/* ============================================================================
+   2. Split Master–Detail Stage (1fr 416px, locked 100vh)
+   ============================================================================ */
+.calmCalendarWorkstation .calSplitStage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 416px;
+  gap: 16px;
+  padding: 16px 24px;
+  overflow: hidden;
+}
+
+.calmCalendarWorkstation .calLeftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   3. Left Top — Month Calendar Grid (flex: 1; grid-auto-rows: 1fr)
+   ============================================================================ */
+.calmCalendarWorkstation .calMonthCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 12px;
+  overflow: hidden;
+}
+
+.calmCalendarWorkstation .calMonthHead {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.calmCalendarWorkstation .calMonthTitleGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calmCalendarWorkstation .calMonthTitle {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cal-text-1);
+}
+
+.calmCalendarWorkstation .calMonthHint {
+  font-size: 12px;
+  color: var(--cal-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calmCalendarWorkstation .calLegend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.calmCalendarWorkstation .calLegendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.calmCalendarWorkstation .calDotPlan {
+  background: var(--cal-champagne);
+}
+
+.calmCalendarWorkstation .calDotLogged {
+  background: var(--cal-emerald);
+}
+
+.calmCalendarWorkstation .calWeekdayRow {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.calmCalendarWorkstation .calWeekdayCell {
+  text-align: center;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cal-text-3);
+  padding: 2px 0;
+}
+
+.calmCalendarWorkstation .calWeekdayCell.isActiveDow {
+  color: var(--cal-champagne);
+}
+
+.calmCalendarWorkstation .calDaysGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 8px;
+}
+
+.calmCalendarWorkstation .calDayCell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 10px 7px;
+  border-radius: 11px;
+  background: rgba(11, 14, 21, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  transition:
+    border-color 140ms var(--cal-ease),
+    background-color 140ms var(--cal-ease),
+    box-shadow 160ms var(--cal-ease),
+    transform 50ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calDayCell:hover:not(:disabled) {
+  background: rgba(21, 26, 38, 0.85);
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.calmCalendarWorkstation .calDayCell:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.calmCalendarWorkstation .calDayCell.isOutsideMonth {
+  opacity: 0.42;
+  background: rgba(9, 11, 16, 0.42);
+}
+
+.calmCalendarWorkstation .calDayCell.isOutsideMonth:hover:not(:disabled) {
+  opacity: 0.78;
+}
+
+.calmCalendarWorkstation .calDayCell.isToday {
+  border-color: rgba(229, 193, 122, 0.36);
+  background: linear-gradient(
+    180deg,
+    rgba(229, 193, 122, 0.07) 0%,
+    rgba(13, 17, 24, 0.86) 100%
+  );
+}
+
+.calmCalendarWorkstation .calDayCell.isSelected {
+  opacity: 1;
+  border-color: rgba(229, 193, 122, 0.78);
+  background: linear-gradient(
+    180deg,
+    rgba(229, 193, 122, 0.13) 0%,
+    rgba(17, 21, 30, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(229, 193, 122, 0.28),
+    0 0 0 1px rgba(229, 193, 122, 0.18);
+}
+
+.calmCalendarWorkstation .calDayTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.calmCalendarWorkstation .calDayNum {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cal-text-1);
+  line-height: 1;
+}
+
+.calmCalendarWorkstation .calDayCell.isOutsideMonth .calDayNum {
+  color: var(--cal-text-3);
+}
+
+.calmCalendarWorkstation .calDayCell.isSelected .calDayNum {
+  color: #fff8ea;
+  font-weight: 600;
+}
+
+.calmCalendarWorkstation .calDayBadges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.calmCalendarWorkstation .calTodayTag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--cal-champagne);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.calmCalendarWorkstation .calDayBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 18px;
+  justify-content: flex-end;
+}
+
+.calmCalendarWorkstation .calDayMinutes {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cal-emerald);
+  line-height: 1;
+}
+
+.calmCalendarWorkstation .calDayFillTrack {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.calmCalendarWorkstation .calDayFillBar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cal-emerald);
+  transition: width 280ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calDayEmpty {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--cal-muted-dot);
+  line-height: 1;
+}
+
+.calmCalendarWorkstation .calMonthFootnote {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+  font-size: 11.5px;
+  color: var(--cal-text-3);
+}
+
+/* ============================================================================
+   4. Left Bottom — Weekly Summary Bar + Expandable 8-Week Chart
+   ============================================================================ */
+.calmCalendarWorkstation .calWeeklyCard {
+  flex-shrink: 0;
+  padding: 12px 16px;
+}
+
+.calmCalendarWorkstation .calWeeklyRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.calmCalendarWorkstation .calWeeklyMetric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+  min-width: 116px;
+}
+
+.calmCalendarWorkstation .calWeeklyKicker {
+  font-size: 11px;
+  color: var(--cal-text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.calmCalendarWorkstation .calWeeklyBigValue {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cal-text-1);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.calmCalendarWorkstation .calWeeklyPrefix {
+  font-family: var(--font-ui, "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calWeeklyProgressCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.calmCalendarWorkstation .calWeeklyProgressMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calWeeklyGoalRatio {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.calmCalendarWorkstation .calWeeklyGoalRatio strong {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  color: var(--cal-text-1);
+  font-weight: 600;
+}
+
+.calmCalendarWorkstation .calWeeklyGoalChip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 240px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--cal-champagne);
+  background: rgba(229, 193, 122, 0.08);
+  border: 1px solid rgba(229, 193, 122, 0.2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calmCalendarWorkstation .calWeeklyTrack {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.calmCalendarWorkstation .calWeeklyFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c9a35a 0%, #e5c17a 100%);
+  transition: width 300ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calWeeklyFill.isPass {
+  background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+}
+
+.calmCalendarWorkstation .calWeeklyActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.calmCalendarWorkstation .calWeeklyPct {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cal-champagne);
+  min-width: 34px;
+  text-align: right;
+}
+
+.calmCalendarWorkstation .calCsvLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--cal-text-2);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--cal-hairline);
+  white-space: nowrap;
+  transition:
+    color 150ms var(--cal-ease),
+    border-color 150ms var(--cal-ease),
+    background-color 150ms var(--cal-ease),
+    transform 45ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calCsvLink:hover {
+  color: var(--cal-text-1);
+  border-color: var(--cal-hairline-hover);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.calmCalendarWorkstation .calCsvLink:active {
+  transform: scale(0.98);
+}
+
+.calmCalendarWorkstation .calPrimaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #12151d;
+  background: linear-gradient(180deg, #ecd095 0%, #d9b162 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 18px -8px rgba(229, 193, 122, 0.55);
+  white-space: nowrap;
+  transition:
+    filter 150ms var(--cal-ease),
+    transform 45ms var(--cal-ease),
+    box-shadow 150ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calPrimaryCta:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 22px -8px rgba(229, 193, 122, 0.65);
+}
+
+.calmCalendarWorkstation .calPrimaryCta:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.calmCalendarWorkstation .calPrimaryCta:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Smooth 8-Week Expandable Drawer */
+.calmCalendarWorkstation .calSummaryDrawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms var(--cal-ease),
+    opacity 180ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calSummaryDrawer.isOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.calmCalendarWorkstation .calSummaryDrawerInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.calmCalendarWorkstation .calSummaryDivider {
+  height: 1px;
+  background: var(--cal-hairline);
+  margin: 12px 0;
+}
+
+.calmCalendarWorkstation .calSummaryBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.calmCalendarWorkstation .calChartPane,
+.calmCalendarWorkstation .calMeasuresPane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calmCalendarWorkstation .calSummarySubHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmCalendarWorkstation .calSummaryLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cal-text-1);
+}
+
+.calmCalendarWorkstation .calSummaryMeta {
+  font-size: 11px;
+  color: var(--cal-text-3);
+}
+
+.calmCalendarWorkstation .calSummaryEmpty {
+  font-size: 12px;
+  color: var(--cal-text-3);
+  padding: 14px 0;
+}
+
+.calmCalendarWorkstation .calBarsGrid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  height: 98px;
+  padding: 8px 10px 6px;
+  border-radius: 10px;
+  background: rgba(9, 11, 16, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.calmCalendarWorkstation .calBarCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  min-width: 0;
+}
+
+.calmCalendarWorkstation .calBarVal {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  color: var(--cal-text-2);
+  line-height: 1;
+}
+
+.calmCalendarWorkstation .calBarCol.isCurrent .calBarVal {
+  color: var(--cal-champagne);
+  font-weight: 600;
+}
+
+.calmCalendarWorkstation .calBarTrack {
+  flex: 1;
+  width: 100%;
+  max-width: 24px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.calmCalendarWorkstation .calBarFill {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: rgba(148, 163, 184, 0.45);
+  transition: height 280ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calBarFill.isCurrent {
+  background: linear-gradient(180deg, #e5c17a 0%, #c69d52 100%);
+}
+
+.calmCalendarWorkstation .calBarFill.isPass {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+}
+
+.calmCalendarWorkstation .calBarFill.isEmpty {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.calmCalendarWorkstation .calBarLabel {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--cal-text-3);
+  white-space: nowrap;
+}
+
+.calmCalendarWorkstation .calBarCol.isCurrent .calBarLabel {
+  color: var(--cal-text-1);
+}
+
+.calmCalendarWorkstation .calMeasuresList {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-height: 98px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(9, 11, 16, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.calmCalendarWorkstation .calMeasuresEmpty {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calMeasureRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.calmCalendarWorkstation .calMeasureName {
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calMeasureVals {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.calmCalendarWorkstation .calMeasureVals strong {
+  color: var(--cal-text-1);
+  font-weight: 600;
+}
+
+.calmCalendarWorkstation .calMeasureRow.isDone .calMeasureVals strong {
+  color: var(--cal-emerald);
+}
+
+.calmCalendarWorkstation .calMeasureVals small {
+  color: var(--cal-text-3);
+  font-size: 10.5px;
+}
+
+/* ============================================================================
+   5. Right Column (416px) — Buổi học & Thiết lập Dock
+   ============================================================================ */
+.calmCalendarWorkstation .calDetailDock {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.calmCalendarWorkstation .silkyWarmHead {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px 16px 14px;
+  border-bottom: 1px solid var(--cal-hairline);
+  background:
+    radial-gradient(320px 140px at 0% 0%, rgba(229, 193, 122, 0.095), transparent 72%),
+    rgba(16, 20, 29, 0.72);
+}
+
+.calmCalendarWorkstation .calDockTopRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calmCalendarWorkstation .calDockDateCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calmCalendarWorkstation .calDockEyebrow {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cal-champagne);
+}
+
+.calmCalendarWorkstation .calDockDateLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calmCalendarWorkstation .calDockDateVal {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cal-text-1);
+  line-height: 1.2;
+}
+
+.calmCalendarWorkstation .calDockTodayBadge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--cal-champagne);
+  background: rgba(229, 193, 122, 0.12);
+  border: 1px solid rgba(229, 193, 122, 0.25);
+}
+
+.calmCalendarWorkstation .calDockLoggedCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.calmCalendarWorkstation .calDockLoggedLabel {
+  font-size: 11px;
+  color: var(--cal-text-3);
+}
+
+.calmCalendarWorkstation .calDockLoggedVal {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calDockLoggedVal.isLogged {
+  color: var(--cal-emerald);
+}
+
+.calmCalendarWorkstation .calBudgetSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calmCalendarWorkstation .calBudgetLabels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--cal-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.calmCalendarWorkstation .calBudgetLabels strong {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  color: var(--cal-text-1);
+  font-weight: 600;
+}
+
+.calmCalendarWorkstation .calBudgetBar {
+  display: flex;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  gap: 2px;
+}
+
+.calmCalendarWorkstation .calBudgetPlanned {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #cca55c 0%, #e5c17a 100%);
+  transition: width 280ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calBudgetFree {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.32);
+  transition: width 280ms var(--cal-ease);
+}
+
+/* Sliding-Pill Segmented Control (200ms GPU) */
+.calmCalendarWorkstation .calSegmented {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(9, 11, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.calmCalendarWorkstation .calSegmentPill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 7px;
+  background: linear-gradient(
+    180deg,
+    rgba(32, 39, 54, 0.96) 0%,
+    rgba(22, 27, 38, 0.98) 100%
+  );
+  border: 1px solid rgba(229, 193, 122, 0.28);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.65);
+  transform: translateX(0);
+  transition: transform 200ms var(--cal-ease);
+  pointer-events: none;
+}
+
+.calmCalendarWorkstation .calSegmented[data-active="journal"] .calSegmentPill {
+  transform: translateX(100%);
+}
+
+.calmCalendarWorkstation .calSegmentBtn {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cal-text-2);
+  transition: color 160ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calSegmentBtn:hover {
+  color: var(--cal-text-1);
+}
+
+.calmCalendarWorkstation .calSegmentBtn.isActive {
+  color: var(--cal-text-1);
+  font-weight: 600;
+}
+
+/* Scrollable Dock Body + Day-Change fadeUp */
+.calmCalendarWorkstation .calDockBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.calmCalendarWorkstation .calDockAnimatedContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: calDockFadeUp 160ms var(--cal-ease);
+}
+
+@keyframes calDockFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calmCalendarWorkstation .calPlanPane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Task Cards inside Tab 1 */
+.calmCalendarWorkstation .calTasksStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calmCalendarWorkstation .calTaskCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  transition:
+    border-color 150ms var(--cal-ease),
+    background-color 150ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calTaskCard:hover {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(15, 19, 28, 0.72);
+}
+
+.calmCalendarWorkstation .calTaskCard.isChecked {
+  border-color: rgba(52, 211, 153, 0.24);
+  background: rgba(16, 26, 26, 0.55);
+}
+
+.calmCalendarWorkstation .calTaskTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calmCalendarWorkstation .calTaskBadges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calmCalendarWorkstation .calDurationPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cal-text-1);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.calmCalendarWorkstation .calStatusPill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.calmCalendarWorkstation .calStatusPill.isWarn {
+  color: var(--cal-champagne);
+  background: rgba(229, 193, 122, 0.11);
+  border: 1px solid rgba(229, 193, 122, 0.22);
+}
+
+.calmCalendarWorkstation .calStatusPill.isBase {
+  color: var(--cal-text-2);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.calmCalendarWorkstation .calCheckCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #0b0e14;
+  transition:
+    border-color 140ms var(--cal-ease),
+    background-color 140ms var(--cal-ease),
+    transform 45ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calCheckCircle:hover {
+  border-color: rgba(229, 193, 122, 0.55);
+}
+
+.calmCalendarWorkstation .calCheckCircle:active {
+  transform: scale(0.92);
+}
+
+.calmCalendarWorkstation .calCheckCircle.isChecked {
+  background: var(--cal-emerald);
+  border-color: var(--cal-emerald);
+}
+
+.calmCalendarWorkstation .calTaskTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--cal-text-1);
+}
+
+.calmCalendarWorkstation .calTaskCard.isChecked .calTaskTitle {
+  color: var(--cal-text-2);
+  text-decoration: line-through;
+}
+
+.calmCalendarWorkstation .calTaskReason {
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calTaskFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.calmCalendarWorkstation .calTaskMeta {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--cal-text-3);
+}
+
+.calmCalendarWorkstation .calTaskLink,
+.calmCalendarWorkstation .calInlineAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cal-champagne);
+  transition: color 140ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calTaskLink svg,
+.calmCalendarWorkstation .calInlineAction svg {
+  transition: transform 150ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calTaskLink:hover svg,
+.calmCalendarWorkstation .calInlineAction:hover svg {
+  transform: translateX(3px);
+}
+
+.calmCalendarWorkstation .calEmptyPlan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calExportsBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px 13px;
+}
+
+.calmCalendarWorkstation .calExportsTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calExportsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--cal-text-1);
+}
+
+/* ============================================================================
+   6. Smooth CSS-Grid Accordions (0fr -> 1fr, zero legacy blue)
+   ============================================================================ */
+.calmCalendarWorkstation .calAccordionsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calmCalendarWorkstation .calAccordionsSection.isCompactAccess {
+  margin-top: 2px;
+  gap: 6px;
+}
+
+.calmCalendarWorkstation .calCompactDivider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cal-text-3);
+}
+
+.calmCalendarWorkstation .calCompactDivider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.calmCalendarWorkstation .calStudyAccordion,
+.calmCalendarWorkstation .calAccordionItem {
+  overflow: hidden;
+  transition:
+    border-color 150ms var(--cal-ease),
+    background-color 150ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calStudyAccordion.isOpen,
+.calmCalendarWorkstation .calAccordionItem.isOpen {
+  border-color: rgba(229, 193, 122, 0.22);
+  background: rgba(15, 19, 28, 0.8);
+}
+
+.calmCalendarWorkstation .calAccordionTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  text-align: left;
+  color: var(--cal-text-1);
+  transition:
+    background-color 140ms var(--cal-ease),
+    color 140ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calAccordionsSection.isCompactAccess .calAccordionTrigger {
+  padding: 9px 12px;
+}
+
+.calmCalendarWorkstation .calAccordionTrigger:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.calmCalendarWorkstation .calAccordionLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.calmCalendarWorkstation .calAccordionChevron {
+  flex-shrink: 0;
+  color: var(--cal-text-3);
+  transition:
+    transform 180ms var(--cal-ease),
+    color 160ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .isOpen > .calAccordionTrigger .calAccordionChevron {
+  transform: rotate(90deg);
+  color: var(--cal-champagne);
+}
+
+.calmCalendarWorkstation .calAccordionTitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cal-text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calmCalendarWorkstation .calAccordionHint,
+.calmCalendarWorkstation .calStudyTag {
+  flex-shrink: 0;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--cal-text-3);
+}
+
+.calmCalendarWorkstation .calAccordionPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 200ms var(--cal-ease),
+    opacity 170ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .isOpen > .calAccordionPanel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.calmCalendarWorkstation .calAccordionInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Study Accordion Body */
+.calmCalendarWorkstation .calStudyBody {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0 13px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.calmCalendarWorkstation .calStudyBody > :first-child {
+  margin-top: 10px;
+}
+
+.calmCalendarWorkstation .calStudyMeta {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--cal-text-3);
+}
+
+.calmCalendarWorkstation .calStudyMuted {
+  font-size: 12px;
+  color: var(--cal-text-2);
+  line-height: 1.45;
+}
+
+.calmCalendarWorkstation .calStudyRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.calmCalendarWorkstation .calStudyRow small {
+  font-size: 11px;
+  color: var(--cal-text-3);
+}
+
+.calmCalendarWorkstation .calStudyLink,
+.calmCalendarWorkstation .calStudyFooterLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cal-champagne);
+}
+
+.calmCalendarWorkstation .calStudyFooterLink {
+  margin-top: 2px;
+  justify-content: flex-start;
+}
+
+/* Forms inside Journal / Plan / Target Accordions */
+.calmCalendarWorkstation .calForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 13px 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.calmCalendarWorkstation .calFieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calmCalendarWorkstation .calField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--cal-text-2);
+}
+
+.calmCalendarWorkstation .calField span {
+  font-weight: 500;
+}
+
+.calmCalendarWorkstation .calField input,
+.calmCalendarWorkstation .calField textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--cal-text-1);
+  background: rgba(8, 10, 15, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    border-color 140ms var(--cal-ease),
+    background-color 140ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calField input[type="number"] {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.calmCalendarWorkstation .calField textarea {
+  resize: vertical;
+  min-height: 54px;
+  line-height: 1.45;
+}
+
+.calmCalendarWorkstation .calField input:focus,
+.calmCalendarWorkstation .calField textarea:focus {
+  outline: none;
+  border-color: rgba(229, 193, 122, 0.55);
+  background: rgba(12, 15, 22, 0.96);
+}
+
+.calmCalendarWorkstation .calFormActions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.calmCalendarWorkstation .calSaveBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #12151d;
+  background: linear-gradient(180deg, #ecd095 0%, #d9b162 100%);
+  transition:
+    filter 140ms var(--cal-ease),
+    transform 45ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calSaveBtn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.calmCalendarWorkstation .calSaveBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Dock Footer */
+.calmCalendarWorkstation .calDockFooter {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--cal-hairline);
+  background: rgba(10, 13, 19, 0.84);
+}
+
+.calmCalendarWorkstation .calDockStatus {
+  font-size: 11.5px;
+  color: var(--cal-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calmCalendarWorkstation .calQuickMiniBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cal-text-1);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--cal-hairline);
+  transition:
+    border-color 140ms var(--cal-ease),
+    color 140ms var(--cal-ease),
+    transform 45ms var(--cal-ease);
+}
+
+.calmCalendarWorkstation .calQuickMiniBtn:hover:not(:disabled) {
+  color: var(--cal-champagne);
+  border-color: rgba(229, 193, 122, 0.35);
+}
+
+.calmCalendarWorkstation .calQuickMiniBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.calmCalendarWorkstation .calQuickMiniBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================================
+   7. Responsive & Mobile Fallback (<= 900px, incl. 390px @compact E2E)
+   ============================================================================ */
+@media (max-width: 1160px) {
+  .calmCalendarWorkstation .calSplitStage {
+    grid-template-columns: minmax(0, 1fr) 368px;
+    padding: 14px 16px;
+  }
+
+  .calmCalendarWorkstation .calHeaderBar {
+    padding: 0 16px;
+  }
+
+  .calmCalendarWorkstation .calCsvLink span {
+    display: inline;
+  }
+}
+
+@media (max-width: 900px) {
+  #root:has(.calmCalendarWorkstation) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-y: auto !important;
+  }
+
+  #root:has(.calmCalendarWorkstation) > aside.sidebar.studioRail {
+    position: static !important;
+    order: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  #root:has(.calmCalendarWorkstation) > main.studioMain.lockedStage {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  #root:has(.calmCalendarWorkstation) > main.studioMain.lockedStage > .studioScrollViewport {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .calmCalendarWorkstation {
+    height: auto;
+    overflow: visible;
+  }
+
+  .calmCalendarWorkstation .calHeaderBar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .calmCalendarWorkstation .calHeaderLeft,
+  .calmCalendarWorkstation .calHeaderRight {
+    flex-wrap: wrap;
+  }
+
+  .calmCalendarWorkstation .calSplitStage {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 14px 20px;
+    overflow: visible;
+  }
+
+  .calmCalendarWorkstation .calLeftCol,
+  .calmCalendarWorkstation .calDetailDock {
+    overflow: visible;
+  }
+
+  .calmCalendarWorkstation .calMonthCard {
+    overflow: visible;
+  }
+
+  .calmCalendarWorkstation .calMonthHead {
+    flex-wrap: wrap;
+  }
+
+  .calmCalendarWorkstation .calDaysGrid {
+    grid-auto-rows: minmax(58px, auto);
+    gap: 5px;
+  }
+
+  .calmCalendarWorkstation .calDayCell {
+    padding: 6px;
+  }
+
+  .calmCalendarWorkstation .calTodayTag {
+    display: none;
+  }
+
+  .calmCalendarWorkstation .calWeeklyRow {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .calmCalendarWorkstation .calWeeklyActions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .calmCalendarWorkstation .calSummaryBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calmCalendarWorkstation .calDockBody {
+    overflow: visible;
+  }
+
+  .calmCalendarWorkstation .calFieldGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================================
+   8. Reduced Motion Accessibility
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .calmCalendarWorkstation *,
+  .calmCalendarWorkstation *::before,
+  .calmCalendarWorkstation *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
